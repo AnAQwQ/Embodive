@@ -300,7 +300,7 @@ def _check_path(model, path, passive_pose, table_z):
 
 def build_plan(rgb, q, box, urdf, *, point=None, K=None, camera_xyz=CAMERA, camera_rpy_deg=RPY,
                table_z=TABLE_Z, grasp_height=None, projection_height=None, mask=None,
-               max_steps=200, tcp=.145, grip_close=None, anchor=False):
+               max_steps=200, tcp=.145, grip_close=None, anchor=False, slender=False):
     """Return (25 Hz targets of shape [T,14], JSON-safe diagnostics).
 
     Pass a pixel xyxy box or box=None and a pixel (u,v) defining the object.
@@ -357,6 +357,15 @@ def build_plan(rgb, q, box, urdf, *, point=None, K=None, camera_xyz=CAMERA, came
     info.update(box=list(rect), source=source, foreground_score=float(confidence),
                 foreground_pixels=int(np.count_nonzero(obj)))
     estimate, plane, grasp, edges = _heights(obj, rect, project, camera, table_z)
+    if slender and anchor and uv is not None and edges is None:
+        from x5_anchor import anchored
+        proposal,_=anchored(rgb,uv,project,table_z,plane,grasp,MAX_OPEN)
+        if proposal:
+            # Thin-object prior, only when vertical edges provide no direct cue.
+            estimate=float(np.clip(.45*proposal[0]["width"],.025,.043))
+            plane=.5*estimate
+            grasp=float(np.clip(.5*estimate,.0165,.0215))
+            info["thin_prior"]=True
     plane = plane if projection_height is None else float(projection_height)
     grasp = grasp if grasp_height is None else float(grasp_height)
     uncertainty = float(np.clip((.18 if edges else .4)*plane, .005, .018))
@@ -378,7 +387,11 @@ def build_plan(rgb, q, box, urdf, *, point=None, K=None, camera_xyz=CAMERA, came
         center=project(*uv,table_z+plane)
         nearby=[g for g in grasps if np.linalg.norm(center-[g["x"],g["y"]])<=.015]
         info["remote_rejections"]=len(grasps)-len(nearby)
-        grasps=primary+nearby
+        if slender and bounds is not None:
+            if not primary:return fail("short_axis_not_confirmed")
+            grasps=primary
+        else:
+            grasps=primary+nearby
     info["candidates"] = grasps
     if not grasps:
         return fail("no_opposing_contacts")

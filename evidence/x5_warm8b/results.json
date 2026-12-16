@@ -1,0 +1,13 @@
+{
+  "attempts": [
+    {
+      "layout": 8,
+      "mode": "dino",
+      "success": false,
+      "abort": "AttributeError",
+      "reason": "'IsaacRLEnv' object has no attribute 'current_time_step_index'"
+    }
+  ],
+  "successes": 0,
+  "not_started": []
+}

@@ -233,7 +233,7 @@ class X5Env:
     def __exit__(self, exc_type, exc_value, traceback):
         self.close()
 
-    def reset(self, layout=7):
+    def reset(self, layout=7, *, initial_renders=0):
         """Load one official saved layout and return its initial policy observation."""
         env = self._task
         def trace(stage):
@@ -287,8 +287,43 @@ class X5Env:
         env.reward_manager.init_state()
         env.run_reward()
         self._ready = True
+        if initial_renders:
+            if initial_renders != 10: raise ValueError("ten fixed boot renders only")
+            self._boot_origin=self.render_state()
+            for _ in range(initial_renders):env.render()
+            after=self.check_render()
+            self.boot_check=dict(before=self._boot_origin,after=after,renders=initial_renders)
+            trace("boot renders complete")
         trace("capture")
-        return self.observe()
+        first=self.observe()
+        if initial_renders:self.boot_check["first"]=self.check_render()
+        return first
+
+    def render_state(self):
+        """Read the same physics clock and 12 real joints plus both jaw positions."""
+        env=self._active()
+        manager=env.robot_manager
+        values=[]
+        for side in ("left_arm","right_arm"):
+            robot=manager.get_robot_by_arm_name(side)
+            values.extend(manager.get_joint(robot,env_idx_list=[0])[0])
+            values.append(manager.get_end_effector_real_val(robot,env_idx_list=[0])[0][0])
+        q=np.asarray(values,dtype=float)
+        context=env.sim.sim
+        t=float(context.current_time)
+        if q.shape!=(14,) or not np.all(np.isfinite(q)) or not np.isfinite(t):
+            raise RuntimeError("invalid physical readings")
+        return dict(commands=self.steps,frame=int(context.current_time_step_index),
+                    substep=int(env.sim._sim_step_counter),sim_time=t,joints=q.tolist())
+
+    def check_render(self):
+        a=self._boot_origin
+        b=self.render_state()
+        if a["commands"]!=0 or any(a[key]!=b[key] for key in ("commands","frame","substep")) or abs(a["sim_time"]-b["sim_time"])>1e-6:
+            raise RuntimeError("render advanced physics clock")
+        delta=float(np.max(np.abs(np.subtract(a["joints"],b["joints"]))))
+        if delta>1e-6:raise RuntimeError("render changed physical joints")
+        return dict(**b,max_joint_delta=delta)
 
     def _active(self):
         if not self._ready:

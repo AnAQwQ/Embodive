@@ -2,7 +2,7 @@
 
 **A simulation workbench for translating a visual agent's decisions into local robot actions.**
 
-[实验页](docs/index.html) · [复现协议](docs/PROTOCOL.md) · [云端首答 A](evidence/live_g1_color_a/summary.json) · [物理评分 A](evidence/live_g1_color_a/physics.json) · [云端首答 B](evidence/live_g1_color_b/summary.json) · [物理评分 B](evidence/live_g1_color_b/physics.json) · [三组对照](evidence/bins_audit.json)
+[中文实验报告](docs/report_zh.html) · [云端对照视频](media/cloud_g1.mp4) · [物理回放](media/g1_sort.mp4) · [English](docs/index.html) · [复现协议](docs/PROTOCOL.md) · [云端首答 A](evidence/live_g1_color_a/summary.json) · [物理评分 A](evidence/live_g1_color_a/physics.json) · [云端首答 B](evidence/live_g1_color_b/summary.json) · [物理评分 B](evidence/live_g1_color_b/physics.json) · [三组对照](evidence/bins_audit.json)
 
 ![智元 G1 在 Isaac Sim 中执行已录决策的回放](media/g1_cover.png)
 
@@ -36,6 +36,35 @@ Embodive 将低频视觉决策和高频执行分开。云端看一张图，按�
 | 原臂轨迹，强制全开爪 | 0/4 | 没有夹起或入篮 |
 
 逐步日志验证了开爪组关节指令的一致性。交换组的 Kit 外层进程返回 0，内部验收状态为 1。保留两者，按任务验收与轨迹计分。视频用 30 Hz 记录的实际机器人变换和 240 Hz 物体状态重建，播放速度为仿真时钟的两倍。
+
+### 物块偏移时，修正抓位有没有用？
+
+用同一条已录的云端分组比较两种本地控制器。在两个开发场景量过偏移范围后，预先冻结另外八个场景和方法顺序。每个场景都分别从同一初态独立执行固定抓位与单帧 RGB 修正。控制器通过初始图的颜色质心估计每件物体的 Y 方向偏移，不改分组或落点。外视图由建模初态重绘。场景处于静置前，静置后的物体位置只供评分。
+
+| 八组未见偏移 | 固定抓位 | 单帧修正 |
+|---|---:|---:|
+| 整局完成且归位 | 2/8 | 8/8 |
+| 确认抓起 | 32/32 | 32/32 |
+| 完整搬运与稳定落篮 | 26/32 | 32/32 |
+| Y 定位误差中位数 | 17.00 mm | 0.48 mm |
+
+六组从失败变为成功，另外两组都成功。六次差异全部发生在 4 号块最终放置的判定，抓起数相同。每次定位增加的墙钟开销中位数约 132 ms，含两张图读取，不含渲染或云端调用。全部使用同一视角、物块和已录分组，无法外推到不同物体或未经标定的相机。见 [冻结协议](evidence/offset_eval01/protocol.json)、[成对结果](evidence/offset_eval01/results.json) 和单列的 [开发记录](evidence/offset_dev01/results.json)。
+
+三张实际末帧还做了[固定视角 RGB 诊断](evidence/visual_check.json)。两条分组规则分别只接受匹配的一局，张爪对照在两条规则下均被拒绝。此检查由本地图像代码完成，只核对方块的可见位置。物理评分另用接触、姿态与释放记录。
+
+## RoboDojo 的独立抓取实验
+
+[黑色充电宝的原始头部相机图](evidence/x5_d7/head.png) · [云端输入](evidence/live_x5_d7/input.png) · [首答](evidence/live_x5_d7/summary.json) · [重置检查](evidence/x5_anchor2/x5_d7/transfer.json) · [成功终帧](evidence/x5_anchor2/x5_d7/end.jpg)
+
+[General Pickup](https://robodojo-benchmark.com/doc/sim-tasks/general-pickup/) 采用双臂 ARX X5。开发布局 7 要求把黑色充电宝抬起 10 厘米。Skydive 一次返回 `418,391`，从首帧写入到收到回答历时 1.249 秒。将坐标换算为头图像素 (267,187)。三个版本重置环境后复用同一云点，核验相机、指令、关节和像素对齐。仿真在推理时暂停。
+
+| 本地规划的改动 | 执行步数 | 原生得分 |
+|---|---:|---:|
+| [初始规划](evidence/x5_delayed7_cloud/results.json) 选择了离云点约 74.5 mm 的候选 | 129 | 0 |
+| [局部短轴](evidence/x5_anchor1/results.json) 把抓位约束到云点附近 | 129 | 0 |
+| [单目厚度修正](evidence/x5_anchor2/results.json) 同时影响投影、接近角度和夹持高度 | 110 | 100 |
+
+最后一版在仿真时间 4.4 秒时抬起 **106.9 mm**。同一开发场景用于诊断和修改控制器，三次试验只涉及一次模型定位。另一次[本地检测器对照](evidence/x5_delayed7_dino/results.json)没有找到对向夹持位置。初始头图的材质尚未完全加载。首次开发进程继续重置到布局 6 时未通过稳定性检查。布局 8 的[首次预热](evidence/x5_warm8/results.json)未能读到图像，[第二次](evidence/x5_warm8b/results.json)因读取时钟的接口层级有误而中止，两次都没有发出动作。
 
 ## 本地运行
 

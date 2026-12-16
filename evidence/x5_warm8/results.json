@@ -1,0 +1,12 @@
+{
+  "attempts": [
+    {
+      "layout": 8,
+      "mode": "dino",
+      "success": false,
+      "abort": "RuntimeError"
+    }
+  ],
+  "successes": 0,
+  "not_started": []
+}

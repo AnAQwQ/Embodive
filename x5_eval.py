@@ -52,13 +52,50 @@ def transfer(original,current,text,q,cal,point):
     return checks
 
 
+def first_box(pred,width,height):
+    """Only the top-ranked detection is eligible, including when it fails."""
+    if not pred["candidates"]:return None,None
+    box=pred["candidates"][0]["box"]
+    if len(box)!=4 or not np.isfinite(box).all():return None,None
+    x,y,r,b=(float(v) for v in np.clip(box,[0]*4,[width-1,height-1,width-1,height-1]))
+    if r-x<5 or b-y<5:return None,None
+    return [x,y,r,b],[(x+r)/2,(y+b)/2]
+
+
+def warm_camera(e,case,initial):
+    """Collect diagnostics at fixed render counts, with simulation paused."""
+    before=e.boot_check["first"]
+    prev=initial
+    rows=[]
+    Image.fromarray(initial["rgb"]["head"]).save(case/"render00.jpg",quality=90)
+    for count in (12,24):
+        # Eleven explicit render requests plus the observation capture.
+        for _ in range(11):e._active().render()
+        frame=e.observe()
+        now=e.check_render()
+        delta=float(np.abs(frame["q"]-initial["q"]).max())
+        diff=float(np.abs(frame["rgb"]["head"].astype(float)-prev["rgb"]["head"]).mean())
+        rows.append(dict(n=count,mean_rgb_delta=diff,joint_delta=delta,clock=now))
+        Image.fromarray(frame["rgb"]["head"]).save(case/f"render{count:02d}.jpg",quality=90)
+        if (before["commands"]!=now["commands"] or before["frame"]!=now["frame"]
+            or abs(before["sim_time"]-now["sim_time"])>1e-6 or delta>1e-6):raise RuntimeError("render warmup changed the simulation")
+        prev=frame
+    save(case/"warmup.json",dict(before=before,rows=rows,boot=e.boot_check))
+    return prev
+
+
 def evaluate(e,layout,base,opt,cold):
     from x5_policy import build_plan
     case=base/f"x5_d{layout}"
     case.mkdir()
     t0=time.monotonic()
-    obs=e.reset(layout)
+    obs=e.reset(layout,initial_renders=10 if opt.warm_camera else 0)
     reset=time.monotonic()-t0
+    warm_start=time.monotonic()
+    if opt.warm_camera:
+        if opt.mode!="dino":raise ValueError("render warm-up is specific to the local detector")
+        obs=warm_camera(e,case,obs)
+    warm_time=time.monotonic()-warm_start
     image=obs["rgb"]["head"]
     cal=e.calibration()["head"]
     img=Image.fromarray(image)
@@ -70,7 +107,7 @@ def evaluate(e,layout,base,opt,cold):
     begin=time.monotonic()
     info=dict(layout=layout,mode=opt.mode,task="general_pickup",kit_launch_s=cold,reset_s=reset,
               instruction=text,paused=True,head_sha256=filehash(case/"head.png"),
-              native_limit=e.step_limit,success=False)
+              native_limit=e.step_limit,warm_camera_s=warm_time,success=False)
     print("OBS",layout,text,flush=True)
     prompt_box=point=None
     if opt.mode=="dino":
@@ -80,7 +117,18 @@ def evaluate(e,layout,base,opt,cold):
         subprocess.run([str(exe),"-B",str(WORK/"x5_detect.py"),str(layout),"--data",str(base),
                         "--device",opt.detector_device],check=True,cwd=WORK,env=env,timeout=200)
         pred=json.loads((case/"dino.json").read_text())
-        if pred["candidates"]:prompt_box=pred["candidates"][0]["box"]
+        prompt_box,center=first_box(pred,image.shape[1],image.shape[0])
+        if opt.anchor and prompt_box is not None:
+            from x5_anchor import anchored
+            from x5_policy import head_projector,MAX_OPEN
+            eligible,diagnostics=anchored(image,center,head_projector(cal["K"]),.765,.025,.022,MAX_OPEN)
+            if eligible:
+                point=center
+                info["branch"]="slender"
+            else:
+                info["branch"]="box"
+            info["branch_evidence"]=diagnostics
+            info["detector_center"]=center
         info["detection"]=pred
     elif opt.mode=="cloud":
         # Replay only if observation and instruction are unchanged.
@@ -112,7 +160,7 @@ def evaluate(e,layout,base,opt,cold):
     else:
         plan,diag=build_plan(image,obs["q"],prompt_box,e.root/"Assets/Robots/x5/X5A.urdf",
              point=point,K=cal["K"],max_steps=e.step_limit,grip_close=opt.close,tcp=opt.tcp,
-             grasp_height=opt.height,projection_height=opt.plane,anchor=opt.anchor)
+             grasp_height=opt.height,projection_height=opt.plane,anchor=opt.anchor,slender=opt.slender)
     info["planning_wall_s"]=time.monotonic()-plan_start
     save(case/"plan.json",dict(proposal=diag,actions=np.asarray(plan).tolist()))
     print("PLAN",layout,diag.get("reason","ok"),len(plan),diag.get("grasp"),flush=True)
@@ -129,9 +177,28 @@ def evaluate(e,layout,base,opt,cold):
                 boundaries[i]=phase
     i=0
     snapshots=[]
+    proprio=[]
+    if opt.diagnostics and diag.get("arm"):
+        from x5_motion import X5Model
+        arm=diag["arm"]
+        manager=e._active().robot_manager
+        robot=manager.get_robot_by_arm_name(arm+"_arm")
+        model=X5Model(e.root/"Assets/Robots/x5/X5A.urdf",arm,tcp=opt.tcp)
+        joint_slice=slice(0,7) if arm=="left" else slice(7,14)
     while i<len(plan) and not e.done:
         j=min([i+8,len(plan)]+[k for k in boundaries if k>i])
-        e.step(plan[i:j])
+        if opt.diagnostics and diag.get("arm"):
+            for k in range(i,j):
+                e.step(plan[k])
+                obsq=np.asarray(manager.get_joint(robot,env_idx_list=[0])[0],float)
+                finger=float(manager.get_end_effector_real_val(robot,env_idx_list=[0])[0][0])
+                lo,hi=robot.gripper_scale
+                proprio.append(dict(step=e.steps,phase=diag["phases"][k],arm_rad=obsq.tolist(),
+                    target=plan[k,joint_slice].tolist(),finger= finger,scale_fraction=float((finger-lo)/(hi-lo)),
+                    tcp=model.fk(obsq)[:3,3].tolist()))
+                if e.done:break
+        else:
+            e.step(plan[i:j])
         i=j
         if opt.diagnostics and (i in boundaries or e.done):
             name=boundaries.get(i,"finished")
@@ -140,7 +207,9 @@ def evaluate(e,layout,base,opt,cold):
                                   target=plan[e.steps-1].tolist(),ee=frame["ee"].tolist()))
             for cam in ("head",diag.get("arm","left")):
                 Image.fromarray(frame["rgb"][cam]).save(case/(name+"_"+cam+".jpg"),quality=92)
-    if opt.diagnostics:save(case/"tracking.json",snapshots)
+    if opt.diagnostics:
+        save(case/"tracking.json",snapshots)
+        save(case/"proprio.json",proprio)
     info["motion_wall_s"]=time.monotonic()-motion
     info["simulation_s"]=e.steps/25.
     # Independent evaluation. Never use judge output for motion or termination.
@@ -150,7 +219,10 @@ def evaluate(e,layout,base,opt,cold):
     info["wall_s"]=time.monotonic()-begin
     save(case/"summary.json",info)
     print("SCORE",layout,info["success"],info.get("target_lift_m"),e.steps,flush=True)
-    if opt.capture_end:Image.fromarray(e.observe()["rgb"]["head"]).save(case/"end.png")
+    if opt.capture_end:
+        final_rgb=Image.fromarray(e.observe()["rgb"]["head"])
+        final_rgb.save(case/"end.png")
+        final_rgb.save(case/"end.jpg",quality=90)
     return info
 
 
@@ -166,7 +238,9 @@ def main():
     ap.add_argument("--plane",type=float)
     ap.add_argument("--tcp",type=float,default=.145)
     ap.add_argument("--capture-end",action="store_true")
+    ap.add_argument("--warm-camera",action="store_true")
     ap.add_argument("--anchor",action="store_true")
+    ap.add_argument("--slender",action="store_true")
     ap.add_argument("--diagnostics",action="store_true")
     opt=ap.parse_args()
     if not re.fullmatch("x5_[a-zA-Z0-9_]+",opt.tag) or not set(opt.layouts)<=set(range(15)) or len(set(opt.layouts))!=len(opt.layouts):ap.error("invalid run")
@@ -174,8 +248,8 @@ def main():
     from x5_env import X5Env
     from x5_run import args
     folder=DATA/opt.tag
-    folder.mkdir(exist_ok=False)
-    save(folder/"protocol.json",dict(options=vars(opt),hashes={f.name:filehash(f) for f in WORK.glob("x5_*.py")},
+    folder.mkdir(parents=True,exist_ok=False)
+    save(folder/"protocol.json",dict(options=vars(opt),config_seed=0,reset_seeds=opt.layouts,hashes={f.name:filehash(f) for f in WORK.glob("x5_*.py")},
                                     scored_by="RoboDojo native 200-step task reward",start=time.time()))
     e=X5Env(fast_reset=True,kit_args=args)
     cold=time.monotonic()-START
@@ -186,7 +260,7 @@ def main():
                 row=evaluate(e,layout,folder,opt,cold)
             except Exception as exc:
                 traceback.print_exc()
-                row=dict(layout=layout,mode=opt.mode,success=False,abort=type(exc).__name__)
+                row=dict(layout=layout,mode=opt.mode,success=False,abort=type(exc).__name__,reason=str(exc)[:175])
                 rows.append(row)
                 break
             rows.append(row)
