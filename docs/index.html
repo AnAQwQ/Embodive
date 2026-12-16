@@ -150,6 +150,7 @@ footer p{margin-right:auto}
   <a href="#top" class="brand"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Embodive</a>
   <nav aria-label="Research sections">
     <a href="#method">Approach</a>
+    <a href="#g1">G1 physics</a>
     <a href="#timing">Timing study</a>
     <a href="#limits">Limitations</a>
   </nav>
@@ -248,6 +249,23 @@ footer p{margin-right:auto}
         <li><div><h3>Observe the scene</h3><p>Four numbered objects sit in front of three bins. The video shows the original synthetic image sent to Skydive with a request to group the objects by kind.</p></div></li>
         <li><div><h3>Choose how far to plan</h3><p>The offline interface allows any basket order. The cloud trial fixed the order to cars, watches, cameras. The first text command arrived 0.954 s after the adapter logged the initial RGB frame locally. This interval includes transport.</p></div></li>
         <li><div><h3>Execute and check</h3><p>A local controller grouped all four objects and returned both grippers home in 7.412 s of kinematic playback. The video reconstructs the motion from logged poses. The controller sent no hardware commands.</p></div></li>
+      </ol>
+    </div>
+  </section>
+  <section id="g1" class="shell section split" aria-labelledby="g1Title">
+    <figure class="demo">
+      <video controls playsinline muted preload="metadata" width="1280" height="720" poster="../media/g1_cover.png" src="../media/g1_sort.mp4" aria-label="AgiBot G1 PhysX replay with gripper contacts">
+        <a href="../media/g1_sort.mp4">Open G1 replay</a>
+      </video>
+      <figcaption class="caption"><span>AgiBot G1 · 240 Hz physics · 2× playback</span><a href="../media/g1_sort.mp4">Open MP4 ↗</a></figcaption>
+    </figure>
+    <div class="method-copy">
+      <div class="overline">Control experiment</div>
+      <h2 id="g1Title">Does the decision change the motion?</h2>
+      <ol class="steps">
+        <li><div><h3>Replay a recorded decision</h3><p>On a custom table, an AgiBot G1-OmniPicker moves four free rigid blocks from calibrated positions. All four remained in their assigned bins after release. The replay uses measured robot and object poses.</p></div></li>
+        <li><div><h3>Exchange two assignments</h3><p>Only blocks 2 and 3 switched paths and destinations. All four obeyed the changed instruction. This run failed the original semantic rule as expected.</p></div></li>
+        <li><div><h3>Hold the grippers open</h3><p>The same arm commands moved zero blocks into bins. The three runs each covered 13,758 physics steps. The cloud agent took no part during those three replays.</p></div></li>
       </ol>
     </div>
   </section>

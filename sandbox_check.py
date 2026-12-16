@@ -64,4 +64,3 @@ def check(tmp):
     sp.run([str(BIN/"freefall"),"--help"],env={"HOME":tmp,"PATH":str(BIN)},
            cwd=tmp,preexec_fn=guard,timeout=8,stdout=sp.DEVNULL,check=True)
     print("FILESYSTEM_GUARD_OK",flush=True)
-

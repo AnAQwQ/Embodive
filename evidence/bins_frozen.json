@@ -1,0 +1,38 @@
+{
+  "conditions": {
+    "bins_open": [
+      "24|3|1",
+      [
+        "--open-control"
+      ]
+    ],
+    "bins_primary": [
+      "24|3|1",
+      []
+    ],
+    "bins_swapped": [
+      "34|2|1",
+      [
+        "--decision",
+        "34|2|1"
+      ]
+    ]
+  },
+  "measurement": "Four surrogate rigid blocks. One fixed recorded decision. No live inference.",
+  "sha256": {
+    "G1-Bridge/g1_bins.py": "be12296e4a13fa0dd3022e49b26e1c3bc1ae752ab71234119b2f6808994a1f5e",
+    "G1-Bridge/g1_bins_sim.py": "9d904f1bf622087648285386be23a48dd21369e77a6a39e3f20b9539be9598e5",
+    "G1-Bridge/g1_bins_suite.py": "9d87f892b2d4d01a454e0b77e32142a1e29a169f0e5b8788df89726e061644a5",
+    "G1-Bridge/results/sort_20261217_014402/precommit.json": "8d4798d542f9f05b601738f2cd90a93dd13c47862f7c1e8be328789b408a2b71",
+    "G1-Bridge/results/sort_20261217_014402/summary.json": "f92e7b252d55f56a407499d1788ff5d720d6c0a000239495beb168d32986173c",
+    "G1-GenieSim/GenieSimAssets/robot/G1_omnipicker/robot.usda": "e729ed3d3b44838628b7e9d4d412f9f02e90723dee3089ac71eb9bcc7c2df8b9",
+    "G1-GenieSim/batch_cups.py": "d872c6e88a781dfba83746197ade32ac1391a92d846b76b417bc59aa3556da5a",
+    "G1-GenieSim/cup_path.py": "d9b1ff18e55a5b50aa88602f08441d80726b018d485bc741efd37a3b78f178c7",
+    "G1-GenieSim/launch.sh": "7c46f3e2840158cc9349c71d752e2c564261ac8699deb01e1911eb024d9154b0",
+    "G1-GenieSim/measured_replay.py": "e5a4ca1af0831f5b9a293e1841665cbef6525929a50a3c2e18d18ea2a3d7d856",
+    "G1-GenieSim/run_isaac.py": "8f4dd68e640534cb5fff2484921e8af3aafeed4297b42007ce28aa03cc084d16",
+    "G1-GenieSim/stage_g1.py": "0dc2063b36c7bf5cda8854852940dada2779016836b83ee628cb25e33dc9ff7e",
+    "G1-GenieSim/task_assets.py": "3d39426838c200102e0e9af023ad91665f0691a5f8fec9a5118b15a5c51988d2"
+  },
+  "time": 1797446732.7176108
+}

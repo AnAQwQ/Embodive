@@ -1,0 +1,134 @@
+{
+  "passed": true,
+  "same_arm_commands_open": true,
+  "swapped_ids": [
+    "2",
+    "3"
+  ],
+  "evaluator_status": {
+    "bins_primary": 0,
+    "bins_swapped": 1,
+    "bins_open": 0
+  },
+  "process_returncodes": {
+    "bins_open": 0,
+    "bins_primary": 0,
+    "bins_swapped": 0
+  },
+  "trials": {
+    "bins_primary": {
+      "steps": 13758,
+      "simulation_s": 57.325,
+      "max_lift_mm": {
+        "3": 121.01668119430542,
+        "2": 121.0470199584961,
+        "1": 120.97316980361938,
+        "4": 121.00636959075928
+      },
+      "bilateral_lift_s": {
+        "3": 3.441666666666667,
+        "2": 5.054166666666666,
+        "1": 4.15,
+        "4": 4.329166666666667
+      },
+      "landed": {
+        "3": "watch",
+        "2": "car",
+        "1": "camera",
+        "4": "car"
+      },
+      "home_max_link_error_mm": 0.006718507089538939,
+      "transported": 4,
+      "semantic_match": true,
+      "wall_s": 28.81900477001909,
+      "arm_hashes": {
+        "3": "b667cc2859d82fef38c93bf379841be116b98988475acdd8c9db43ed4f756935",
+        "2": "936e6db70e1ac04cd0e7efb7fc88425632f4ed00099c0b52d9cf9d50c955b3fe",
+        "1": "e937c190ba7f3bdbada66a05ba82d3709c5ccda46565d3c1a16719b0be805a6a",
+        "4": "2036b803ac25810da3a2c98227f906db60e267ca5d9253f835709553f09dd446"
+      },
+      "sha256": {
+        "plan.json": "59cade494895cf9a708c8cf19ddeb8a3cca69d2e2416288f9a10a7c08cfa7e37",
+        "summary.json": "7d72daa2955864494dac18e8f0067c007cd5ed6a9611cfe05d6109da2b7dcb5f",
+        "steps.jsonl": "6241eb22abd9373992a8a07689e14a3608d6aadc4ee88b4f9a5804a437f39063",
+        "measured.usdc": "5078bd654c51d113ca009d67b1b7c9945556ef3e3fd08eefc98b0ced3f421d54"
+      }
+    },
+    "bins_swapped": {
+      "steps": 13758,
+      "simulation_s": 57.325,
+      "max_lift_mm": {
+        "3": 121.03903293609619,
+        "2": 120.0340986251831,
+        "1": 120.97001075744629,
+        "4": 121.00481986999512
+      },
+      "bilateral_lift_s": {
+        "3": 4.3375,
+        "2": 4.1375,
+        "1": 4.15,
+        "4": 4.329166666666667
+      },
+      "landed": {
+        "3": "car",
+        "2": "watch",
+        "1": "camera",
+        "4": "car"
+      },
+      "home_max_link_error_mm": 0.0066135140676298245,
+      "transported": 4,
+      "semantic_match": false,
+      "wall_s": 27.415305130998604,
+      "arm_hashes": {
+        "3": "6af1ae20a665d01740e9cf5bbed9edaa53d61228ca4ec62ca9dceb388afe5c87",
+        "2": "baebbeda7dba6f95ac749c36976eec198263a7b6172be0da17ecb4e34f18830e",
+        "1": "e937c190ba7f3bdbada66a05ba82d3709c5ccda46565d3c1a16719b0be805a6a",
+        "4": "2036b803ac25810da3a2c98227f906db60e267ca5d9253f835709553f09dd446"
+      },
+      "sha256": {
+        "plan.json": "7a4e88b880f0c2bbed5960f89ca7011abbeab633fd22a643f17efb9d2964e443",
+        "summary.json": "a4deb99d8f4208f8a72412cad65c0e4cdaeaf124eded408f1dfe3e946faee867",
+        "steps.jsonl": "a88d2afaf9a7e78d15c0f657cb65506c4553eaa2d21834b7d0c266be6df0bf7f",
+        "measured.usdc": "621d94e8bf8bc58b88e87bc5aabbbc33901f86b0e4e8cfcf8f1673080dc74125"
+      }
+    },
+    "bins_open": {
+      "steps": 13758,
+      "simulation_s": 57.325,
+      "max_lift_mm": {
+        "3": 5.9604644775390625e-05,
+        "2": 0.0,
+        "1": 0.0,
+        "4": 0.0
+      },
+      "bilateral_lift_s": {
+        "3": 0.0,
+        "2": 0.0,
+        "1": 0.0,
+        "4": 0.0
+      },
+      "landed": {
+        "3": null,
+        "2": null,
+        "1": null,
+        "4": null
+      },
+      "home_max_link_error_mm": 0.006579449068301185,
+      "transported": 0,
+      "semantic_match": true,
+      "wall_s": 24.91964195901528,
+      "arm_hashes": {
+        "3": "b667cc2859d82fef38c93bf379841be116b98988475acdd8c9db43ed4f756935",
+        "2": "936e6db70e1ac04cd0e7efb7fc88425632f4ed00099c0b52d9cf9d50c955b3fe",
+        "1": "e937c190ba7f3bdbada66a05ba82d3709c5ccda46565d3c1a16719b0be805a6a",
+        "4": "2036b803ac25810da3a2c98227f906db60e267ca5d9253f835709553f09dd446"
+      },
+      "sha256": {
+        "plan.json": "2a7dac87e0b8d144810c60074ad07bb2cf933de291475a0bb279d339f87ab743",
+        "summary.json": "1d56e46f941f0179570f5997118497b2177ebedfe17e6980883cb7ad5c08bc5b",
+        "steps.jsonl": "804e334420ccce6c7beafc56df1b73cc56061bce6a7ecad211e6c5359159c525",
+        "measured.usdc": "9f433ac5d1c1c18c9f3c2d6db2033ca2281827af84ff301e2a83887226130233"
+      }
+    }
+  }
+}

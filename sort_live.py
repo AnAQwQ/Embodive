@@ -155,4 +155,3 @@ def sort_trial(tmp,seed=None):
         report["latched_text"] = stream.sealed
         (dest/"summary.json").write_text(json.dumps(report,indent=2))
         print("SORT_REPORT finalized",report["connected"],report["frames_to_encoder"],report["success"],flush=True)
-

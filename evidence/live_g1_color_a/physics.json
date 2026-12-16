@@ -1,0 +1,13 @@
+{
+  "decision": "24|3|1",
+  "max_reset_error_m": 0.0,
+  "physical": true,
+  "plan_sha256": "789cbbc4e54fbfaa88c854c383b22497ddb0a97894e984fabb5de6d0322676b4",
+  "returncode": 0,
+  "semantic": true,
+  "summary_sha256": "53a4a4abeb071a5a892349f191915f49ce915de6960b5501df09e6308a0ab2f6",
+  "task": "g1_color_a",
+  "task_success": true,
+  "trace_sha256": "6241eb22abd9373992a8a07689e14a3608d6aadc4ee88b4f9a5804a437f39063",
+  "transported": 4
+}

@@ -1,0 +1,15 @@
+{
+  "attempts": 1,
+  "decision": "34|2|1",
+  "elapsed_s": 5.8493848770158365,
+  "first_rgb_to_response_s": 3.5963799953460693,
+  "first_text_from_launch_s": 5.530923445010558,
+  "hardware_commands": 0,
+  "precommit_sha256": "a047821102af945189b224eff0af49c2c8b3eb6cedde66cfadb0d5c733f563e3",
+  "raw_action": "23|1|4",
+  "semantically_correct": true,
+  "status": "received",
+  "task": "g1_color_b",
+  "transport": "Freefall v0.7.0",
+  "valid": true
+}

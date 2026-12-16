@@ -1,0 +1,65 @@
+{
+  "camera": "oblique, from robot toward +X, image left is +Y. See g1_movie.py",
+  "deadline_s": 1800,
+  "index": 0,
+  "order": "left to right",
+  "reference": {
+    "1": [
+      -0.024999983608722687,
+      -0.3789999186992645,
+      0.7670000195503235,
+      -1.7229163518095447e-07,
+      1.824813722350882e-07,
+      -1.3522735820004073e-08,
+      1.0
+    ],
+    "2": [
+      -0.024999983608722687,
+      0.37900009751319885,
+      0.7670000195503235,
+      -1.7229163518095447e-07,
+      1.824813722350882e-07,
+      -1.3522735820004073e-08,
+      1.0
+    ],
+    "3": [
+      0.004999988246709108,
+      0.29399996995925903,
+      0.7669999599456787,
+      -3.9070414459274616e-08,
+      -4.3876610789084225e-08,
+      -2.2999144810853522e-09,
+      1.0
+    ],
+    "4": [
+      0.005000018514692783,
+      -0.29399991035461426,
+      0.7670000195503235,
+      -1.46623321484185e-07,
+      1.5487253790524846e-07,
+      3.478111354482394e-09,
+      1.0
+    ]
+  },
+  "trials": [
+    {
+      "name": "g1_color_a",
+      "precommit_sha256": "48b623d9ff580c1659f1eaa469a4a5a73e72c52cf517efffddbc97ca654dd276"
+    },
+    {
+      "name": "g1_color_b",
+      "precommit_sha256": "a047821102af945189b224eff0af49c2c8b3eb6cedde66cfadb0d5c733f563e3"
+    }
+  ],
+  "version": {
+    "channel.py": "96d02e04b5ddef2d8cdbe0ee3d11ced0e78941daaf19d6d71fa9b8c1ada02a38",
+    "cloud_campaign.py": "a7cd38d65568c5c82792a77da7b842ce074629e9792df382e2e409a5db0ab433",
+    "g1_bins.py": "be12296e4a13fa0dd3022e49b26e1c3bc1ae752ab71234119b2f6808994a1f5e",
+    "g1_bins_sim.py": "9d904f1bf622087648285386be23a48dd21369e77a6a39e3f20b9539be9598e5",
+    "real_batch.py": "f8061d10c765f0050fcc88766cfa0fc7a03a17ad664914c472c73213d6c8e571",
+    "rgb_adapter.py": "b5886fbe160107c201da4ea74f20227cc3cda273e6b26b6e5bc712a16bff90e5",
+    "sandbox_check.py": "9ac7415ee4656a415f3359c1e94f72c0fd2d47674048d695c8b0a79a495b3637",
+    "sort_live.py": "2fa6f8e11fb363f73ac10c9baf1fbd1cf2bb70b846f420cefc8f39e14b140fdc"
+  },
+  "xyz_tolerance_m": 0.001
+}
