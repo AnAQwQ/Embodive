@@ -341,19 +341,31 @@ footer { border-top:1px solid var(--line); padding:.6rem 0 1.5rem }
 <p class="intro">这项任务使用双臂 ARX X5。目标是把桌面上的黑色充电宝抬升超过 100 毫米。Skydive 看了一张原生头部图，返回归一化坐标 418,391，换算为 640 × 480 图上的像素点 (267,187)。后续三次物理试验都复用这个点，没有重新询问模型。</p>
 <div class="pair">
 <figure><img width="640" height="480" loading="lazy" src="../evidence/x5_anchor2/x5_d7/head.jpg" alt="重置后的桌面，黑色充电宝位于白盘左上方"><figcaption>第三版初态。材质尚未完全加载，初始帧的桌面和小车偏黑。</figcaption></figure>
-<figure><img width="640" height="480" loading="lazy" src="../evidence/x5_anchor2/x5_d7/end.jpg" alt="仿真左夹爪已夹起黑色充电宝，桌面的木纹可见"><figcaption>原生终态。第 110 个控制步抬升 106.9 毫米，奖励 1，得分 100。</figcaption></figure>
+<figure><img width="640" height="480" loading="lazy" src="../evidence/x5_anchor2/x5_d7/end.jpg" alt="仿真左夹爪已夹起黑色充电宝，桌面的木纹可见"><figcaption>原生终态。第 110 个控制步抬升 106.9 毫米，原生奖励 1，换算为 100 分。</figcaption></figure>
 </div>
 <div style="overflow-x:auto"><table>
 <caption>同一开发场景的迭代记录，每版重新初始化一次</caption>
-<thead><tr><th>版本</th><th>抓位决策</th><th>控制步</th><th>终态抬升</th><th>原生分</th></tr></thead>
+<thead><tr><th>版本</th><th>抓位决策</th><th>控制步</th><th>终态抬升</th><th>任务得分</th></tr></thead>
 <tbody>
 <tr><th><a href="../evidence/x5_delayed7_cloud/results.json">原版</a></th><td>对边候选偏离云点 28.8 像素</td><td>129</td><td>≈ 0 mm</td><td>0</td></tr>
 <tr><th><a href="../evidence/x5_anchor1/results.json">第一版修正</a></th><td>靠近云点，沿局部短轴夹持</td><td>129</td><td>0 mm</td><td>0</td></tr>
 <tr><th><a href="../evidence/x5_anchor2/results.json">第二版修正</a></th><td>保留短轴，调整单目厚度先验</td><td>110</td><td>106.9 mm</td><td>100</td></tr>
 </tbody></table></div>
-<p class="small">原始头图和重置图存在小幅像素差异。每版均核验指令、相机、关节、局部图像差和位移，未移动目标点。第三版把夹持高度从 28.52 降至 16.50 毫米，同时改变投影面和进近角度。无法把改善归因到某个单独参数。推理时物理时钟暂停。本局用于开发，不能并入六局对照或当成独立泛化成功率。</p>
+<p class="small">原始头图和重置图存在小幅像素差异。每版均核验指令、相机、关节、局部图像差和位移，未移动目标点。第三版把夹持高度从 28.52 降至 16.50 毫米，同时改变投影面和进近角度。无法把改善归因到某个单独参数。云端读取的是先前归档的帧。三次重置后均在动作开始前完成本地规划。本局用于开发，不能并入六局对照或当成独立泛化成功率。</p>
 <p class="resource"><a href="../evidence/x5_d7/preview.jpg">模型原始视角预览</a><a href="../evidence/live_x5_d7/summary.json">云端点位</a><a href="../evidence/x5_anchor2/x5_d7/transfer.json">重置检查</a><a href="../evidence/x5_anchor2/x5_d7/proprio.json">每步关节状态</a><a href="../evidence/x5_delayed7_dino/results.json">本地检测器首次对照失败</a></p>
-<!--LOCAL_SIX-->
+</section>
+<section class="study" id="reference" aria-labelledby="reference-title">
+<p class="kicker">RoboDojo　双臂 ARX X5 · 独立六局</p>
+<h2 id="reference-title">六局抓取，四次抬升超过 10 厘米</h2>
+<p class="intro">这一组用服务器上的 Grounding DINO Tiny 读取指令和头部相机图像。按预先登记的顺序，六个布局均只尝试一次。剪刀、塑料铲和两辆玩具车成功，海螺和闹钟失败。</p>
+<div class="pair">
+<figure><img width="640" height="480" loading="lazy" src="../evidence/x5_reference01_0/x5_d0/end.jpg" alt="手臂夹住薄荷绿剪刀"><figcaption>布局 0 · 第 109 步，薄荷绿剪刀抬升 107.2 毫米。</figcaption></figure>
+<figure><img width="640" height="480" loading="lazy" src="../evidence/x5_reference01_2/x5_d2/end.jpg" alt="海螺留在桌面，右边的白色小风扇倒下"><figcaption>布局 2 · 目标是海螺，首框落在风扇上。末帧可见风扇倒下，海螺仍在原处。</figcaption></figure>
+</div>
+<p class="summary">闹钟那一局的首框覆盖了目标，末帧中闹钟已翻倒，终态比初态低 22.6 毫米。每局机器人只接收一条本地生成的计划，推理时仿真暂停，最多 200 步。第 0 局从感知到首个动作耗时 148 秒，其中约 130 秒花在模型载入上。六局的总成绩不能用于估计云端模型的成功率。</p>
+<p class="small"><a href="https://github.com/Roboparty/skydive-RUA/blob/main/docs/robodojo/README.md">Skydive-RUA 的报告</a>给出 Skydive JSON 方案 2/6，推理时仿真继续运行，动作预算为 1,500 步。模型和执行条件不同，尚不能判定两种框架的相对性能。</p>
+<div class="resource"><a href="general_pickup.html">展开全部六局图像和计时 →</a><a href="../evidence/x5_reference01/manifest.json">冻结条件</a><a href="../evidence/x5_reference01/results.json">逐局记录</a></div>
+<!--RESIDENT-->
 </section>
 
   <section class="study" id="synthetic" aria-labelledby="synthetic-title">

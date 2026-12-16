@@ -1,0 +1,25 @@
+{
+  "layout": 2,
+  "status": "execution_failed",
+  "returncode": 0,
+  "reward": 0.0,
+  "score": 0.0,
+  "steps": 133,
+  "lift_m": 5.960464477539063e-08,
+  "first_box": {
+    "score": 0.4618338644504547,
+    "box": [
+      347.0658874511719,
+      117.46985626220703,
+      397.26385498046875,
+      198.59765625
+    ]
+  },
+  "branch": "box",
+  "thin_prior": false,
+  "close": 0.1882019974810854,
+  "reason": null,
+  "first_action_s": 15.943222314002924,
+  "motion_s": 13.572680272976868,
+  "total_s": 115.20729682198726
+}

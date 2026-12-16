@@ -1,0 +1,6 @@
+# Versions used for the portable checks on CPython 3.13.13.
+# Install separately from either Isaac Sim environment.
+numpy==2.4.6
+opencv-python==4.13.0.92
+pillow==13.0.0
+scipy==1.17.1

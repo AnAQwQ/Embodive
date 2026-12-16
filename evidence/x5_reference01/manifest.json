@@ -1,0 +1,76 @@
+{
+  "tag": "x5_reference01",
+  "ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "config_seed": 0,
+  "reset_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "flags": [
+    "--mode",
+    "dino",
+    "--detector-device",
+    "cpu",
+    "--anchor",
+    "--slender",
+    "--warm-camera",
+    "--capture-end"
+  ],
+  "cap": 200,
+  "deadline_s": 520,
+  "paused": true,
+  "independent_processes": true,
+  "on_failure": "count as zero, no retry",
+  "policy": "top valid box only",
+  "versions": {
+    "isaacsim": "5.1.0.0",
+    "torch": "2.7.0",
+    "transformers": "4.57.6"
+  },
+  "python": "3.11.18",
+  "revision": "1c1755931445fa74c4ccf3a6dcd240fc9bf2f85e",
+  "assets": {
+    "Assets/Eval_Layout/RoboDojo/arx_x5/0/general_pickup_0.json": "7d8ff4adb75e08ac7c7bdb0f8a0429cd7fedd6c9138a074d9f143c0fb8761ddd",
+    "Assets/Eval_Layout/RoboDojo/arx_x5/0/general_pickup_1.json": "e58e1675f00ab258aef7943d5af67e1a5507ae91bfd8966101413722e83b162a",
+    "Assets/Eval_Layout/RoboDojo/arx_x5/0/general_pickup_2.json": "21994263f52c9b502697354d3d295a42173de6e2764c6d1045e6080c16bff638",
+    "Assets/Eval_Layout/RoboDojo/arx_x5/0/general_pickup_3.json": "3df058fc65b8c241a5310d8b5f9bf1b402cd9ff8447a47dafb7367dd19a00072",
+    "Assets/Eval_Layout/RoboDojo/arx_x5/0/general_pickup_4.json": "568076aa64385d3ee8e7f5678a3ada4811caf6c7d2fedbc029539052dd85b5a8",
+    "Assets/Eval_Layout/RoboDojo/arx_x5/0/general_pickup_5.json": "f3d0bd725f38d7ccf3143181f78ac7712aa67147b2784a00d735d56a78b59ba5",
+    "Assets/Robots/x5/X5A.urdf": "7aaa308a1a5b6a213d914db86ba09ddd6252f25cb498ac9a148bfa6c7166a423",
+    "env_cfg/arx_x5.yml": "7691350159fdeca92fd1b0b2da36913464ccdea3f3251eefb0176aa51db0807f",
+    "task/RoboDojo/config/general_pickup.yml": "35de68117cb0ed596b30db1c62f1f9090f2cd1237242a03d5aaeb7186e791d93",
+    "third_party/IsaacLab/apps/isaaclab.python.kit": "f61b5d4b28adca8e758d6dcba315671c5118f8cb9ae9beafb366415d2a61ff4e"
+  },
+  "detector": {
+    "added_tokens.json": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2",
+    "config.json": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a",
+    "model.safetensors": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+    "preprocessor_config.json": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60",
+    "special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "tokenizer_config.json": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "hashes": {
+    "x5_anchor.py": "064c0f8c5a927ec9f7f26d79fd58fe0faad7f8f49c0fffe91fc854520fbeac4e",
+    "x5_detect.py": "ed112365ac935b7156f1aa2b5f2208c8293bac2f2b2bc0fb43889c2e8fbe8500",
+    "x5_env.py": "92d5ecd79b02283a4cd7991c37b08152943079f02941e1615e704dac601565d3",
+    "x5_eval.py": "0c901476ce3e13f46f3a779c7a4cfddf142d198d10dda8614a31c791ee55a17c",
+    "x5_motion.py": "183555ad5dead5b0f01cdcb2af640eb9624e2661540dee998b4fb33095eadd75",
+    "x5_perception.py": "ab83638a23cd1e129bb178e4a07be0b5b42bf65bbb6dd57c98c17d041cef6206",
+    "x5_policy.py": "5f83455231dd3faf98d0db490438d2c8babbbd50b1ec3920c6faf984249a4848",
+    "x5_run.py": "10081ce3c68f11fe4d57cf0764a1860591047de51de4aa13dd7b9e1ae961a354",
+    "x5_suite.py": "96d368e234ada6aab88482093e7715c14911869338a24a9c60866b862c1c5c43"
+  }
+}

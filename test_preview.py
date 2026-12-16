@@ -11,7 +11,7 @@ from server import create_server
 
 
 ROOT = Path(__file__).resolve().parent
-REPORTS = ("/docs/report_zh.html", "/docs/index.html")
+REPORTS = ("/docs/report_zh.html", "/docs/index.html", "/docs/general_pickup.html")
 MOVIE = "/media/cloud_g1.mp4"
 
 

@@ -1,0 +1,24 @@
+{
+  "camera": "oblique, from robot toward +X, image left is +Y. See g1_movie.py",
+  "deadline_s": 1800,
+  "index": 2,
+  "order": "left to right",
+  "reference": {},
+  "trials": [
+    {
+      "name": "x5_d7",
+      "precommit_sha256": "2fac41df7cba5de2f58bc85e7ed6627f2a9681ccc8196eb42b113b4fab691fad"
+    }
+  ],
+  "version": {
+    "channel.py": "96d02e04b5ddef2d8cdbe0ee3d11ced0e78941daaf19d6d71fa9b8c1ada02a38",
+    "cloud_campaign.py": "a7cd38d65568c5c82792a77da7b842ce074629e9792df382e2e409a5db0ab433",
+    "g1_bins.py": "be12296e4a13fa0dd3022e49b26e1c3bc1ae752ab71234119b2f6808994a1f5e",
+    "g1_bins_sim.py": "9d904f1bf622087648285386be23a48dd21369e77a6a39e3f20b9539be9598e5",
+    "real_batch.py": "f8061d10c765f0050fcc88766cfa0fc7a03a17ad664914c472c73213d6c8e571",
+    "rgb_adapter.py": "b5886fbe160107c201da4ea74f20227cc3cda273e6b26b6e5bc712a16bff90e5",
+    "sandbox_check.py": "9ac7415ee4656a415f3359c1e94f72c0fd2d47674048d695c8b0a79a495b3637",
+    "sort_live.py": "2fa6f8e11fb363f73ac10c9baf1fbd1cf2bb70b846f420cefc8f39e14b140fdc"
+  },
+  "xyz_tolerance_m": 0.001
+}

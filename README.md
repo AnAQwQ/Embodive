@@ -56,9 +56,9 @@ Embodive 将低频视觉决策和高频执行分开。云端看一张图，按�
 
 [黑色充电宝的原始头部相机图](evidence/x5_d7/head.png) · [云端输入](evidence/live_x5_d7/input.png) · [首答](evidence/live_x5_d7/summary.json) · [重置检查](evidence/x5_anchor2/x5_d7/transfer.json) · [成功终帧](evidence/x5_anchor2/x5_d7/end.jpg)
 
-[General Pickup](https://robodojo-benchmark.com/doc/sim-tasks/general-pickup/) 采用双臂 ARX X5。开发布局 7 要求把黑色充电宝抬起 10 厘米。Skydive 一次返回 `418,391`，从首帧写入到收到回答历时 1.249 秒。将坐标换算为头图像素 (267,187)。三个版本重置环境后复用同一云点，核验相机、指令、关节和像素对齐。仿真在推理时暂停。
+[General Pickup](https://robodojo-benchmark.com/doc/sim-tasks/general-pickup/) 采用双臂 ARX X5。开发布局 7 要求把黑色充电宝抬起 10 厘米。Skydive 一次返回 `418,391`，从首帧写入到收到回答历时 1.249 秒。将坐标换算为头图像素 (267,187)。三个版本重置环境后复用同一云点，核验相机、指令、关节和像素对齐。云端读取的是归档帧，三次重置后都在动作开始前完成本地规划。原生奖励达到成功条件时，本地适配器将任务得分记为 100。
 
-| 本地规划的改动 | 执行步数 | 原生得分 |
+| 本地规划的改动 | 执行步数 | 任务得分 |
 |---|---:|---:|
 | [初始规划](evidence/x5_delayed7_cloud/results.json) 选择了离云点约 74.5 mm 的候选 | 129 | 0 |
 | [局部短轴](evidence/x5_anchor1/results.json) 把抓位约束到云点附近 | 129 | 0 |
@@ -66,9 +66,30 @@ Embodive 将低频视觉决策和高频执行分开。云端看一张图，按�
 
 最后一版在仿真时间 4.4 秒时抬起 **106.9 mm**。同一开发场景用于诊断和修改控制器，三次试验只涉及一次模型定位。另一次[本地检测器对照](evidence/x5_delayed7_dino/results.json)没有找到对向夹持位置。初始头图的材质尚未完全加载。首次开发进程继续重置到布局 6 时未通过稳定性检查。布局 8 的[首次预热](evidence/x5_warm8/results.json)未能读到图像，[第二次](evidence/x5_warm8b/results.json)因读取时钟的接口层级有误而中止，两次都没有发出动作。
 
+### 六个预先冻结的 RoboDojo 布局
+
+**本地 Grounding DINO Tiny（CPU）与动作规划通过 4/6，全部六局都有原生判定。** 每局在独立进程中取一张头部图，按指令选取通过尺寸和面积筛选的最高分框，生成一条最多 200 个控制步的轨迹。原生评分只用于验收和终止。无重试，推理时暂停物理仿真。完整记录见[逐局图像与时延](docs/general_pickup.html)、[冻结清单](evidence/x5_reference01/manifest.json)和[批次结果](evidence/x5_reference01/results.json)。
+
+| 布局 | 物体 | 控制步 | 末态相对起点高度 | 任务得分 |
+|---|---|---:|---:|---:|
+| 0 | 薄荷绿剪刀 | 109 | +107.2 mm | 100 |
+| 1 | 淡紫色塑料铲 | 105 | +107.2 mm | 100 |
+| 2 | 海螺 | 133 | 约 0 mm | 0 |
+| 3 | 白色玩具车 | 106 | +104.7 mm | 100 |
+| 4 | 蓝色赛车模型 | 99 | +103.6 mm | 100 |
+| 5 | 薄荷绿闹钟 | 124 | −22.6 mm | 0 |
+
+海螺那局首框覆盖了风扇，末帧中风扇已倒下。闹钟那局的首框覆盖目标，但末帧显示闹钟翻倒，未达到抬升要求。原生抓取分数不能反映对非目标物的全部扰动。另在开发布局 8 用[五次状态记录](evidence/x5_warm8c/x5_d8/warmup.json)确认预热没有推进物理时钟或关节。画面加载后，模型把黄色卷尺认作黄色条纹滚筒，[原生验收](evidence/x5_warm8c/results.json)失败。
+
+两个开发画面上的[提示词对照](evidence/probe01/results.json)只改类别描述，记录检测框中心首次落入人工参考框的排名。充电宝从第 3 升到第 2，滚筒从保留的四个候选均未命中变为第 3。两张图均未让目标排到第一，无法据此决定执行抓取。
+
+[Skydive-RUA 的 RoboDojo 报告](https://github.com/Roboparty/skydive-RUA/blob/main/docs/robodojo/README.md)在 Skydive JSON 配置中记录 2/6，使用 1,500 步预算且推理时仿真继续运行。本地六局没有调用 Skydive。模型、时间推进和动作预算都不同，不能按分数比值宣称追平或提升两倍。
+
+六局整局墙钟合计 1,357.3 秒，包括启动、重置、检测、规划、执行和退出。第 0 局仅模型加载就用了 130.0 秒。完整实验保留这些成本，另对已录图像做常驻模型测量。
+
 ## 本地运行
 
-基础演示需要 Python 3.10+ 和 Pillow。诊断和测试另需 NumPy、SciPy、OpenCV。浏览器演示只监听回环地址，支持手动分篮与中断，不消耗云端额度。
+基础演示需要 Python 3.10+ 和 Pillow。完整测试和离线核验需要 Python 3.11+、Pillow、NumPy、SciPy 和 OpenCV。可在独立 Python 3.13 环境中用 [requirements-verify.txt](requirements-verify.txt) 安装本次验收用的四项依赖。浏览器演示只监听回环地址，支持手动分篮与中断，不消耗云端额度。
 
 ```sh
 python -B server.py --port 18775

@@ -1,0 +1,114 @@
+{
+  "attempts": [
+    {
+      "layout": 1,
+      "mode": "dino",
+      "task": "general_pickup",
+      "kit_launch_s": 89.42420324997511,
+      "reset_s": 57.4200257579796,
+      "instruction": "Pick up the lavender plastic shovel by 10 cm.",
+      "paused": true,
+      "head_sha256": "5b29f9cdd425f0dac2ec4cdb761342c01eb09152abbad0471054dc5f0d4d77e4",
+      "native_limit": 200,
+      "warm_camera_s": 1.0915019740350544,
+      "success": true,
+      "branch": "box",
+      "branch_evidence": [
+        {
+          "threshold": 0.55,
+          "reason": "not_found"
+        },
+        {
+          "threshold": 0.6,
+          "reason": "not_found"
+        },
+        {
+          "threshold": 0.65,
+          "reason": "supported",
+          "angle_deg": 155.17261505126953,
+          "width_m": 0.028819095858919005,
+          "shift_m": 0.003474543824946828,
+          "pad_pixels": [
+            14,
+            14
+          ]
+        },
+        {
+          "threshold": 0.7,
+          "reason": "supported",
+          "angle_deg": 160.68572235107422,
+          "width_m": 0.028614763683616116,
+          "shift_m": 0.0037518584899894998,
+          "pad_pixels": [
+            15,
+            14
+          ]
+        }
+      ],
+      "detector_center": [
+        481.36863708496094,
+        239.09483337402344
+      ],
+      "detection": {
+        "query": "lavender plastic shovel.",
+        "candidates": [
+          {
+            "score": 0.4692479074001312,
+            "box": [
+              451.9900207519531,
+              187.05374145507812,
+              510.74725341796875,
+              291.13592529296875
+            ]
+          },
+          {
+            "score": 0.3594149649143219,
+            "box": [
+              170.47201538085938,
+              227.70303344726562,
+              208.86305236816406,
+              327.5238342285156
+            ]
+          },
+          {
+            "score": 0.20831142365932465,
+            "box": [
+              241.11126708984375,
+              243.1364288330078,
+              311.1152648925781,
+              293.30767822265625
+            ]
+          },
+          {
+            "score": 0.20527666807174683,
+            "box": [
+              385.0358581542969,
+              207.05075073242188,
+              428.6533203125,
+              246.83045959472656
+            ]
+          }
+        ],
+        "inference_s": 4.446549440966919,
+        "model_load_s": 7.3805907079949975,
+        "device": "cpu",
+        "warm": false,
+        "weights_sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+      },
+      "perception_wall_s": 12.834176821052097,
+      "planning_wall_s": 0.15292207396123558,
+      "plan_sha256": "ceb09ff4f5a64e9acbd1307a05a06f7d3250cfdeccb8cd69d3285c64adcb330f",
+      "planned": 123,
+      "first_action_s": 12.992014403105713,
+      "motion_wall_s": 10.797818585997447,
+      "simulation_s": 4.2,
+      "steps": 105,
+      "target_lift_m": 0.10723692178726196,
+      "score": 100.0,
+      "reward": 1.0,
+      "wall_s": 23.793679343070835
+    }
+  ],
+  "successes": 1,
+  "not_started": []
+}

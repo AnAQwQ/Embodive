@@ -1,6 +1,6 @@
 # Running Embodive
 
-Use a clean Python environment for local checks. Run physics separately on a workstation with the required simulators and licensed assets. All interfaces in this repository target simulation.
+Use CPython 3.11 or later for full local checks. The tested CPython 3.13 packages are pinned in requirements-verify.txt. The portable verifier uses the SHA-256 file digest helper added in Python 3.11. Run physics separately on a workstation with the required simulators and licensed assets. All interfaces in this repository target simulation.
 
 ## Portable evidence
 
@@ -79,6 +79,21 @@ The offline suite uses a different observation path. After 200 settling steps, p
 Run `python -B /path/to/Embodive/x5_suite.py x5_reference01` from the RoboDojo checkout in its Linux simulator environment. Use a new tag in a new workspace. Freeze the six layout files, model, scripts and configuration before starting. In order 0 through 5, use one process per layout with a 520 s whole-process limit and a 200-command upper bound. Each layout has one observation and at most one planned trajectory. Keep the highest-scoring detection after score, size and area filtering. The shape screen may select a short-axis candidate. The physical planner separately decides whether to apply the thin-object prior. Invalid observations, missing proposals, unsuccessful motion and engineering aborts all count against the denominator. The terminal task reward determines success. Keep failures even if Kit exits normally.
 
 [Skydive-RUA’s RoboDojo report](https://github.com/Roboparty/skydive-RUA/blob/main/docs/robodojo/README.md) gives 2 of 6 for its Skydive JSON configuration under a 1,500-step budget, with the simulator running during inference. Our frozen six use a local CPU detector, paused planning and scripted IK. No comparison of model quality or relative speed follows from these different protocols.
+
+### Optional offline perception checks
+
+The illustrative cloud point was collected on a saved head frame, before three independent physics resets. Full joint feedback is archived for the successful transfer. For the first two failures the portable records contain plans, summaries and selected snapshots. Released scripts include changes made after those development runs. The verifier identifies differences from their collection hashes. Native reward is read directly. The adapter maps a success to 100 points and otherwise calls the original task score function.
+
+For the two-frame query comparison use `python -B prompt_probe.py --source evidence`. This requires the checked local detector, with the directory structure above. The windows were manually drawn on two development images before this comparison. A box center inside a reference window does not establish a viable grasp. The roller reference spans its handle and the space between parts.
+
+For resident playback, run each backend separately from a fresh process. Use the original RoboDojo copy of the URDF. A new run tag writes to results without overwriting archived evidence.
+
+```sh
+python -B resident.py resident_cpu_replay cpu --source evidence
+python -B resident.py resident_gpu_replay cuda --source evidence
+```
+
+The runner checks hashes of the model files, six images, URDF and original plan files. It binds observation and calibration hashes at replay time, since the simulator summaries do not carry those two digests. The first pass is recorded separately. Three additional six-frame sweeps measure repeated inference with loaded weights. Single-image wall time includes preprocessing and prediction, excluding RGB hashing, planning and simulator time. Sweep times include RGB hashing. The process setup measurement includes imports and evidence loading after the script starts. Identical predictions for a given frame share one offline IK calculation. No native reward is recomputed. Timing on a shared host is descriptive and subject to contention and filesystem caching. Numerical equivalence on recorded images cannot establish a speedup or success rate under concurrent simulation.
 
 ## Interpreting performance
 

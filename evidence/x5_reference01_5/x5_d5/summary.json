@@ -1,0 +1,115 @@
+{
+  "layout": 5,
+  "mode": "dino",
+  "task": "general_pickup",
+  "kit_launch_s": 65.07769771502353,
+  "reset_s": 44.383600982953794,
+  "instruction": "Pick up the mint green alarm clock by 10 cm.",
+  "paused": true,
+  "head_sha256": "5051fa9b33dd92fd6533011dbd774d3fc9774527b7eff6e96520f6d671067562",
+  "native_limit": 200,
+  "warm_camera_s": 1.6894217600347474,
+  "success": false,
+  "branch": "box",
+  "branch_evidence": [
+    {
+      "threshold": 0.55,
+      "reason": "width_or_shift",
+      "angle_deg": 116.59317016601562,
+      "width_m": 0.09919473757062425,
+      "shift_m": 0.004364454966980267
+    },
+    {
+      "threshold": 0.6,
+      "reason": "width_or_shift",
+      "angle_deg": 116.57321166992189,
+      "width_m": 0.09819507918024818,
+      "shift_m": 0.004149551444810967
+    },
+    {
+      "threshold": 0.65,
+      "reason": "width_or_shift",
+      "angle_deg": 116.57319068908691,
+      "width_m": 0.09784382363891847,
+      "shift_m": 0.004325393983892149
+    },
+    {
+      "threshold": 0.7,
+      "reason": "width_or_shift",
+      "angle_deg": 114.55790710449219,
+      "width_m": 0.0970919912748492,
+      "shift_m": 0.004690369943566655
+    }
+  ],
+  "detector_center": [
+    521.2894744873047,
+    245.2887954711914
+  ],
+  "detection": {
+    "query": "mint green alarm clock.",
+    "candidates": [
+      {
+        "score": 0.3806889057159424,
+        "box": [
+          479.0014953613281,
+          213.2681427001953,
+          563.5774536132812,
+          277.3094482421875
+        ]
+      },
+      {
+        "score": 0.3089889883995056,
+        "box": [
+          479.17034912109375,
+          213.4150390625,
+          563.581787109375,
+          277.1427001953125
+        ]
+      },
+      {
+        "score": 0.225772887468338,
+        "box": [
+          466.04486083984375,
+          212.52999877929688,
+          638.605224609375,
+          477.3409729003906
+        ]
+      },
+      {
+        "score": 0.21341891586780548,
+        "box": [
+          324.7476806640625,
+          205.90524291992188,
+          446.86346435546875,
+          302.0509033203125
+        ]
+      },
+      {
+        "score": 0.19742949306964874,
+        "box": [
+          466.80914306640625,
+          212.4971923828125,
+          564.9933471679688,
+          308.02325439453125
+        ]
+      }
+    ],
+    "inference_s": 5.7123819490661845,
+    "model_load_s": 74.75866106699686,
+    "device": "cpu",
+    "warm": false,
+    "weights_sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+  },
+  "perception_wall_s": 92.53043713397346,
+  "planning_wall_s": 0.3152235000161454,
+  "plan_sha256": "7a45b7da2be4fc17cfa59ac2264374f2b23a75f83756dbe04f1bf8e39c8abbb2",
+  "planned": 124,
+  "first_action_s": 92.84915394103155,
+  "motion_wall_s": 15.052315193926916,
+  "simulation_s": 4.96,
+  "steps": 124,
+  "target_lift_m": -0.02260911464691162,
+  "score": 0.0,
+  "reward": 0.0,
+  "wall_s": 107.90397460304666
+}

@@ -172,6 +172,16 @@ def main():
     must(seeds==[1239146168,*range(18421,18426)],"missing sort trial")
     controls()
     offsets()
+    from verify_transfer import verify_transfer
+    from verify_reference import verify_reference, verify_probe, verify_resident
+    dev = verify_transfer()
+    print("X5 development point and transfer verified:", dev["first_answer"])
+    statuses=verify_reference()
+    must(statuses==["success","success","execution_failed","success","success","execution_failed"],"changed suite")
+    must(verify_probe()==[3,2,None,3], "changed prompt probe")
+    print("Four of six local X5 trials and both prompt pairs verified.")
+    for tag in ("resident_cpu01",):
+        print("Warm median, seconds:",tag,round(verify_resident(tag),6))
     from visual_check import check
     end=read(E/"visual_check.json")
     for label in ("a","b","open"):

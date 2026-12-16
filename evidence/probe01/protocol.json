@@ -1,0 +1,31 @@
+{
+  "inputs": {
+    "x5_d7": [
+      "black power bank.",
+      "power bank.",
+      [
+        241,
+        158,
+        294,
+        219
+      ],
+      "73e81ca3c513072ff0d6a068a5714a23c722faaa6b36aec60dbe63f1ec295221"
+    ],
+    "x5_warm8c/x5_d8": [
+      "paint roller with yellow stripes.",
+      "paint roller.",
+      [
+        412,
+        151,
+        493,
+        213
+      ],
+      "bc0ac30e6eaf44705f6b97618adfcc5fa62ba11a33169c770e7f5d4fba5100d5"
+    ]
+  },
+  "weights": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+  "hit": "box center inside reference",
+  "t": 1797456074.9904647,
+  "detector": "ed112365ac935b7156f1aa2b5f2208c8293bac2f2b2bc0fb43889c2e8fbe8500",
+  "code": "033d68e3c9bfd8fcb19bc144824e91f4c3afd833a97974eee33fe0e29a6443b6"
+}

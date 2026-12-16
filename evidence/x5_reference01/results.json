@@ -1,0 +1,157 @@
+{
+  "manifest_sha256": "62b1395b8cd2752628fc21b10b8f6e1e47d506d50eba9de824efcf30bd3c4664",
+  "rows": [
+    {
+      "layout": 0,
+      "status": "success",
+      "returncode": 0,
+      "reward": 1.0,
+      "score": 100.0,
+      "steps": 109,
+      "lift_m": 0.10717111825942993,
+      "first_box": {
+        "score": 0.7501930594444275,
+        "box": [
+          471.67718505859375,
+          173.802490234375,
+          509.5741271972656,
+          261.46368408203125
+        ]
+      },
+      "branch": "slender",
+      "thin_prior": true,
+      "close": 0.0848334924925022,
+      "reason": null,
+      "first_action_s": 148.01135560590774,
+      "motion_s": 11.233111890032887,
+      "total_s": 436.2267797300592
+    },
+    {
+      "layout": 1,
+      "status": "success",
+      "returncode": 0,
+      "reward": 1.0,
+      "score": 100.0,
+      "steps": 105,
+      "lift_m": 0.10723692178726196,
+      "first_box": {
+        "score": 0.4692479074001312,
+        "box": [
+          451.9900207519531,
+          187.05374145507812,
+          510.74725341796875,
+          291.13592529296875
+        ]
+      },
+      "branch": "box",
+      "thin_prior": false,
+      "close": 0.10611275892348318,
+      "reason": null,
+      "first_action_s": 12.992014403105713,
+      "motion_s": 10.797818585997447,
+      "total_s": 176.19571763300337
+    },
+    {
+      "layout": 2,
+      "status": "execution_failed",
+      "returncode": 0,
+      "reward": 0.0,
+      "score": 0.0,
+      "steps": 133,
+      "lift_m": 5.960464477539063e-08,
+      "first_box": {
+        "score": 0.4618338644504547,
+        "box": [
+          347.0658874511719,
+          117.46985626220703,
+          397.26385498046875,
+          198.59765625
+        ]
+      },
+      "branch": "box",
+      "thin_prior": false,
+      "close": 0.1882019974810854,
+      "reason": null,
+      "first_action_s": 15.943222314002924,
+      "motion_s": 13.572680272976868,
+      "total_s": 115.20729682198726
+    },
+    {
+      "layout": 3,
+      "status": "success",
+      "returncode": 0,
+      "reward": 1.0,
+      "score": 100.0,
+      "steps": 106,
+      "lift_m": 0.10471755266189575,
+      "first_box": {
+        "score": 0.3995581269264221,
+        "box": [
+          454.1290283203125,
+          215.24488830566406,
+          504.67108154296875,
+          242.4239501953125
+        ]
+      },
+      "branch": "slender",
+      "thin_prior": true,
+      "close": 0.29957619092237014,
+      "reason": null,
+      "first_action_s": 59.595490317908116,
+      "motion_s": 12.893352873041295,
+      "total_s": 178.88206120789982
+    },
+    {
+      "layout": 4,
+      "status": "success",
+      "returncode": 0,
+      "reward": 1.0,
+      "score": 100.0,
+      "steps": 99,
+      "lift_m": 0.10360115766525269,
+      "first_box": {
+        "score": 0.8049965500831604,
+        "box": [
+          417.11492919921875,
+          248.64002990722656,
+          480.471435546875,
+          292.9723815917969
+        ]
+      },
+      "branch": "box",
+      "thin_prior": false,
+      "close": 0.33582954545454546,
+      "reason": null,
+      "first_action_s": 66.83917903003749,
+      "motion_s": 12.773895032005385,
+      "total_s": 226.70946681289934
+    },
+    {
+      "layout": 5,
+      "status": "execution_failed",
+      "returncode": 0,
+      "reward": 0.0,
+      "score": 0.0,
+      "steps": 124,
+      "lift_m": -0.02260911464691162,
+      "first_box": {
+        "score": 0.3806889057159424,
+        "box": [
+          479.0014953613281,
+          213.2681427001953,
+          563.5774536132812,
+          277.3094482421875
+        ]
+      },
+      "branch": "box",
+      "thin_prior": false,
+      "close": 0.36363636363636365,
+      "reason": null,
+      "first_action_s": 92.84915394103155,
+      "motion_s": 15.052315193926916,
+      "total_s": 224.11344937596004
+    }
+  ],
+  "successes": 4,
+  "registered": 6
+}

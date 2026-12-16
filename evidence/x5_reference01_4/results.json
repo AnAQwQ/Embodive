@@ -1,0 +1,94 @@
+{
+  "attempts": [
+    {
+      "layout": 4,
+      "mode": "dino",
+      "task": "general_pickup",
+      "kit_launch_s": 91.17178935999982,
+      "reset_s": 47.57068504905328,
+      "instruction": "Pick up the blue race toy car by 10 cm.",
+      "paused": true,
+      "head_sha256": "c93d75e0822056412222160a73ee92c9bd7195fd677dc7a7d30c2446a080bb31",
+      "native_limit": 200,
+      "warm_camera_s": 1.5200895039597526,
+      "success": true,
+      "branch": "box",
+      "branch_evidence": [
+        {
+          "threshold": 0.55,
+          "reason": "not_elongated"
+        },
+        {
+          "threshold": 0.6,
+          "reason": "supported",
+          "angle_deg": 100.14845752716064,
+          "width_m": 0.052961887590282725,
+          "shift_m": -0.0054198897256750676,
+          "pad_pixels": [
+            17,
+            12
+          ]
+        },
+        {
+          "threshold": 0.65,
+          "reason": "supported",
+          "angle_deg": 91.9116849899292,
+          "width_m": 0.04945627064269818,
+          "shift_m": -0.005704343897994499,
+          "pad_pixels": [
+            13,
+            18
+          ]
+        },
+        {
+          "threshold": 0.7,
+          "reason": "supported",
+          "angle_deg": 72.80238342285156,
+          "width_m": 0.04537454637432117,
+          "shift_m": -0.0028517077895026926,
+          "pad_pixels": [
+            8,
+            8
+          ]
+        }
+      ],
+      "detector_center": [
+        448.7931823730469,
+        270.8062057495117
+      ],
+      "detection": {
+        "query": "blue race toy car.",
+        "candidates": [
+          {
+            "score": 0.8049965500831604,
+            "box": [
+              417.11492919921875,
+              248.64002990722656,
+              480.471435546875,
+              292.9723815917969
+            ]
+          }
+        ],
+        "inference_s": 4.542313475976698,
+        "model_load_s": 58.10819787008222,
+        "device": "cpu",
+        "warm": false,
+        "weights_sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+      },
+      "perception_wall_s": 66.70044102298561,
+      "planning_wall_s": 0.13527650001924485,
+      "plan_sha256": "f018428d1d8ca42428a208b5e72766d517128e87e1c2697eb128bc55c3a93f3d",
+      "planned": 117,
+      "first_action_s": 66.83917903003749,
+      "motion_wall_s": 12.773895032005385,
+      "simulation_s": 3.96,
+      "steps": 99,
+      "target_lift_m": 0.10360115766525269,
+      "score": 100.0,
+      "reward": 1.0,
+      "wall_s": 79.61557668400928
+    }
+  ],
+  "successes": 1,
+  "not_started": []
+}
