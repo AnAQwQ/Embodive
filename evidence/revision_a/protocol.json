@@ -1,0 +1,31 @@
+{
+  "code": "a9e0d4e89359032229a4dbf38795e9f62697cb5dbfabc34e4f73e62847d316d0",
+  "source": "05328e6241091257697173da6ec56fa8804325b94ba42fdcd43697209356fc7e",
+  "ids": [
+    12,
+    13,
+    14
+  ],
+  "limit_s": 520,
+  "inputs": {
+    "12": {
+      "head.png": "3d1ca645d930ee487ee145eed03ff4dc778590c4d1bba3b9118adbe0444f5c9b",
+      "camera.json": "8cda8687e52752b5ed0d1041947d1cf2319b5fdf7a58b8da2bea1028d2876af4",
+      "obs.json": "6d76256f59d0599987560e88066eacb88e8a8ed886cfb5c8cc4d3f40a4c3b004",
+      "dino.json": "c560f1dfeee04ca9f4596c178185d49f17a8ec757e31be4fe571776dacec27cf"
+    },
+    "13": {
+      "head.png": "d91fa304eb2f3972a600054623ef01a8f3c11437d26d84be4838ea5a6edc1ab0",
+      "camera.json": "8cda8687e52752b5ed0d1041947d1cf2319b5fdf7a58b8da2bea1028d2876af4",
+      "obs.json": "91611961bc1c9427bf5c600fe5aa75af75d46ba0b02236ca4fad22404b57b46f",
+      "dino.json": "e77a3aab32d5f80752f46bbd2e98bdd022d4e0311391181639346167b29f93b1"
+    },
+    "14": {
+      "head.png": "d5389f6335666371b72567f12d425b8613ba3e796cd75dddbee91744f34493bb",
+      "camera.json": "8cda8687e52752b5ed0d1041947d1cf2319b5fdf7a58b8da2bea1028d2876af4",
+      "obs.json": "3193306d1b6b9ab7558e6d9b4e85400c81b1a0847fa19476bb73b34f8dbb4344",
+      "dino.json": "065526de8e8957fa5b84634d6b5b172cb54cc883285249545e0c6fff170b5b4a"
+    }
+  },
+  "selection": "all three screened offline. One new trial per eligible edit. No tuning or substitutions."
+}

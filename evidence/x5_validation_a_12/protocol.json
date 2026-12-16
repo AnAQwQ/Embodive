@@ -1,0 +1,36 @@
+{
+  "options": {
+    "tag": "x5_validation_a_12",
+    "layouts": [
+      12
+    ],
+    "mode": "dino",
+    "detector_device": "cuda",
+    "close": null,
+    "height": null,
+    "plane": null,
+    "tcp": 0.145,
+    "capture_end": true,
+    "warm_camera": true,
+    "anchor": true,
+    "slender": true,
+    "diagnostics": false
+  },
+  "config_seed": 0,
+  "reset_seeds": [
+    12
+  ],
+  "hashes": {
+    "x5_env.py": "92d5ecd79b02283a4cd7991c37b08152943079f02941e1615e704dac601565d3",
+    "x5_policy.py": "5f83455231dd3faf98d0db490438d2c8babbbd50b1ec3920c6faf984249a4848",
+    "x5_motion.py": "183555ad5dead5b0f01cdcb2af640eb9624e2661540dee998b4fb33095eadd75",
+    "x5_suite.py": "96d368e234ada6aab88482093e7715c14911869338a24a9c60866b862c1c5c43",
+    "x5_run.py": "10081ce3c68f11fe4d57cf0764a1860591047de51de4aa13dd7b9e1ae961a354",
+    "x5_perception.py": "ab83638a23cd1e129bb178e4a07be0b5b42bf65bbb6dd57c98c17d041cef6206",
+    "x5_eval.py": "0c901476ce3e13f46f3a779c7a4cfddf142d198d10dda8614a31c791ee55a17c",
+    "x5_detect.py": "ed112365ac935b7156f1aa2b5f2208c8293bac2f2b2bc0fb43889c2e8fbe8500",
+    "x5_anchor.py": "064c0f8c5a927ec9f7f26d79fd58fe0faad7f8f49c0fffe91fc854520fbeac4e"
+  },
+  "scored_by": "RoboDojo native 200-step task reward",
+  "start": 1797459267.1683857
+}

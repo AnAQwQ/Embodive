@@ -1,0 +1,52 @@
+{
+  "registered": 3,
+  "rows": [
+    {
+      "layout": 12,
+      "status": "execution_failed",
+      "score": 0.0,
+      "reward": 0.0,
+      "lift_m": -1.7881393432617188e-07,
+      "steps": 127,
+      "roundtrip_s": 1.5612247809767723,
+      "inference_s": 1.286709523992613,
+      "perception_s": 2.952908362960443,
+      "planning_s": 0.19978464499581605,
+      "first_s": 3.155576420016587,
+      "within_20_s": true,
+      "total_s": 206.14038375299424
+    },
+    {
+      "layout": 13,
+      "status": "execution_failed",
+      "score": 0.0,
+      "reward": 0.0,
+      "lift_m": 5.960464477539063e-08,
+      "steps": 128,
+      "roundtrip_s": 0.44624438998289406,
+      "inference_s": 0.4249439749401063,
+      "perception_s": 0.6114733170252293,
+      "planning_s": 0.10170812101569027,
+      "first_s": 0.7161206640303135,
+      "within_20_s": true,
+      "total_s": 78.19809219206218
+    },
+    {
+      "layout": 14,
+      "status": "no_supported_foreground",
+      "score": 0.0,
+      "reward": 0.0,
+      "lift_m": 0.0,
+      "steps": 0,
+      "roundtrip_s": 0.15210578497499228,
+      "inference_s": 0.1313853459432721,
+      "perception_s": 0.31907235202379525,
+      "planning_s": 0.019980160053819418,
+      "first_s": null,
+      "within_20_s": false,
+      "total_s": 49.416943836025894
+    }
+  ],
+  "manifest_sha256": "05328e6241091257697173da6ec56fa8804325b94ba42fdcd43697209356fc7e",
+  "successes": 0
+}

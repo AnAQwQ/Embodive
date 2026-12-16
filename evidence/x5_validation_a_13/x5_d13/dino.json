@@ -1,0 +1,34 @@
+{
+  "query": "yellow slotted spatula.",
+  "candidates": [
+    {
+      "score": 0.7652658224105835,
+      "box": [
+        198.7405548095703,
+        188.6679229736328,
+        318.5138854980469,
+        234.92111206054688
+      ]
+    }
+  ],
+  "binding": {
+    "nonce": "1a0bf461bfc12dd878081a89e1b4851d",
+    "deadline": 810169.131918501,
+    "layout": 13,
+    "sequence": 2,
+    "episode": "x5_validation_a_13",
+    "inputs": {
+      "head.png": "d91fa304eb2f3972a600054623ef01a8f3c11437d26d84be4838ea5a6edc1ab0",
+      "obs.json": "91611961bc1c9427bf5c600fe5aa75af75d46ba0b02236ca4fad22404b57b46f",
+      "camera.json": "8cda8687e52752b5ed0d1041947d1cf2319b5fdf7a58b8da2bea1028d2876af4"
+    }
+  },
+  "device": "cuda",
+  "warm": true,
+  "weights_sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+  "inference_s": 0.4249439749401063,
+  "model_load_s": 0.0,
+  "rgb_sha256": "637bd68c9e7b27f28731c359d6f9083b3813ff26b18702fe845cf0f39647d8f5",
+  "worker_s": 0.43721463705878705,
+  "request_sha256": "98e22e4327564482500b3fd24c7bf7cc91dcf7e157a9a0ab429409112650b9c2"
+}

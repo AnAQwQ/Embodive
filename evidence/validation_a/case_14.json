@@ -1,0 +1,15 @@
+{
+  "layout": 14,
+  "status": "no_supported_foreground",
+  "score": 0.0,
+  "reward": 0.0,
+  "lift_m": 0.0,
+  "steps": 0,
+  "roundtrip_s": 0.15210578497499228,
+  "inference_s": 0.1313853459432721,
+  "perception_s": 0.31907235202379525,
+  "planning_s": 0.019980160053819418,
+  "first_s": null,
+  "within_20_s": false,
+  "total_s": 49.416943836025894
+}

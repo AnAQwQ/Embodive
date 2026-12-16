@@ -1,0 +1,8 @@
+{
+  "device": "cuda",
+  "passes": 4,
+  "code": "b007eadedb897c0febba842c5932859d03e09c975c2db2466b566b806e3d4484",
+  "probe": "033d68e3c9bfd8fcb19bc144824e91f4c3afd833a97974eee33fe0e29a6443b6",
+  "started": 1797458433.0209217,
+  "python": "3.11.18"
+}

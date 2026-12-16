@@ -1,0 +1,119 @@
+{
+  "layout": 14,
+  "mode": "dino",
+  "task": "general_pickup",
+  "kit_launch_s": 13.379523104988039,
+  "reset_s": 31.789016491966322,
+  "instruction": "Pick up the USB-C hub adapter by 10 cm.",
+  "paused": true,
+  "head_sha256": "d5389f6335666371b72567f12d425b8613ba3e796cd75dddbee91744f34493bb",
+  "native_limit": 200,
+  "warm_camera_s": 1.0529415709897876,
+  "success": false,
+  "branch": "box",
+  "branch_evidence": [
+    {
+      "threshold": 0.55,
+      "reason": "not_found"
+    },
+    {
+      "threshold": 0.6,
+      "reason": "not_found"
+    },
+    {
+      "threshold": 0.65,
+      "reason": "not_found"
+    },
+    {
+      "threshold": 0.7,
+      "reason": "not_found"
+    }
+  ],
+  "detector_center": [
+    552.8149871826172,
+    326.1929168701172
+  ],
+  "detection": {
+    "query": "usb-c hub adapter.",
+    "candidates": [
+      {
+        "score": 0.3082774877548218,
+        "box": [
+          466.6357116699219,
+          240.69155883789062,
+          638.9942626953125,
+          411.69427490234375
+        ]
+      },
+      {
+        "score": 0.3061477243900299,
+        "box": [
+          335.8798522949219,
+          238.64076232910156,
+          402.6527099609375,
+          278.5108947753906
+        ]
+      },
+      {
+        "score": 0.26241910457611084,
+        "box": [
+          32.07036590576172,
+          242.87535095214844,
+          115.52963256835938,
+          310.13330078125
+        ]
+      },
+      {
+        "score": 0.2448226660490036,
+        "box": [
+          295.32489013671875,
+          424.1204833984375,
+          344.03778076171875,
+          478.5970458984375
+        ]
+      },
+      {
+        "score": 0.22112764418125153,
+        "box": [
+          466.87823486328125,
+          241.34779357910156,
+          611.254150390625,
+          311.270751953125
+        ]
+      }
+    ],
+    "binding": {
+      "nonce": "de9a31a5cd7cd6a1d2532a50accd3975",
+      "deadline": 810232.671060416,
+      "layout": 14,
+      "sequence": 3,
+      "episode": "x5_validation_a_14",
+      "inputs": {
+        "head.png": "d5389f6335666371b72567f12d425b8613ba3e796cd75dddbee91744f34493bb",
+        "obs.json": "3193306d1b6b9ab7558e6d9b4e85400c81b1a0847fa19476bb73b34f8dbb4344",
+        "camera.json": "8cda8687e52752b5ed0d1041947d1cf2319b5fdf7a58b8da2bea1028d2876af4"
+      }
+    },
+    "device": "cuda",
+    "warm": true,
+    "weights_sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+    "inference_s": 0.1313853459432721,
+    "model_load_s": 0.0,
+    "rgb_sha256": "b67ce13b8dc3e64585e36d6b670042cf47f29326504794e0e8ab2382ed246651",
+    "worker_s": 0.14188362995628268,
+    "request_sha256": "f613dca4238d576f91020ac853db6bfed7103cea0090c43a886220dcc5f2a14c"
+  },
+  "perception_wall_s": 0.31907235202379525,
+  "planning_wall_s": 0.019980160053819418,
+  "plan_sha256": "1c2557988f3fe3c1f4acb1982882c715482428f89ad300b2630ef20b8b96ce02",
+  "planned": 0,
+  "first_action_s": null,
+  "failure": "no_supported_foreground",
+  "motion_wall_s": 3.723893314599991e-06,
+  "simulation_s": 0.0,
+  "steps": 0,
+  "target_lift_m": 0.0,
+  "score": 0.0,
+  "reward": 0.0,
+  "wall_s": 0.3425025150645524
+}

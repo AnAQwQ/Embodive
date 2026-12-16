@@ -365,7 +365,42 @@ footer { border-top:1px solid var(--line); padding:.6rem 0 1.5rem }
 <p class="summary">闹钟那一局的首框覆盖了目标，末帧中闹钟已翻倒，终态比初态低 22.6 毫米。每局机器人只接收一条本地生成的计划，推理时仿真暂停，最多 200 步。第 0 局从感知到首个动作耗时 148 秒，其中约 130 秒花在模型载入上。六局的总成绩不能用于估计云端模型的成功率。</p>
 <p class="small"><a href="https://github.com/Roboparty/skydive-RUA/blob/main/docs/robodojo/README.md">Skydive-RUA 的报告</a>给出 Skydive JSON 方案 2/6，推理时仿真继续运行，动作预算为 1,500 步。模型和执行条件不同，尚不能判定两种框架的相对性能。</p>
 <div class="resource"><a href="general_pickup.html">展开全部六局图像和计时 →</a><a href="../evidence/x5_reference01/manifest.json">冻结条件</a><a href="../evidence/x5_reference01/results.json">逐局记录</a></div>
-<!--RESIDENT-->
+<h3>让视觉模型常驻，减少重复等待</h3>
+<p>保持检测器、FP32 精度、六张原始输入和规划器一致，各启动一个独立的 CPU 或 GPU 进程。先按顺序处理六张图，再按相同顺序运行三轮。下表的热态时间来自每端 18 次重复预测。</p>
+<div style="overflow-x:auto"><table>
+<caption>离线单图检测耗时，单位为秒</caption>
+<thead><tr><th>常驻模型</th><th>加载</th><th>首次预测</th><th>热态中位数</th><th>热态范围</th></tr></thead>
+<tbody><tr><th><a href="../evidence/resident_cpu01/results.json">CPU · 4 线程</a></th><td>30.311</td><td>8.449</td><td>4.588</td><td>4.371–4.783</td></tr>
+<tr><th><a href="../evidence/resident_cuda01/results.json">RTX 5090</a></th><td>19.003</td><td>6.554</td><td>0.128</td><td>0.105–0.230</td></tr></tbody>
+</table></div>
+<p class="small">两端热态检测中位数相差约 35.9 倍。规划分支和选臂保持一致，规划抓点最大偏移约 0.001 毫米。此处没有运行仿真或云端推理，重复输入也没有提供更多独立场景。识别错误依然存在。</p>
+<h3>三局中有两局在 20 秒内进入动作循环，抬升达标 0/3</h3>
+<p>常驻的 RTX 5090 检测进程与 Isaac Sim 同时运行。模型只在先前的布局 0 图像上预热一次。三个新布局各自重置，沿用同一抓取策略，每局只允许一次计划。布局 12 和 13 分别执行了 127、128 步。布局 14 的最高分框覆盖机械臂，未找到可抓取的前景，因此没有执行动作。</p>
+<div style="overflow-x:auto"><table>
+<caption>与仿真进程同时运行，单位为秒</caption>
+<thead><tr><th>布局</th><th>检测</th><th>请求往返</th><th>感知</th><th>规划</th><th>首动作</th><th>整局</th><th>抓取</th></tr></thead>
+<tbody><tr><th><a href="../evidence/x5_validation_a_12/x5_d12/summary.json">12</a></th><td>1.287</td><td>1.561</td><td>2.953</td><td>0.200</td><td>3.156</td><td>206.140</td><td>未完成</td></tr><tr><th><a href="../evidence/x5_validation_a_13/x5_d13/summary.json">13</a></th><td>0.425</td><td>0.446</td><td>0.611</td><td>0.102</td><td>0.716</td><td>78.198</td><td>未完成</td></tr><tr><th><a href="../evidence/x5_validation_a_14/x5_d14/summary.json">14</a></th><td>0.131</td><td>0.152</td><td>0.319</td><td>0.020</td><td>—</td><td>49.417</td><td>未执行</td></tr></tbody></table></div>
+<p class="small">进程准备、模型初始化和单帧预热分别耗时 47.36、30.21 和 11.20 秒，合计 88.76 秒，未计入逐局用时。首动作计时从保存观察后开始，到动作循环入口为止，包含检测、跨进程交接和规划。它不包含场景加载和重置，也没有测量关节开始运动的物理时刻。 检测包含在请求往返内，请求往返包含在感知内。整局另计每次配置检查、仿真启动和收尾。与之前的六局使用不同布局。</p>
+<details><summary>布局 12 · Pick up the conch shell by 10 cm. · 未完成</summary><div class="pair"><figure><a href="../evidence/x5_validation_a_12/x5_d12/head.png"><img src="../evidence/x5_validation_a_12/x5_d12/head.png" width="640" height="480" loading="lazy" alt="布局 12 的原始头部图"></a><figcaption>实际检测输入</figcaption></figure><figure><img src="../evidence/x5_validation_a_12/x5_d12/end.jpg" width="640" height="480" loading="lazy" alt="布局 12 的验收视图"><figcaption>末态高度变化约 0 毫米，奖励 0</figcaption></figure></div></details><details><summary>布局 13 · Pick up the yellow slotted spatula by 10 cm. · 未完成</summary><div class="pair"><figure><a href="../evidence/x5_validation_a_13/x5_d13/head.png"><img src="../evidence/x5_validation_a_13/x5_d13/head.png" width="640" height="480" loading="lazy" alt="布局 13 的原始头部图"></a><figcaption>实际检测输入</figcaption></figure><figure><img src="../evidence/x5_validation_a_13/x5_d13/end.jpg" width="640" height="480" loading="lazy" alt="布局 13 的验收视图"><figcaption>末态高度变化约 0 毫米，奖励 0</figcaption></figure></div></details><details><summary>布局 14 · Pick up the USB-C hub adapter by 10 cm. · 未完成</summary><div class="pair"><figure><a href="../evidence/x5_validation_a_14/x5_d14/head.png"><img src="../evidence/x5_validation_a_14/x5_d14/head.png" width="640" height="480" loading="lazy" alt="布局 14 的原始头部图"></a><figcaption>实际检测输入</figcaption></figure><figure><img src="../evidence/x5_validation_a_14/x5_d14/end.jpg" width="640" height="480" loading="lazy" alt="布局 14 的验收视图"><figcaption>末态高度变化约 0 毫米，奖励 0</figcaption></figure></div></details>
+<div class="resource"><a href="../evidence/validation_a/manifest.json">登记条件</a><a href="../evidence/validation_a/startup.json">常驻模型准备耗时</a><a href="../evidence/validation_a/results.json">三局汇总</a></div>
+<h3 id="posthoc">针对两次失败的开发复测，抬升达标 1/2</h3>
+<p>看过三局结果后，为细柄和机械臂误检各加了一条规则。先对全部三张旧图筛查，固定筛查结果和代码，再为符合条件的布局各重置一次。海螺未触发改动。复测重新拍摄头部图，每局独立加载 CUDA 检测模型。只有相同指令和相同纠错条件在新画面上再次出现，才允许执行修改后的计划。</p>
+<h4>布局 13 · 黄色漏铲</h4>
+<div class="pair">
+<figure><a href="../evidence/revision_a/trial_13/x5_d13/head.png"><img src="../evidence/revision_a/trial_13/x5_d13/head.png" width="640" height="480" loading="lazy" alt="黄色漏铲复测输入"></a><figcaption>重置后采集的头部图</figcaption></figure>
+<figure><a href="../evidence/revision_a/trial_13/x5_d13/end.jpg"><img src="../evidence/revision_a/trial_13/x5_d13/end.jpg" width="640" height="480" loading="lazy" alt="黄色漏铲复测末帧"></a><figcaption>第 111 步，抬升 102.1 毫米</figcaption></figure>
+</div>
+<p>锅铲的细柄宽度估计约 25 毫米，单目估计的物体高度却有 62 毫米。新方案将夹持高度从 28.52 毫米降到 16 毫米，把反投影参考平面设在桌面上方 9 毫米。第 111 步时目标抬高 102.1 毫米，原生奖励为 1。</p>
+<div class="resource"><a href="../evidence/revision_a/trial_13/x5_d13/dino.json">候选框与得分</a><a href="../evidence/revision_a/trial_13/x5_d13/review.json">新旧规划</a><a href="../evidence/revision_a/trial_13/x5_d13/summary.json">本局验收</a></div>
+<h4>布局 14 · USB 集线器</h4>
+<div class="pair">
+<figure><a href="../evidence/revision_a/trial_14/x5_d14/head.png"><img src="../evidence/revision_a/trial_14/x5_d14/head.png" width="640" height="480" loading="lazy" alt="USB 集线器复测输入"></a><figcaption>重置后采集的头部图</figcaption></figure>
+<figure><a href="../evidence/revision_a/trial_14/x5_d14/end.jpg"><img src="../evidence/revision_a/trial_14/x5_d14/end.jpg" width="640" height="480" loading="lazy" alt="USB 集线器复测末帧"></a><figcaption>未执行动作，抬升 0 毫米</figcaption></figure>
+</div>
+<p>USB 集线器的首次检测中，机械臂框和目标框得分分别为 0.3083 和 0.3061。新规则只允许在首框缺乏前景支持且两框分数接近时尝试第二个框。重置后，目标框以 0.3025 超过机械臂框的 0.2911。原方案能规划出 124 步，纠错条件却未再次触发。按测试约定，执行 0 步，计失败。</p>
+<div class="resource"><a href="../evidence/revision_a/trial_14/x5_d14/dino.json">候选框与得分</a><a href="../evidence/revision_a/trial_14/x5_d14/review.json">新旧规划</a><a href="../evidence/revision_a/trial_14/x5_d14/summary.json">本局验收</a></div>
+<p class="small">原三局成绩保留为 0/3。复测在已知失败场景上进行，同一新画面的旧方案只做规划，没有另行执行。因此无法单独归因于夹持高度，也不能从这两局估计新场景的成功率。</p>
+<div class="resource"><a href="../evidence/revision_a/protocol.json">筛查输入</a><a href="../evidence/revision_a/reviewed.json">冻结记录</a><a href="../evidence/revision_a/results.json">两局汇总</a></div>
 </section>
 
   <section class="study" id="synthetic" aria-labelledby="synthetic-title">

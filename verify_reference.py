@@ -141,6 +141,152 @@ def verify_resident(tag):
     return r["warm_median_s"]
 
 
+def verify_validation():
+    from gpu_validation import audit, FLAGS as gpu_flags, FILES
+    tag="validation_a"
+    folder=E/tag
+    m=read(folder/"manifest.json")
+    rec=read(folder/"results.json")
+    cold=read(folder/"startup.json")
+    ref=read(E/SUITE/"manifest.json")
+    require(m["tag"]==tag and m["ids"]==[12,13,14] and m["deadline_s"]==520 and
+            m["first_action_threshold_s"]==20 and m["cap"]==200 and m["flags"]==gpu_flags and
+            m["reference"]==sha(E/SUITE/"manifest.json") and m["model"]==WEIGHTS and
+            m["code"]=={name:sha(ROOT/name) for name in FILES},"changed GPU registration")
+    base=E/f"{SUITE}_0/x5_d0"
+    require(sha(base/"head.png")==m["warmup_image"] and sha(base/"obs.json")==m["warmup_observation"]
+            and cold["dtype"]==["torch.float32"],"wrong warmup")
+    require(rec["registered"]==len(rec["rows"])==3 and sha(folder/"manifest.json")==rec["manifest_sha256"],
+            "missing validation episode")
+    nonces=set()
+    sent=0
+    for i,row in zip(m["ids"],rec["rows"]):
+        require(row["layout"]==i and row==read(folder/f"case_{i}.json"),"changed validation order")
+        case=E/f"x5_{tag}_{i}"/f"x5_d{i}"
+        if row["status"] in ("abort","timeout"):
+            require("error" in row or row["status"]=="timeout","missing abort code")
+            continue
+        req=read(case/"ready.json")
+        require(req["nonce"] not in nonces and req["sequence"]==i-11, "repeated GPU exchange")
+        nonces.add(req["nonce"])
+        measured=audit(case,ref,i,req["nonce"])
+        require(all(row[k]==v for k,v in measured.items()),"wrong GPU summary")
+        with Image.open(case/"head.png") as im:
+            require(hashlib.sha256(im.convert("RGB").tobytes()).hexdigest()==read(case/"dino.json")["rgb_sha256"],
+                    "wrong GPU pixels")
+        with Image.open(case/"end.jpg") as im:im.load()
+        require(0<row["inference_s"]<=row["roundtrip_s"]<=row["perception_s"], "GPU timing order")
+        sent+=row["within_20_s"]
+    require(sum(row["status"]=="success" for row in rec["rows"])==rec["successes"],"native reward count")
+    final=rec["rows"][-1]
+    require(final["status"]=="no_supported_foreground" and final["steps"]==0 and final["first_s"] is None,
+            "changed abstention")
+    return dict(within_20s=sent,successful=rec["successes"],registered=rec["registered"])
+
+
+def verify_revision():
+    """Reconcile the pre-run selection, fresh inputs, actions and native scores."""
+    import math
+    from refinement import thin, recover_box
+    from x5_eval import first_box
+    from x5_detect import noun
+
+    group=E/"revision_a"
+    reg=read(group/"protocol.json")
+    ids=reg["ids"]
+    require(ids==[12,13,14] and reg["limit_s"]==LIMIT and reg["code"]==sha(ROOT/"refinement.py")
+            and reg["source"]==sha(E/"validation_a/manifest.json"),"revision source changed")
+    frozen=["protocol.json","eligible.json",*[f"screen_{i}.json" for i in ids]]
+    require(read(group/"reviewed.json")=={name:sha(group/name) for name in frozen},"screen changed")
+
+    def check_trigger(audit,pred):
+        prior=audit["original"]
+        result=audit["revised"]
+        box,_=first_box(pred,640,480)
+        rank=1
+        reason="unchanged"
+        valid=False
+        if thin(box,prior):
+            reason="thin_handle"
+            if result["ok"]:
+                a,b=prior["grasp"],result["grasp"]
+                shift=math.hypot(a["u"]-b["u"],a["v"]-b["v"])
+                require(math.isclose(shift,audit["pixel_shift"]) and result["grasp_height_m"]==.016
+                        and result["projection_height_m"]==.009,"wrong thin handle correction")
+                valid=shift<=12 and .014<=b["width"]<=.035
+        elif recover_box(pred,prior["reason"]):
+            reason="unsupported_gripper_region"
+            rank=2
+            valid=result["ok"] and .02<=result["grasp"]["width"]<=.08
+        else:
+            require(prior==result,"unexplained plan change")
+        valid=valid and result["estimated_tip_clearance_m"]>=.001 and result["tool_separation_m"]>=.115
+        require((rank,reason,valid)==(audit["rank"],audit["reason"],audit["eligible"]),"changed trigger")
+        return valid
+
+    selected=[]
+    for i in ids:
+        case=E/f"x5_validation_a_{i}/x5_d{i}"
+        screen=read(group/f"screen_{i}.json")
+        require(reg["inputs"][str(i)]=={n:sha(case/n) for n in ("head.png","camera.json","obs.json","dino.json")}
+                and screen["original"]==read(case/"plan.json")["proposal"],"wrong parent for revision")
+        if check_trigger(screen,read(case/"dino.json")):selected.append(i)
+    require(selected==read(group/"eligible.json")==read(group/"started.json")["ids"]==[13,14],"changed selection")
+    report=read(group/"results.json")
+    require(report["attempts"]==len(selected)==len(report["rows"]),"missing revision case")
+    for i,row in zip(selected,report["rows"]):
+        case=group/f"trial_{i}/x5_d{i}"
+        require(row["layout"]==i and row==read(case/"summary.json"),"wrong revision summary")
+        files=("head.png","obs.json","camera.json","dino.json","review.json","plan.json")
+        require(row["hashes"]=={n:sha(case/n) for n in files},"changed revision artifacts")
+        for file in ("head.png","end.jpg","render24.jpg"):
+            with Image.open(case/file) as image:
+                image.load()
+                require(image.size==(640,480),"unexpected X5 image size")
+        pred=read(case/"dino.json")
+        target=read(case/"obs.json")["instruction"]
+        require(pred["weights_sha256"]==WEIGHTS and pred["device"]=="cuda" and pred["query"]==noun(target)
+                and not pred["warm"],"wrong revision detector")
+        warm=read(case/"warmup.json")
+        boot=warm["boot"]
+        start=boot["before"]
+        require(boot["renders"]==10 and [r["n"] for r in warm["rows"]]==[12,24],"wrong pre-roll")
+        for state in [boot["after"],boot["first"],*[r["clock"] for r in warm["rows"]]]:
+            require(state["commands"]==start["commands"]==0 and state["frame"]==start["frame"]
+                    and state["substep"]==start["substep"] and abs(state["sim_time"]-start["sim_time"])<=1e-6
+                    and len(state["joints"])==len(start["joints"])==14
+                    and all(abs(x-y)<=1e-6 for x,y in zip(state["joints"],start["joints"])),"revision pre-roll drift")
+        review=read(case/"review.json")
+        parent=E/f"x5_validation_a_{i}/x5_d{i}"
+        require(target==read(parent/"obs.json")["instruction"],"changed instruction")
+        if i==13:
+            require(review["reason"]=="thin_handle" and row["success"] and row["steps"]==111
+                    and row["planned"]==129 and round(row["lift_m"]*1000,1)==102.1,
+                    "wrong spatula trial")
+        if i==14:
+            require(review["reason"]=="unchanged" and review["original"]["steps"]==124
+                    and not row["allowed"] and row["planned"]==row["steps"]==0
+                    and row["reward"]==row["lift_m"]==0,"wrong abstention trial")
+            old=read(parent/"dino.json")["candidates"][:2]
+            new=pred["candidates"][:2]
+            require([round(c["score"],4) for c in old+new]==[.3083,.3061,.3025,.2911],"box scores")
+            for a,b in zip(old,reversed(new)):
+                require(len(a["box"])==len(b["box"])==4 and
+                        max(abs(x-y) for x,y in zip(a["box"],b["box"]))<1,"wrong ranking change")
+        allowed=(check_trigger(review,pred) and review["reason"]==read(group/f"screen_{i}.json")["reason"])
+        actions=read(case/"plan.json")["actions"]
+        require(allowed==row["allowed"]==bool(actions) and row["planned"]==len(actions)
+                and 0<=row["steps"]<=len(actions)<=200,"unauthorized revision plan")
+        require(all(len(a)==14 and all(math.isfinite(v) for v in a) for a in actions),"invalid X5 command")
+        if allowed:
+            require(review["revised"]["steps"]==len(actions) and row["steps"]>0,"missing revision trajectory")
+        success=row["steps"]>0 and row["reward"]>.999
+        require(row["success"]==success and (not success or row["lift_m"]>.1 and row["score"]==100)
+                and (success or row["steps"]==len(actions)),"changed revision reward")
+    require(sum(row["success"] for row in report["rows"])==report["successes"],"revision total")
+    return report["successes"],report["attempts"]
+
+
 if __name__=="__main__":
     print(verify_reference())
     print(verify_probe())

@@ -1,0 +1,12 @@
+{
+  "nonce": "de9a31a5cd7cd6a1d2532a50accd3975",
+  "deadline": 810232.671060416,
+  "layout": 14,
+  "sequence": 3,
+  "episode": "x5_validation_a_14",
+  "inputs": {
+    "head.png": "d5389f6335666371b72567f12d425b8613ba3e796cd75dddbee91744f34493bb",
+    "obs.json": "3193306d1b6b9ab7558e6d9b4e85400c81b1a0847fa19476bb73b34f8dbb4344",
+    "camera.json": "8cda8687e52752b5ed0d1041947d1cf2319b5fdf7a58b8da2bea1028d2876af4"
+  }
+}

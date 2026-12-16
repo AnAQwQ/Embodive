@@ -182,8 +182,23 @@ def main():
     must(statuses==["success","success","execution_failed","success","success","execution_failed"],"changed suite")
     must(verify_probe()==[3,2,None,3], "changed prompt probe")
     print("Four of six local X5 trials and both prompt pairs verified.")
-    for tag in ("resident_cpu01",):
+    for tag in ("resident_cpu01","resident_cuda01"):
         print("Warm median, seconds:",tag,round(verify_resident(tag),6))
+    cpu=read(E/"resident_cpu01"/"results.json")
+    gpu=read(E/"resident_cuda01"/"results.json")
+    must(cpu["inputs"]==gpu["inputs"] and cpu["dtype"]==gpu["dtype"], "incomparable inputs")
+    for record in (cpu,gpu):
+        for row in record["rows"]:
+            diag=row["planning"]
+            must(diag["same_branch"] and diag["same_feasibility"] and diag["same_arm"] and diag["same_prior"],
+                 "branch, arm or thickness comparison changed")
+            must(diag["delta_mm"]<.0011 and row["planner_center_px"]<.00043,"drift claim")
+    from verify_reference import verify_validation, verify_revision
+    gpu_summary=verify_validation()
+    must(gpu_summary==dict(within_20s=2, successful=0, registered=3), "GPU validation changed")
+    print("Resident GPU with simulation:",gpu_summary)
+    must(verify_revision()==(1,2), "post-hoc development count changed")
+    print("Post-hoc development results: 1 of 2.")
     from visual_check import check
     end=read(E/"visual_check.json")
     for label in ("a","b","open"):

@@ -1,0 +1,124 @@
+{
+  "attempts": [
+    {
+      "layout": 12,
+      "mode": "dino",
+      "task": "general_pickup",
+      "kit_launch_s": 128.86947812500875,
+      "reset_s": 51.582200490986,
+      "instruction": "Pick up the conch shell by 10 cm.",
+      "paused": true,
+      "head_sha256": "3d1ca645d930ee487ee145eed03ff4dc778590c4d1bba3b9118adbe0444f5c9b",
+      "native_limit": 200,
+      "warm_camera_s": 1.9327247410546988,
+      "success": false,
+      "branch": "box",
+      "branch_evidence": [
+        {
+          "threshold": 0.55,
+          "reason": "not_elongated"
+        },
+        {
+          "threshold": 0.6,
+          "reason": "not_elongated"
+        },
+        {
+          "threshold": 0.65,
+          "reason": "not_elongated"
+        },
+        {
+          "threshold": 0.7,
+          "reason": "not_elongated"
+        }
+      ],
+      "detector_center": [
+        130.18762969970703,
+        199.66344451904297
+      ],
+      "detection": {
+        "query": "conch shell.",
+        "candidates": [
+          {
+            "score": 0.5909891724586487,
+            "box": [
+              98.86531066894531,
+              174.40208435058594,
+              161.50994873046875,
+              224.9248046875
+            ]
+          },
+          {
+            "score": 0.3331776261329651,
+            "box": [
+              311.95709228515625,
+              188.56048583984375,
+              350.4737854003906,
+              228.289794921875
+            ]
+          },
+          {
+            "score": 0.32107803225517273,
+            "box": [
+              375.1067810058594,
+              216.70468139648438,
+              418.09893798828125,
+              242.8353271484375
+            ]
+          },
+          {
+            "score": 0.27192071080207825,
+            "box": [
+              378.2037048339844,
+              268.078125,
+              405.3580017089844,
+              294.136962890625
+            ]
+          },
+          {
+            "score": 0.2182159721851349,
+            "box": [
+              268.0157775878906,
+              246.17556762695312,
+              305.7689514160156,
+              294.5321960449219
+            ]
+          }
+        ],
+        "binding": {
+          "nonce": "f111b19476ae4901d09bbb010052a275",
+          "deadline": 810087.817906014,
+          "layout": 12,
+          "sequence": 1,
+          "episode": "x5_validation_a_12",
+          "inputs": {
+            "head.png": "3d1ca645d930ee487ee145eed03ff4dc778590c4d1bba3b9118adbe0444f5c9b",
+            "obs.json": "6d76256f59d0599987560e88066eacb88e8a8ed886cfb5c8cc4d3f40a4c3b004",
+            "camera.json": "8cda8687e52752b5ed0d1041947d1cf2319b5fdf7a58b8da2bea1028d2876af4"
+          }
+        },
+        "device": "cuda",
+        "warm": true,
+        "weights_sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+        "inference_s": 1.286709523992613,
+        "model_load_s": 0.0,
+        "rgb_sha256": "21b2cb939598e557e78fdfe65b3514275ba22658044e68d76f2f17107adbfa12",
+        "worker_s": 1.5548023009905592,
+        "request_sha256": "a132f0e9284403770c9ef88f93332e588c4a34ce6d20cae243fa4a144afe6a4a"
+      },
+      "perception_wall_s": 2.952908362960443,
+      "planning_wall_s": 0.19978464499581605,
+      "plan_sha256": "5959601b0ba4e991c4722ccf843a057e3219d56d6344122c20bcd4915a0d965e",
+      "planned": 127,
+      "first_action_s": 3.155576420016587,
+      "motion_wall_s": 14.205590393976308,
+      "simulation_s": 5.08,
+      "steps": 127,
+      "target_lift_m": -1.7881393432617188e-07,
+      "score": 0.0,
+      "reward": 0.0,
+      "wall_s": 17.36390280094929
+    }
+  ],
+  "successes": 0,
+  "not_started": []
+}

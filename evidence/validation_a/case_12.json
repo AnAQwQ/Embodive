@@ -1,0 +1,15 @@
+{
+  "layout": 12,
+  "status": "execution_failed",
+  "score": 0.0,
+  "reward": 0.0,
+  "lift_m": -1.7881393432617188e-07,
+  "steps": 127,
+  "roundtrip_s": 1.5612247809767723,
+  "inference_s": 1.286709523992613,
+  "perception_s": 2.952908362960443,
+  "planning_s": 0.19978464499581605,
+  "first_s": 3.155576420016587,
+  "within_20_s": true,
+  "total_s": 206.14038375299424
+}

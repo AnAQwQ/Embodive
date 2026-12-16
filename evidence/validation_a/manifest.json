@@ -1,0 +1,42 @@
+{
+  "tag": "validation_a",
+  "ids": [
+    12,
+    13,
+    14
+  ],
+  "deadline_s": 520,
+  "launcher_s": 190,
+  "watchdog_s": 2000,
+  "cap": 200,
+  "flags": [
+    "--mode",
+    "dino",
+    "--detector-device",
+    "cuda",
+    "--anchor",
+    "--slender",
+    "--warm-camera",
+    "--capture-end"
+  ],
+  "first_action_threshold_s": 20,
+  "score": "one native reward each, all three in denominator",
+  "reference": "62b1395b8cd2752628fc21b10b8f6e1e47d506d50eba9de824efcf30bd3c4664",
+  "revision": "1c1755931445fa74c4ccf3a6dcd240fc9bf2f85e",
+  "model": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+  "layout_sha256": {
+    "12": "dc7cd4563831d33c4274579281d16f8de85564c1f68477f0edb2b69598ffe0f4",
+    "13": "c25a46f22f40bf56026c6ee4b4569344d2fe55827769c2ed52c1cab822c43777",
+    "14": "272e481065c08152a0c18b053345ba34fd8df22b35d8d1c5bf4a4c6d129a8cfb"
+  },
+  "code": {
+    "gpu_launch.py": "ce95ff6eb7bfcd05767e9017fe5389e38004b1ac1d19ba978f8df682a95dad38",
+    "gpu_validation.py": "70cf1fb6ddcdd614f1b9be02c6de4c816167b3cee8e49569a8135dbc1f5bb922",
+    "resident.py": "b007eadedb897c0febba842c5932859d03e09c975c2db2466b566b806e3d4484"
+  },
+  "cuda": "2.7.0+cu128",
+  "transformers": "4.57.6",
+  "device": "NVIDIA GeForce RTX 5090",
+  "warmup_observation": "d36e52e1594109bcb9addcbafea272c4946b95aa9520bbde6c19e094b6092b61",
+  "warmup_image": "b032078e6783e57b43cf9c30f68b19495ab1ae063d8803d18a1e298f09344eff"
+}

@@ -1,0 +1,18 @@
+{
+  "layout": 13,
+  "success": true,
+  "steps": 111,
+  "allowed": true,
+  "planned": 129,
+  "lift_m": 0.10214626789093018,
+  "reward": 1.0,
+  "score": 100.0,
+  "hashes": {
+    "head.png": "4b42b827660491e7f922686699eebd23d097e4183cd392e365323a815bbf29da",
+    "obs.json": "91611961bc1c9427bf5c600fe5aa75af75d46ba0b02236ca4fad22404b57b46f",
+    "camera.json": "8cda8687e52752b5ed0d1041947d1cf2319b5fdf7a58b8da2bea1028d2876af4",
+    "dino.json": "3a29faddd6f339bf4d8e8cdc07983797715fff712b1f202f4b56b8a5d3c5066a",
+    "review.json": "4fd8b4c1bc442a8322b028243f3522a41b429c966bd088b511a8e410778c7a76",
+    "plan.json": "a5fa60f346b134afbc75d6650967271a5a41a81e1c5a54352fc0536f007318ca"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "proposal": {
+    "ok": false,
+    "reason": "no_supported_foreground",
+    "box": null,
+    "point": null,
+    "K": [
+      [
+        288.13254096884566,
+        0.0,
+        320.0
+      ],
+      [
+        0.0,
+        288.13254096884566,
+        240.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_xyz": [
+      0.0,
+      -0.41,
+      1.308
+    ],
+    "camera_rpy_deg": [
+      30.0,
+      0.0,
+      0.0
+    ],
+    "table_z": 0.765,
+    "tcp": 0.145,
+    "hz": 25,
+    "phases": [],
+    "probe_end": 0,
+    "candidates": [],
+    "rejected": {}
+  },
+  "actions": []
+}

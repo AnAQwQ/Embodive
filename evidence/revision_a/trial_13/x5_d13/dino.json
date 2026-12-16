@@ -1,0 +1,19 @@
+{
+  "query": "yellow slotted spatula.",
+  "candidates": [
+    {
+      "score": 0.7686095237731934,
+      "box": [
+        198.75228881835938,
+        188.71981811523438,
+        318.45263671875,
+        234.9268341064453
+      ]
+    }
+  ],
+  "inference_s": 6.1253725700080395,
+  "model_load_s": 39.98318198998459,
+  "device": "cuda",
+  "warm": false,
+  "weights_sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+}

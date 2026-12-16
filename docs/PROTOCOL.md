@@ -104,6 +104,62 @@ python -B resident.py resident_gpu_replay cuda --source evidence
 
 The runner checks hashes of the model files, six images, URDF and original plan files. It binds observation and calibration hashes at replay time, since the simulator summaries do not carry those two digests. The first pass is recorded separately. Three additional six-frame sweeps measure repeated inference with loaded weights. Single-image wall time includes preprocessing and prediction, excluding RGB hashing, planning and simulator time. Sweep times include RGB hashing. The process setup measurement includes imports and evidence loading after the script starts. Identical predictions for a given frame share one offline IK calculation. No native reward is recomputed. Timing on a shared host is descriptive and subject to contention and filesystem caching. Numerical equivalence on recorded images cannot establish a speedup or success rate under concurrent simulation.
 
+### Resident detector with active simulation
+
+Use two independent Python 3.11 environments. The simulator retained Isaac Sim 5.1 and PyTorch 2.7.0+cu126. That PyTorch build could not launch a test kernel on this RTX 5090. The detector process uses PyTorch 2.7.0+cu128 and torchvision 0.22.0+cu128 with Transformers 4.57.6, NumPy 1.26.0, Pillow 11.3.0, SciPy 1.15.3 and opencv-python-headless 4.11.0.86. The demonstration uses an NVIDIA GPU with compatible drivers, local checkpoint files and the original frozen reference run. The GPU smoke test verified CUDA capability 12.0 before benchmarking. The software and model files remain on the simulation host.
+
+The validation driver expects sibling directories Embodive and Embodive-Lab. In the latter it uses RoboDojo, gdino, .sim51 and .vision128. Copy the reference manifest into results/x5_reference01 and the complete layout 0 inputs and summary into results/x5_reference01_0/x5_d0, keeping the same evidence subpaths. Use an isolated copy of the workspace and the agreed license setup. From the RoboDojo root, launch a new series as follows.
+
+```sh
+export PATH="$PWD/../.sim51/bin:$PATH"
+export ROBODOJO_ROOT="$PWD" PXR_WORK_THREAD_LIMIT=3 HF_HUB_OFFLINE=1
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=4 NUMEXPR_NUM_THREADS=4 PYTHONNOUSERSITE=1
+unset EMB_WATCHED
+chmod u+x ../../Embodive/gpu_launch.py
+../.vision128/bin/python -B -u ../../Embodive/gpu_validation.py validation_replay
+```
+
+Use a fresh tag matching validation_ followed by lowercase ASCII letters or digits. A single FP32 detector warms on the previously used layout 0 without executing a motion. Layouts 12, 13 and 14 then run once each in separate simulator processes in that order. The X5 evaluator and planning policy are unchanged. A local launcher recognizes one invocation format. Files inside each private case directory bind one random episode value, frame, instruction, calibration, prediction and acknowledgement. The detector runs in the parent process. There is no network listener. An independent 520 second process-group watchdog bounds each Kit invocation. A separate 2,000 second limit applies to the overall GPU worker. A stalled simulator may still need to reach its own deadline after a parent timeout.
+
+Perception time starts after the image, task and calibration have been saved. The first-action metric stops at the entrance to the action loop. It includes prediction, handoff and planning and excludes Kit launch, reset, camera warmup and the one-time model setup. It is not a sensor measurement of first motion. The receipt round-trip is part of perception and contains the synchronized detection time. Count entry within 20 seconds only with a nonempty execution. Count native reward successes separately. The simulator stays paused during planning. Different layouts preclude a paired speed claim against the first six CPU trials.
+
+### Post-hoc X5 controller changes
+
+Keep these two trials separate from the first three. The initial failure images suggested two checks. A long narrow candidate with a low-confidence height estimate can trigger a 16 mm grasp height and 9 mm projection plane. An unsupported large box in the gripper region can trigger the next candidate only when it is central, small and nearly tied in confidence. Each correction must pass the planner and geometry checks. The rules and camera regions are specific to this setup. See [the frozen screening inputs](../evidence/revision_a/protocol.json) and [selection](../evidence/revision_a/eligible.json).
+
+Use the same isolated environments as above and start from the RoboDojo directory. Use a clean workspace with no results directory. The following commands copy only the archival inputs needed for screening and check them against the preserved hashes. The detector and benchmark assets should match the reference manifest. No login or robot hardware is involved.
+
+```sh
+set -eu
+export ROBODOJO_ROOT="$PWD" PXR_WORK_THREAD_LIMIT=3 HF_HUB_OFFLINE=1
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=4 NUMEXPR_NUM_THREADS=4 PYTHONNOUSERSITE=1
+unset EMB_WATCHED
+root="../../Embodive"
+mkdir -m 700 "$root/results"
+for name in x5_reference01 validation_a x5_validation_a_12 x5_validation_a_13 x5_validation_a_14
+do
+  cp -R "$root/evidence/$name" "$root/results/"
+done
+../.vision128/bin/python -B "$root/refinement.py" screen
+cmp "$root/results/revision_a/protocol.json" "$root/evidence/revision_a/protocol.json"
+cat "$root/results/revision_a/eligible.json"
+```
+
+Inspect all three screen files. The archived run hashed the protocol, selection and three screens before launching both trials. The next commands require byte-identical screening for an exact replay. If the planning environment gives a different screen, label it as a separate experiment and record the differences.
+
+```sh
+set -eu
+root="../../Embodive"
+for name in protocol eligible screen_12 screen_13 screen_14
+do
+  cmp "$root/results/revision_a/$name.json" "$root/evidence/revision_a/$name.json"
+done
+cp "$root/evidence/revision_a/reviewed.json" "$root/results/revision_a/"
+timeout 1200 ../.vision128/bin/python -B -u "$root/refinement.py" batch
+```
+
+Each selected case gets a new reset, a fresh head image and a cold CUDA detector process. Re-evaluate the trigger on this new image. Disallow motion if the trigger changes, a geometry check fails or the instruction changes. Each process has a 520 second deadline. Record failures and timeouts in place. The unmodified plan on the new image is diagnostic only. Only the eligible revision is executed for native scoring. The new trials cannot establish paired causal effects, generalization or warm-detector timing. The offline command `python -B verify.py` in Embodive checks the archived evidence without running the simulator.
+
 ## Interpreting performance
 
 The scheduling experiment injects a fixed worker delay. The CPU simulation loop may run faster than the simulated clock, which can hide less delay than a real-time replay assumes. The benchmark in [Skydive-RUA](https://github.com/Roboparty/skydive-RUA/blob/main/docs/robodojo/README.md) uses different observation, timing and step conditions. A twofold gain requires matched end-to-end measurements, including failures and resets. The comparison script documents the predeclared paired bootstrap gate. The present fixtures establish integration and limited causal controls.
