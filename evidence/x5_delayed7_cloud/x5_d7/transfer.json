@@ -1,0 +1,19 @@
+{
+  "eligible": true,
+  "intrinsics": true,
+  "extrinsics": true,
+  "same_task": true,
+  "max_joint_delta": 0.0,
+  "point": [
+    267,
+    187
+  ],
+  "mean_rgb_delta": 0.36094292998313904,
+  "roi_mean_rgb_delta": 0.517333984375,
+  "exact_pixels": false,
+  "offset_px": [
+    0.014417995940952721,
+    0.011290002975737679
+  ],
+  "response": 0.9955932728480548
+}

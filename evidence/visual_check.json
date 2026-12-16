@@ -1,0 +1,137 @@
+{
+  "a": {
+    "image_sha256": "59a2fd0c6a143eab6a249da40e1ad65a1430f5d73a00dd017747d9515b53bd79",
+    "objects": {
+      "teal": {
+        "candidates": 1,
+        "location": "center",
+        "centroid": [
+          450.2,
+          255.05
+        ],
+        "pixels": 1691
+      },
+      "purple": {
+        "candidates": 1,
+        "location": "left",
+        "centroid": [
+          335.0,
+          243.0
+        ],
+        "pixels": 1681
+      },
+      "yellow": {
+        "candidates": 1,
+        "location": "center",
+        "centroid": [
+          510.87,
+          253.96
+        ],
+        "pixels": 1635
+      },
+      "orange": {
+        "candidates": 1,
+        "location": "right",
+        "centroid": [
+          625.51,
+          242.25
+        ],
+        "pixels": 1697
+      }
+    },
+    "rules": {
+      "a": "accept",
+      "b": "reject"
+    }
+  },
+  "b": {
+    "image_sha256": "215e108904d959103c17ec32623ccbac8962b0c9f588aa08508ac502d72f684e",
+    "objects": {
+      "teal": {
+        "candidates": 1,
+        "location": "left",
+        "centroid": [
+          332.23,
+          242.04
+        ],
+        "pixels": 1674
+      },
+      "purple": {
+        "candidates": 1,
+        "location": "center",
+        "centroid": [
+          449.17,
+          255.14
+        ],
+        "pixels": 1662
+      },
+      "yellow": {
+        "candidates": 1,
+        "location": "center",
+        "centroid": [
+          510.91,
+          253.99
+        ],
+        "pixels": 1634
+      },
+      "orange": {
+        "candidates": 1,
+        "location": "right",
+        "centroid": [
+          625.51,
+          242.25
+        ],
+        "pixels": 1697
+      }
+    },
+    "rules": {
+      "a": "reject",
+      "b": "accept"
+    }
+  },
+  "open": {
+    "image_sha256": "3b8b9fb1796b5f4828c7bf6cb10e0e723ad941c1241436da0d236b482a9d3d66",
+    "objects": {
+      "teal": {
+        "candidates": 1,
+        "location": "outside",
+        "centroid": [
+          140.0,
+          287.5
+        ],
+        "pixels": 1640
+      },
+      "purple": {
+        "candidates": 1,
+        "location": "outside",
+        "centroid": [
+          216.0,
+          260.5
+        ],
+        "pixels": 1640
+      },
+      "yellow": {
+        "candidates": 1,
+        "location": "outside",
+        "centroid": [
+          743.0,
+          260.5
+        ],
+        "pixels": 1640
+      },
+      "orange": {
+        "candidates": 1,
+        "location": "outside",
+        "centroid": [
+          819.0,
+          287.5
+        ],
+        "pixels": 1640
+      }
+    },
+    "rules": {
+      "a": "reject",
+      "b": "reject"
+    }
+  }
+}

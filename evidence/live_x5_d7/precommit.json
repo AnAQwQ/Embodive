@@ -1,0 +1,12 @@
+{
+  "image_sha256": "73e81ca3c513072ff0d6a068a5714a23c722faaa6b36aec60dbe63f1ec295221",
+  "mode": "point",
+  "original_size": [
+    640,
+    480
+  ],
+  "prompt": "This is the entire robot head image. The robot's task: Pick up the black power bank by 10 cm. Identify the target object. Predict its center in the image using coordinates 0 to 999 on each axis, origin top left, X right, Y down. Type only X,Y using a single computer.text action. No words, spaces, Enter, clicks or drawing. The input is already focused. Then wait.",
+  "rgb_sha256": "1a2d33d4b4f10a5b40401c8359ebb02323078b0d588e88aee7e0a382c65a4891",
+  "scoring": "One initial image, first ready text only, no retries.",
+  "task": "x5_d7"
+}

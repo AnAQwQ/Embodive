@@ -1,0 +1,57 @@
+{
+  "proposal": {
+    "ok": false,
+    "reason": "no_opposing_contacts",
+    "box": [
+      336,
+      87,
+      425,
+      202
+    ],
+    "point": null,
+    "K": [
+      [
+        288.13254096884566,
+        0.0,
+        320.0
+      ],
+      [
+        0.0,
+        288.13254096884566,
+        240.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "camera_xyz": [
+      0.0,
+      -0.41,
+      1.308
+    ],
+    "camera_rpy_deg": [
+      30.0,
+      0.0,
+      0.0
+    ],
+    "table_z": 0.765,
+    "tcp": 0.145,
+    "hz": 25,
+    "phases": [],
+    "probe_end": 0,
+    "candidates": [],
+    "rejected": {},
+    "source": "background",
+    "foreground_score": 0.7784155241682823,
+    "foreground_pixels": 4473,
+    "estimated_object_height_m": 0.0939,
+    "edge_height_m": null,
+    "projection_height_m": 0.05139371031146054,
+    "grasp_height_m": 0.032,
+    "plane_sensitivity_m": 0.018,
+    "core_fraction": 1.0
+  },
+  "actions": []
+}

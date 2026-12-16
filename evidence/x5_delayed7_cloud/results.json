@@ -1,0 +1,67 @@
+{
+  "attempts": [
+    {
+      "layout": 7,
+      "mode": "cloud",
+      "task": "general_pickup",
+      "kit_launch_s": 58.78137033293024,
+      "reset_s": 42.09378633799497,
+      "instruction": "Pick up the black power bank by 10 cm.",
+      "paused": true,
+      "head_sha256": "56e6d3b66a903504ef7d6ec1439e1e9c4aba53dd4b22668e6a0694844afe1613",
+      "native_limit": 200,
+      "success": false,
+      "cloud_replay": true,
+      "transfer": {
+        "eligible": true,
+        "intrinsics": true,
+        "extrinsics": true,
+        "same_task": true,
+        "max_joint_delta": 0.0,
+        "point": [
+          267,
+          187
+        ],
+        "mean_rgb_delta": 0.36094292998313904,
+        "roi_mean_rgb_delta": 0.517333984375,
+        "exact_pixels": false,
+        "offset_px": [
+          0.014417995940952721,
+          0.011290002975737679
+        ],
+        "response": 0.9955932728480548
+      },
+      "report": {
+        "attempts": 1,
+        "decision": [
+          418,
+          391
+        ],
+        "elapsed_s": 4.390005071996711,
+        "first_rgb_to_response_s": 1.2485811710357666,
+        "first_text_from_launch_s": 2.7540390719659626,
+        "hardware_commands": 0,
+        "precommit_sha256": "2fac41df7cba5de2f58bc85e7ed6627f2a9681ccc8196eb42b113b4fab691fad",
+        "raw_action": "418,391",
+        "status": "received",
+        "task": "x5_d7",
+        "transport": "Freefall v0.7.0",
+        "valid": true
+      },
+      "perception_wall_s": 0.7534072719281539,
+      "planning_wall_s": 0.8097084210021421,
+      "plan_sha256": "57dde95b93fa5adefa459fb95510731389ee027691d05ff09b62a3f498d58348",
+      "planned": 129,
+      "first_action_s": 1.5659908630186692,
+      "motion_wall_s": 28.983467642916366,
+      "simulation_s": 5.16,
+      "steps": 129,
+      "target_lift_m": -5.960464477539063e-08,
+      "score": 0.0,
+      "reward": 0.0,
+      "wall_s": 30.55172610899899
+    }
+  ],
+  "successes": 0,
+  "not_started": []
+}

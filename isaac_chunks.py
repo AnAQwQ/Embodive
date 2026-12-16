@@ -84,7 +84,7 @@ def run(sim, mode, dest, **kw):
 def main(tag):
     here = Path(__file__).resolve().parent
     root = here.parent / "G1-GenieSim"
-    pins = {"launch.sh":"7c46f3e2840158cc9349c71d752e2c564261ac8699deb01e1911eb024d9154b0",
+    pins = {"launch.sh":"3102aa13c266a88919033b10c1d9bf93a3d1c44f4294466c39af233e2ccf4321",
             "run_isaac.py":"8f4dd68e640534cb5fff2484921e8af3aafeed4297b42007ce28aa03cc084d16",
             "trial.py":"43d232a5e142e19baa4016beac286b53be0ca82df3cf793da67996e2a4770bb5",
             "stage_g1.py":"0dc2063b36c7bf5cda8854852940dada2779016836b83ee628cb25e33dc9ff7e"}

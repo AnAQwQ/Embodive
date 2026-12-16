@@ -1,0 +1,61 @@
+{
+  "layout": 7,
+  "mode": "cloud",
+  "task": "general_pickup",
+  "kit_launch_s": 97.06353655806743,
+  "reset_s": 47.28878781199455,
+  "instruction": "Pick up the black power bank by 10 cm.",
+  "paused": true,
+  "head_sha256": "c77808b4562a43042678a0df1e4951d08dc481afddf0fbf964b67e50e3d5ea3b",
+  "native_limit": 200,
+  "success": false,
+  "cloud_replay": true,
+  "transfer": {
+    "eligible": true,
+    "intrinsics": true,
+    "extrinsics": true,
+    "same_task": true,
+    "max_joint_delta": 0.0,
+    "point": [
+      267,
+      187
+    ],
+    "mean_rgb_delta": 0.36588215827941895,
+    "roi_mean_rgb_delta": 0.5375162959098816,
+    "exact_pixels": false,
+    "offset_px": [
+      0.06716106442620173,
+      -0.01253580324267034
+    ],
+    "response": 0.9961791669484228
+  },
+  "report": {
+    "attempts": 1,
+    "decision": [
+      418,
+      391
+    ],
+    "elapsed_s": 4.390005071996711,
+    "first_rgb_to_response_s": 1.2485811710357666,
+    "first_text_from_launch_s": 2.7540390719659626,
+    "hardware_commands": 0,
+    "precommit_sha256": "2fac41df7cba5de2f58bc85e7ed6627f2a9681ccc8196eb42b113b4fab691fad",
+    "raw_action": "418,391",
+    "status": "received",
+    "task": "x5_d7",
+    "transport": "Freefall v0.7.0",
+    "valid": true
+  },
+  "perception_wall_s": 0.526119039976038,
+  "planning_wall_s": 0.7476915050065145,
+  "plan_sha256": "6a2238c78125a74b2645e011a4c8361d2322e5511215eecc33d3e2e6139b39e4",
+  "planned": 129,
+  "first_action_s": 1.2770429670345038,
+  "motion_wall_s": 22.24823192798067,
+  "simulation_s": 5.16,
+  "steps": 129,
+  "target_lift_m": 0.0,
+  "score": 0.0,
+  "reward": 0.0,
+  "wall_s": 23.52798500098288
+}

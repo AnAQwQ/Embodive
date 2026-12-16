@@ -1,0 +1,1139 @@
+{
+  "records": [
+    [
+      {
+        "actual_m": {
+          "1": 0.016000083923339847,
+          "2": 0.01600010013580322,
+          "3": 0.01600009179115297,
+          "4": 0.015999973058700545
+        },
+        "cold_s": 18.704199285944924,
+        "estimates_m": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0
+        },
+        "first_failure": "4/release",
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 121.04684114456177,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 120.8486557006836,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 120.84335088729858,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.08296155929565,
+            "measured_pick": true,
+            "placed": false,
+            "transported": false
+          }
+        },
+        "localization_s": 2.9030488803982735e-06,
+        "loop_s": 29.481892841053195,
+        "plan_sha256": "b211d1c57c699d292e9cd017a476f708cd0c731b9922d0d8a17a7dffa118f925",
+        "residual_mm": {
+          "1": -16.000083923339847,
+          "2": -16.00010013580322,
+          "3": -16.000091791152972,
+          "4": -15.999973058700546
+        },
+        "returncode": 0,
+        "steps": 13758,
+        "success": false,
+        "trace_sha256": "79428f84be41513a4e61c054213afc8eee1f6c1357c1f8855776d2f1f7f527ce",
+        "transported": 3,
+        "visual": false,
+        "wall_s": 53.806451992015354
+      },
+      {
+        "actual_m": {
+          "1": 0.016000083923339847,
+          "2": 0.01600010013580322,
+          "3": 0.01600009179115297,
+          "4": 0.015999973058700545
+        },
+        "cold_s": 0.7993110619718209,
+        "estimates_m": {
+          "1": 0.016448899103393443,
+          "2": 0.016476604976376454,
+          "3": 0.016175855028781654,
+          "4": 0.016477272727272726
+        },
+        "first_failure": null,
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 120.97656726837158,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.0288405418396,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 121.0167407989502,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.00648880004883,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          }
+        },
+        "localization_s": 0.08753915689885616,
+        "loop_s": 27.516536182025447,
+        "plan_sha256": "747e843b1094edc48d2b1b6f95949ad0bce50c19d98add3b56b4856311751e9c",
+        "residual_mm": {
+          "1": 0.4488151800535953,
+          "2": 0.47650484057323517,
+          "3": 0.175763237628683,
+          "4": 0.47729966857218076
+        },
+        "returncode": 0,
+        "steps": 13758,
+        "success": true,
+        "trace_sha256": "d8cc248d03edd0f02546b4d8034addbe047b2477f18d03c1e626932fb6014784",
+        "transported": 4,
+        "visual": true,
+        "wall_s": 31.897940358961932
+      }
+    ],
+    [
+      {
+        "actual_m": {
+          "1": -0.01599995112419128,
+          "2": -0.01599993491172791,
+          "3": -0.01599991345405577,
+          "4": -0.015999912977218644
+        },
+        "cold_s": 0.8602397289359942,
+        "estimates_m": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0
+        },
+        "first_failure": null,
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 121.0256814956665,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 120.9787130355835,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 121.0746169090271,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.05327844619751,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          }
+        },
+        "localization_s": 1.4940742403268814e-06,
+        "loop_s": 28.39077779103536,
+        "plan_sha256": "9be633e332237e7bb44199dde94199fad23e804f83687903f294f1d7cf48b53f",
+        "residual_mm": {
+          "1": 15.99995112419128,
+          "2": 15.999934911727909,
+          "3": 15.99991345405577,
+          "4": 15.999912977218644
+        },
+        "returncode": 0,
+        "steps": 13758,
+        "success": true,
+        "trace_sha256": "da7e9aab44adac7bd0b7fbd416f6b3debe59ba6c081475741e19123dc9752eb8",
+        "transported": 4,
+        "visual": false,
+        "wall_s": 34.48871400800999
+      },
+      {
+        "actual_m": {
+          "1": -0.01599995112419128,
+          "2": -0.01599993491172791,
+          "3": -0.01599991345405577,
+          "4": -0.015999912977218644
+        },
+        "cold_s": 0.7977868819143623,
+        "estimates_m": {
+          "1": -0.016477272727272726,
+          "2": -0.016072693793017543,
+          "3": -0.0167786904257638,
+          "4": -0.016477272727272726
+        },
+        "first_failure": null,
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 120.98127603530884,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.0595965385437,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 120.95874547958374,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.00851535797119,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          }
+        },
+        "localization_s": 0.08714481897186488,
+        "loop_s": 27.082061831955798,
+        "plan_sha256": "ef9478e3cbce60c0f0f41cdbba8ab53a190fee0e99e8f6b717602adcde8fff6e",
+        "residual_mm": {
+          "1": -0.4773216030814452,
+          "2": -0.07275888128963418,
+          "3": -0.7787769717080318,
+          "4": -0.4773597500540815
+        },
+        "returncode": 0,
+        "steps": 13758,
+        "success": true,
+        "trace_sha256": "9e57ef30ff450c5bfd1bf14451ede1d0988d06ba99615f1eebdcf53d758ec098",
+        "transported": 4,
+        "visual": true,
+        "wall_s": 31.497871955973096
+      }
+    ],
+    [
+      {
+        "actual_m": {
+          "1": 0.022000066280364994,
+          "2": 0.022000052690505978,
+          "3": 0.022000103950500505,
+          "4": 0.02200010442733763
+        },
+        "cold_s": 8.234215270960703,
+        "estimates_m": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0
+        },
+        "first_failure": "4/release",
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 120.92137336730957,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 120.64963579177856,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 120.97048759460449,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.0169792175293,
+            "measured_pick": true,
+            "placed": false,
+            "transported": false
+          }
+        },
+        "localization_s": 1.2400560081005096e-06,
+        "loop_s": 28.031466240994632,
+        "plan_sha256": "a47538d7e337bd55e3a2057d768a74102e9e93cba39354e05475a44711d22a6b",
+        "residual_mm": {
+          "1": -22.000066280364994,
+          "2": -22.000052690505978,
+          "3": -22.000103950500506,
+          "4": -22.00010442733763
+        },
+        "returncode": 0,
+        "steps": 13758,
+        "success": false,
+        "trace_sha256": "80202daf1c8297d059eb67931dcd8de8aca418505c02e14838bef9f4e4ac78f4",
+        "transported": 3,
+        "visual": false,
+        "wall_s": 51.90186999796424
+      },
+      {
+        "actual_m": {
+          "1": 0.022000066280364994,
+          "2": 0.022000052690505978,
+          "3": 0.022000103950500505,
+          "4": 0.02200010442733763
+        },
+        "cold_s": 0.9232723669847474,
+        "estimates_m": {
+          "1": 0.022727272727272728,
+          "2": 0.022727272727272728,
+          "3": 0.02184382356238091,
+          "4": 0.02215909090909091
+        },
+        "first_failure": null,
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 120.97692489624023,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.01364135742188,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 121.0092306137085,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.002197265625,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          }
+        },
+        "localization_s": 0.3211189069552347,
+        "loop_s": 27.366108886082657,
+        "plan_sha256": "0e3ed528b3f4a236a4ab7422dae2f1f25e9b100afaaae7aa57adf76dc85fdbc4",
+        "residual_mm": {
+          "1": 0.7272064469077342,
+          "2": 0.7272200367667501,
+          "3": -0.15628038811959372,
+          "4": 0.15898648175327948
+        },
+        "returncode": 0,
+        "steps": 13758,
+        "success": true,
+        "trace_sha256": "0e9922d152f3075d7973d8b441ef687ee78eb06b353dd5571879c4baafe6291e",
+        "transported": 4,
+        "visual": true,
+        "wall_s": 32.44699401897378
+      }
+    ],
+    [
+      {
+        "actual_m": {
+          "1": -0.02199990367889404,
+          "2": -0.021999917268753055,
+          "3": -0.021999895811080916,
+          "4": -0.02200004434585573
+        },
+        "cold_s": 2.0540339750004932,
+        "estimates_m": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0
+        },
+        "first_failure": "4/release",
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 121.02758884429932,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 120.84639072418213,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 120.88221311569214,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": null,
+            "max_lift_mm": 121.04815244674683,
+            "measured_pick": true,
+            "placed": false,
+            "transported": false
+          }
+        },
+        "localization_s": 1.3319076970219612e-06,
+        "loop_s": 28.032503221998923,
+        "plan_sha256": "cba557b527a2c0af560c0aaa155f2249e01abbbe24413ccc9d91a5d2c3820b31",
+        "residual_mm": {
+          "1": 21.99990367889404,
+          "2": 21.999917268753055,
+          "3": 21.999895811080915,
+          "4": 22.00004434585573
+        },
+        "returncode": 0,
+        "steps": 13758,
+        "success": false,
+        "trace_sha256": "bf190a21cba8672c579c074f933b6e5dc75d476a58576795fe08dd0819d31fc8",
+        "transported": 3,
+        "visual": false,
+        "wall_s": 35.83304192090873
+      },
+      {
+        "actual_m": {
+          "1": -0.02199990367889404,
+          "2": -0.021999917268753055,
+          "3": -0.021999895811080916,
+          "4": -0.02200004434585573
+        },
+        "cold_s": 1.3802090130047873,
+        "estimates_m": {
+          "1": -0.02271480804387574,
+          "2": -0.022700216450216457,
+          "3": -0.022460508607581982,
+          "4": -0.022172957457429733
+        },
+        "first_failure": null,
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 120.99438905715942,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 120.98610401153564,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 121.01352214813232,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.01197242736816,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          }
+        },
+        "localization_s": 0.16156404197681695,
+        "loop_s": 27.768942557973787,
+        "plan_sha256": "7d303e87fc16853e246a81ce320b2f0263384fe13961a787e4b94ee340a9f672",
+        "residual_mm": {
+          "1": -0.7149043649817,
+          "2": -0.7002991814634013,
+          "3": -0.4606127965010656,
+          "4": -0.17291311157400374
+        },
+        "returncode": 0,
+        "steps": 13758,
+        "success": true,
+        "trace_sha256": "4d56474266cd57ec9b229f6da5e5881387f505d5d99afcb4935020cfe5dca4d8",
+        "transported": 4,
+        "visual": true,
+        "wall_s": 33.42925043194555
+      }
+    ],
+    [
+      {
+        "actual_m": {
+          "1": -0.011999913215637203,
+          "2": 0.014000066280364987,
+          "3": -0.018000036716461165,
+          "4": 0.02200010442733763
+        },
+        "cold_s": 0.8192083470057696,
+        "estimates_m": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0
+        },
+        "first_failure": null,
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 121.01185321807861,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 120.82457542419434,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 120.90468406677246,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 120.94354629516602,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          }
+        },
+        "localization_s": 1.2380769476294518e-06,
+        "loop_s": 27.41778170503676,
+        "plan_sha256": "953ed39e7fa55b9f972cf45f9be9f90178b2c9567a6646247eedca22084035a7",
+        "residual_mm": {
+          "1": 11.999913215637203,
+          "2": -14.000066280364987,
+          "3": 18.000036716461164,
+          "4": -22.00010442733763
+        },
+        "returncode": 0,
+        "steps": 13758,
+        "success": true,
+        "trace_sha256": "fe2bb4acf0bd1a5fbbf2ccff3b61cd10a5725e94c5c31e7fb488d2c25bf93ae0",
+        "transported": 4,
+        "visual": false,
+        "wall_s": 31.778744197101332
+      },
+      {
+        "actual_m": {
+          "1": -0.011999913215637203,
+          "2": 0.014000066280364987,
+          "3": -0.018000036716461165,
+          "4": 0.02200010442733763
+        },
+        "cold_s": 1.4191921260207891,
+        "estimates_m": {
+          "1": -0.0125,
+          "2": 0.014567855192855186,
+          "3": -0.019051417698491075,
+          "4": 0.02215909090909091
+        },
+        "first_failure": null,
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 120.97638845443726,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.04231119155884,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 120.93544006347656,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.00106477737427,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          }
+        },
+        "localization_s": 0.10730444500222802,
+        "loop_s": 26.471133123966865,
+        "plan_sha256": "a938d11bf055771d316cc394323094fd2d859ec9fbd6f863a68330ac8707e0a7",
+        "residual_mm": {
+          "1": -0.5000867843627972,
+          "2": 0.5677889124901994,
+          "3": -1.0513809820299098,
+          "4": 0.15898648175327948
+        },
+        "returncode": 0,
+        "steps": 13679,
+        "success": true,
+        "trace_sha256": "1564104d497bc9cf2694a39f8f2b2aae3c6ee12c6a2d6a309fcc1c173c5f5b09",
+        "transported": 4,
+        "visual": true,
+        "wall_s": 31.712523062014952
+      }
+    ],
+    [
+      {
+        "actual_m": {
+          "1": -0.018999912500381466,
+          "2": 0.022000052690505978,
+          "3": -0.012000024557113631,
+          "4": 0.015999973058700545
+        },
+        "cold_s": 0.9460369119187817,
+        "estimates_m": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0
+        },
+        "first_failure": "4/release",
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 121.02967500686646,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 120.91583013534546,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 120.85610628128052,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.07837200164795,
+            "measured_pick": true,
+            "placed": false,
+            "transported": false
+          }
+        },
+        "localization_s": 1.301988959312439e-06,
+        "loop_s": 27.88725241192151,
+        "plan_sha256": "42398f083887fe1474b6d399597d120d246cc8702b99ae319f4a059b9e2ab035",
+        "residual_mm": {
+          "1": 18.999912500381466,
+          "2": -22.000052690505978,
+          "3": 12.000024557113631,
+          "4": -15.999973058700546
+        },
+        "returncode": 0,
+        "steps": 13758,
+        "success": false,
+        "trace_sha256": "d8ac983dea50e9103867ce7c657bb5e1afec3636c38e1cc85b99f9674f8cd168",
+        "transported": 3,
+        "visual": false,
+        "wall_s": 32.72766376694199
+      },
+      {
+        "actual_m": {
+          "1": -0.018999912500381466,
+          "2": 0.022000052690505978,
+          "3": -0.012000024557113631,
+          "4": 0.015999973058700545
+        },
+        "cold_s": 2.668784526991658,
+        "estimates_m": {
+          "1": -0.019318181818181818,
+          "2": 0.022727272727272728,
+          "3": -0.012233235880309256,
+          "4": 0.016477272727272726
+        },
+        "first_failure": null,
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 120.98324298858643,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.03325128555298,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 121.01805210113525,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.00613117218018,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          }
+        },
+        "localization_s": 0.15348930400796235,
+        "loop_s": 26.305221215006895,
+        "plan_sha256": "d1dbe2cdaf0854f221062740133b19a52e06a4ba13253de04a9c00989391d1a7",
+        "residual_mm": {
+          "1": -0.3182693178003515,
+          "2": 0.7272200367667501,
+          "3": -0.23321132319562532,
+          "4": 0.47729966857218076
+        },
+        "returncode": 0,
+        "steps": 13758,
+        "success": true,
+        "trace_sha256": "907a4cf314d8da41bfefdcd1ac37a733455d91526d6c79bb350aacee15b5e6b1",
+        "transported": 4,
+        "visual": true,
+        "wall_s": 33.12023107602727
+      }
+    ],
+    [
+      {
+        "actual_m": {
+          "1": -0.02199990367889404,
+          "2": 0.02100006556510925,
+          "3": 0.013000100612640397,
+          "4": -0.010999917745590226
+        },
+        "cold_s": 1.040606758906506,
+        "estimates_m": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0
+        },
+        "first_failure": "4/release",
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 121.02752923965454,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 120.89860439300537,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 120.95445394515991,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": null,
+            "max_lift_mm": 121.03503942489624,
+            "measured_pick": true,
+            "placed": false,
+            "transported": false
+          }
+        },
+        "localization_s": 1.3830140233039856e-06,
+        "loop_s": 27.762130653951317,
+        "plan_sha256": "ede6cca4a2bb570878da2cae429b279213c9841b46cd392a1fb18f5a532f344f",
+        "residual_mm": {
+          "1": 21.99990367889404,
+          "2": -21.00006556510925,
+          "3": -13.000100612640397,
+          "4": 10.999917745590226
+        },
+        "returncode": 0,
+        "steps": 13758,
+        "success": false,
+        "trace_sha256": "00d91133f330e0471e3b56165bf0538222eef9aaa6f4886a33f1d9d99d4e6cf1",
+        "transported": 3,
+        "visual": false,
+        "wall_s": 32.67782032303512
+      },
+      {
+        "actual_m": {
+          "1": -0.02199990367889404,
+          "2": 0.02100006556510925,
+          "3": 0.013000100612640397,
+          "4": -0.010999917745590226
+        },
+        "cold_s": 0.81991320499219,
+        "estimates_m": {
+          "1": -0.02271480804387574,
+          "2": 0.021604437229437227,
+          "3": 0.012752914471471819,
+          "4": -0.011363636363636364
+        },
+        "first_failure": null,
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 120.98455429077148,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.0448145866394,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 121.01930379867554,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 120.96899747848511,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          }
+        },
+        "localization_s": 0.14585071499459445,
+        "loop_s": 28.280492744059302,
+        "plan_sha256": "f417c0f99c8c6a80c36ecfda1b5bba27da86828a74a94c8606f818199baac1a9",
+        "residual_mm": {
+          "1": -0.7149043649817,
+          "2": 0.6043716643279774,
+          "3": -0.2471861411685785,
+          "4": -0.3637186180461376
+        },
+        "returncode": 0,
+        "steps": 13995,
+        "success": true,
+        "trace_sha256": "dd40ab7f01ec57ecb16b134ba359b2b8326d3e0f74cde43d90872ec97356d3f4",
+        "transported": 4,
+        "visual": true,
+        "wall_s": 33.212411222979426
+      }
+    ],
+    [
+      {
+        "actual_m": {
+          "1": 0.012000075817108158,
+          "2": -0.010999909877777103,
+          "3": -0.021999895811080916,
+          "4": 0.0210001173019409
+        },
+        "cold_s": 0.8695593130541965,
+        "estimates_m": {
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0,
+          "4": 0.0
+        },
+        "first_failure": "4/release",
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 120.98193168640137,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 120.55981159210205,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 120.88221311569214,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": null,
+            "max_lift_mm": 120.92483043670654,
+            "measured_pick": true,
+            "placed": false,
+            "transported": false
+          }
+        },
+        "localization_s": 1.4969846233725548e-06,
+        "loop_s": 27.65592613106128,
+        "plan_sha256": "1fa41715d4bacccc7245adb05cb4b90c8caf45007cb80aa4b75b76077a11a916",
+        "residual_mm": {
+          "1": -12.000075817108158,
+          "2": 10.999909877777103,
+          "3": 21.999895811080915,
+          "4": -21.0001173019409
+        },
+        "returncode": 0,
+        "steps": 13758,
+        "success": false,
+        "trace_sha256": "e3f01c78b7cdb7123b1852713e2c266a7862222f8d3c3f23cc75a1e31295b3a1",
+        "transported": 3,
+        "visual": false,
+        "wall_s": 32.353837738977745
+      },
+      {
+        "actual_m": {
+          "1": 0.012000075817108158,
+          "2": -0.010999909877777103,
+          "3": -0.021999895811080916,
+          "4": 0.0210001173019409
+        },
+        "cold_s": 1.228796734008938,
+        "estimates_m": {
+          "1": 0.012512464683396987,
+          "2": -0.011350108225108228,
+          "3": -0.022460508607581982,
+          "4": 0.021022727272727273
+        },
+        "first_failure": null,
+        "items": {
+          "1": {
+            "held_to_bin": true,
+            "landed_bin": "camera",
+            "max_lift_mm": 120.97907066345215,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "2": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 120.98395824432373,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "3": {
+            "held_to_bin": true,
+            "landed_bin": "watch",
+            "max_lift_mm": 121.01352214813232,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          },
+          "4": {
+            "held_to_bin": true,
+            "landed_bin": "car",
+            "max_lift_mm": 121.00601196289062,
+            "measured_pick": true,
+            "placed": true,
+            "transported": true
+          }
+        },
+        "localization_s": 0.11907862708903849,
+        "loop_s": 27.019821394933388,
+        "plan_sha256": "39cf4249556480e848e0ad3f24cbf5438f1dd0f708092e8053c8a5ff3a5ce3e3",
+        "residual_mm": {
+          "1": 0.5123888662888296,
+          "2": -0.35019834733112515,
+          "3": -0.4606127965010656,
+          "4": 0.022609970786371253
+        },
+        "returncode": 0,
+        "steps": 13521,
+        "success": true,
+        "trace_sha256": "0062205cf0bafa629f195eef2a6270a9d7a1faa194a7352bd6270975c9dd76e2",
+        "transported": 4,
+        "visual": true,
+        "wall_s": 32.23637010506354
+      }
+    ]
+  ],
+  "summary": {
+    "contingency": {
+      "both": 2,
+      "harmed": 0,
+      "neither": 0,
+      "rescued": 6
+    },
+    "fixed": {
+      "failures": [
+        "4/release",
+        null,
+        "4/release",
+        "4/release",
+        null,
+        "4/release",
+        "4/release",
+        "4/release"
+      ],
+      "full": 2,
+      "localization_s": [
+        2.9030488803982735e-06,
+        1.4940742403268814e-06,
+        1.2400560081005096e-06,
+        1.3319076970219612e-06,
+        1.2380769476294518e-06,
+        1.301988959312439e-06,
+        1.3830140233039856e-06,
+        1.4969846233725548e-06
+      ],
+      "max_error_mm": 22.00010442733763,
+      "median_error_mm": 17.00006842613219,
+      "transported": 26,
+      "wall_s": 305.5681439449545
+    },
+    "pairs": 8,
+    "rgb": {
+      "failures": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "full": 8,
+      "localization_s": [
+        0.08753915689885616,
+        0.08714481897186488,
+        0.3211189069552347,
+        0.16156404197681695,
+        0.10730444500222802,
+        0.15348930400796235,
+        0.14585071499459445,
+        0.11907862708903849
+      ],
+      "max_error_mm": 1.0513809820299098,
+      "median_error_mm": 0.47690225457270796,
+      "transported": 32,
+      "wall_s": 259.55359223193955
+    }
+  }
+}

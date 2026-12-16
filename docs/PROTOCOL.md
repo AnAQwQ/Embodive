@@ -1,0 +1,75 @@
+# Running Embodive
+
+Use a clean Python environment for local checks. Run physics separately on a workstation with the required simulators and licensed assets. All interfaces in this repository target simulation.
+
+## Portable evidence
+
+```sh
+python -B -m unittest discover -q
+python -B verify.py
+python -B server.py --port 18775
+```
+
+Open the local demo at http://127.0.0.1:18775. Use [the recorded experiments](index.html) for video playback. The browser does not start a cloud session. A manual round accepts one pick or a complete grouping. The controller rejects stale revisions and duplicate IDs, checks a short action prefix and observes again before continuing. The abstract table has deterministic attachment physics. Only the G1 and RoboDojo adapters use native physics.
+
+The evidence verifier checks the input digest and response mapping, recorded terminal state, consistency of object transport and arm controls, and each plan link. It cannot authenticate a remote service from a trace or independently resimulate dynamics. Reproducing the historical image resize can be sensitive to Pillow and JPEG decoder versions.
+
+The full 240 Hz JSONL rows and USD replays remain in the simulation workspace. The portable summaries replace the local model prefix with the relative model path. SHA-256 values in the audit and physics files refer to the original server files before that path edit. Evidence names preserve historical run identifiers. The working implementation at collection time used a different directory name. The two live assignments intentionally reuse the two earlier motion patterns. Their trajectory hashes match the corresponding control runs exactly. They count as two decisions on one image, with no added motion diversity. The current sandbox_check.py and sort_live.py were cleaned after collection. Their hashes differ from campaign_00.json. Git history and the recorded manifests distinguish collection from analysis.
+
+## Model and action boundaries
+
+1. The only remote input is a synthetic RGB image and constrained task text. Linux experiments use the unofficial [Freefall client](https://github.com/colonelpanic8/freefall) at commit `8a666efcc3a1844f5a2edfe9b27e40c6671b64e3`. No official public API compatibility is assumed.
+2. The runner checks the two binary hashes in `sandbox_check.py`, starts with a volatile HOME and applies a Landlock filesystem allowlist. It needs Linux x86-64 and Landlock ABI 3 or later. Use a dedicated account and an otherwise empty `experiment/bin` containing only the matching freefall and freefall-rtc binaries. The adapter substitutes generated RGB, disables the microphone and runs in sandbox mode. Landlock does not filter networking. Raw login and signaling data do not belong in Git.
+3. The first complete incoming text after session creation consumes the request, even if it cannot be decoded. Missing frame evidence, a wrong frame digest or an out-of-window timestamp prevents motion. A syntactically valid but wrong grouping still counts. The adapter accepts no shell, joint path or arbitrary external input path.
+4. A validated grouping becomes four physical pickup goals. The G1 block controller uses known geometry, guarded finite motions and a bilateral contact check. A failed check prevents the affected transfer, except in the deliberate open-gripper control. The pose stream is used by the evaluator. The visual offset variant adds a single initial correction from an external camera. This is a task-level policy with scripted motor control.
+5. Camera-only diagnostics and the physics scorer are separate. Scoring a transported object requires sustained bilateral lift, bilateral contact for at least 60% of the over-bin phase, a final over-bin height above 25 mm, release and a stable footprint. The dispatch guard checks bilateral contact for at least half the previous 0.20 seconds. These tests do not require uninterrupted contact along the entire path. Validation uses the original task decision as well as the specific motion request.
+
+### Isolated interactive mode
+
+```sh
+python3 -B run_cloud.py
+# Only after interactive login has been authorized, in a private terminal
+python3 -B run_cloud.py --live g1_color_a g1_color_b
+```
+
+The first command runs a local integrity check only. The second starts a new session, uses subscription quota and requires confirmation at the provider. Use a private Linux terminal with local loopback OAuth callback access. For remote work, forward the callback port through authenticated SSH. Never forward it onto a public interface. Detach the terminal multiplexer after login if needed. Each batch permits at most twelve unique requests in thirty minutes. A failed login or malformed answer stops the batch. The interactive entry point writes decisions and does not automatically move any simulated arm.
+
+The recorded session used a detached worker with the same decision handoff in `real_batch.py` and the coordinator in `cloud_campaign.py`. It received both responses under one login, with a private working directory per observation. Disconnecting SSH did not require a new login. This worker is separate from the foreground interactive utility. Never store the URL or authorization response in run logs. Abrupt host or process failure can leave temporary directories until reboot. Check only the private scratch directories belonging to that session after abnormal termination.
+
+### G1 physics
+
+The simulation scripts expect a sibling `G1-GenieSim` fixture containing the lab's Isaac Sim 6.2 launcher, stage, IK helpers, replay recorder, installed environments and licensed AgiBot G1-OmniPicker asset. The authored helper scripts are included in fixture/. Place them in an isolated sibling G1-GenieSim workspace with the official genie_sim source and GenieSimAssets tree, the .probe Python environment for IK and .kit Python environment for Isaac Sim. The exported launcher runs from the fixture working directory and relies on the operator's own license setup. It has an updated portable hash for the scheduling test. For the cup batch only, generate batch_paths.json by running batch_cups.py with the IK environment. The original paths and hashes are documented in [the frozen input manifest](../evidence/bins_frozen.json). This repository is not a standalone Isaac installer. The table, baskets and free blocks are custom fixtures. The test is separate from any official GenieSim benchmark.
+
+The following commands are for a fresh workspace. Keep a separate results directory per experimental series, with the selected archived input copied into the expected results location. Source evidence is read-only. Reusing a run tag intentionally fails.
+
+```sh
+python3 -B g1_bins.py replay --source evidence/sort_20261217_014402
+python3 -B g1_bins.py swap --source evidence/sort_20261217_014402 --decision '34|2|1'
+python3 -B g1_bins.py open --source evidence/sort_20261217_014402 --open-control
+../G1-GenieSim/.probe/bin/python -B g1_movie.py results/replay results/media_replay --height 720 --speed 2
+```
+
+For the original named control series, use `g1_bins_suite.py` followed by `g1_bins_audit.py` with the historical source under `results/sort_20261217_014402`. Read the internal scorer and per-object summaries. A successful Kit shutdown can mask an unsuccessful task status. The audit also checks that the open-gripper arm command stream is byte-equivalent and the two counterfactual IDs changed destinations.
+
+### RoboDojo
+
+Use the [general pickup benchmark](https://robodojo-benchmark.com/doc/sim-tasks/general-pickup/) with dual ARX X5 arms. This task has a different embodiment and scoring rule from the G1 fixture. Keep its environment separate from Isaac Sim 6.2.
+
+- RoboDojo source revision `1c1755931445fa74c4ccf3a6dcd240fc9bf2f85e` and [task assets](https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo) revision `7289160159f99f9a65d3dc56921b053e14676326`. Only the task-specific subset is needed.
+- Isaac Sim 5.1 with matching Isaac Lab. The workstation's pinned Kit experience required URDF importer 2.4.31 while its installed compatible extension was 2.4.30. The lab copy of the experience was adjusted to that installed version. The single-environment path reads the native RGB annotator output directly and adds a batch dimension to avoid a stalled tiled-copy kernel. It keeps the scene, trajectories, substeps and native reward functions.
+- The policy reads only the head RGB image, joint state, instruction and calibration. Wrist images are recorded for diagnostics. The optional detector uses [Grounding DINO Tiny](https://huggingface.co/IDEA-Research/grounding-dino-tiny) at revision `a2bb814dd30d776dcf7e30523b00659f4f141c71`. The loader requires a local, digest-checked safetensors file, Python 3.11 and compatible PyTorch/Transformers.
+- Development layouts are 6–11, validation 12–14 and the first six nominally held for the common reference. Diagnose failed resets separately. Do not use object coordinates or native reward traces to pick a grasp. A 25 Hz command lasts ten 250 Hz substeps. The action budget is 200 commands and simulation pauses for planning. Use a fresh process for independent resets. A transfer from a previously recorded observation is a development test.
+
+```sh
+# From the RoboDojo checkout in the lab's 5.1 environment
+python -B /path/to/Embodive/x5_run.py 7
+python -B /path/to/Embodive/x5_eval.py x5_demo 7 --mode dino --capture-end
+```
+
+Set X5_POLICY_PY to the absolute path of the simulator Python interpreter and place the checked detector in the sibling Embodive-Lab/gdino directory. Each reset uses the layout ID as its simulation seed. Check results.json for aborted and unstarted attempts even if Kit exits normally.
+
+The cross-reset gate requires the original task and calibration, at most 0.02 per joint in radians or normalized gripper units, and identical pixels or a global mean absolute RGB difference of at most 3 on the 0–255 scale plus at most 5 around the target. When pixels differ, a 64×64 phase correlation check must reach at least 0.5 confidence and estimate no more than 3 pixels of displacement. The original target point is never shifted. Camera extrinsics and intrinsics are checked even for identical pixels.
+
+## Interpreting performance
+
+The scheduling experiment injects a fixed worker delay. The CPU simulation loop may run faster than the simulated clock, which can hide less delay than a real-time replay assumes. The benchmark in [Skydive-RUA](https://github.com/Roboparty/skydive-RUA/blob/main/docs/robodojo/README.md) uses different observation, timing and step conditions. A twofold gain requires matched end-to-end measurements, including failures and resets. The comparison script documents the predeclared paired bootstrap gate. The present fixtures establish integration and limited causal controls.

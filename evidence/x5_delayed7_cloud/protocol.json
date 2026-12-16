@@ -1,0 +1,26 @@
+{
+  "options": {
+    "tag": "x5_delayed7_cloud",
+    "layouts": [
+      7
+    ],
+    "mode": "cloud",
+    "detector_device": "cpu",
+    "close": null,
+    "height": null,
+    "plane": null,
+    "tcp": 0.145,
+    "capture_end": true
+  },
+  "hashes": {
+    "x5_env.py": "ff971db84c4bb87a5accc3bc4019420421de396f533b16550649e4db078e6bee",
+    "x5_policy.py": "873daea84fabd2b6e0fe8eec84f1c6d163d400cd61e70ac7b22ca336c5984a4b",
+    "x5_motion.py": "183555ad5dead5b0f01cdcb2af640eb9624e2661540dee998b4fb33095eadd75",
+    "x5_run.py": "f9d011e65200939389b8fbd91f16e51e8674cf0c950f26059fe10bcd0c1fbf43",
+    "x5_perception.py": "ab83638a23cd1e129bb178e4a07be0b5b42bf65bbb6dd57c98c17d041cef6206",
+    "x5_eval.py": "f8546c5a42b019ac4b36cd0780b0c9ebe91bd2e092ae35e86753bb42e79066c4",
+    "x5_detect.py": "ed112365ac935b7156f1aa2b5f2208c8293bac2f2b2bc0fb43889c2e8fbe8500"
+  },
+  "scored_by": "RoboDojo native 200-step task reward",
+  "start": 1797451019.5331244
+}
