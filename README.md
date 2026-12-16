@@ -8,6 +8,27 @@
 
 Embodive 将低频视觉决策和高频执行分开。云端看一张图，按任务指令输出有限的决策。本地检查首答、映射对象、规划动作、控制接触和释放。当前版本只接仿真，没有真机接口。控制器不调用 π 系列权重。
 
+### 智能体从哪里接入
+
+在项目目录执行 `python -B agent_api.py` 可查看动作格式，并离线回放三条归档首答。无需登录，不运行仿真。框架保留图像摘要、请求编号、超时和物理编号映射，智能体只需看图和指令。以下是一个用归档画面重放首答的可运行例子。
+
+```python
+from PIL import Image
+from agent_api import AgentPort, digest
+from real_batch import contract
+
+port = AgentPort()
+path, task = contract("g1_color_a")
+frame = Image.open(path).convert("RGB")
+req, rgb = port.begin("g1", task["prompt"], frame)
+instruction, pixels = req.payload(rgb)
+# 离线示例。接入时由传输层提供实际首答和已写出像素的摘要。
+intent = port.submit(req.request_id, "13|2|4", sent_sha256=digest(pixels), current_view=frame)
+print(intent.decision, intent.destinations)
+```
+
+这个例子的物理 ID 分组是 `24|3|1`，篮位依次为中、左、右。将相同接口用于 X5 的 `point` 模式时，结果是图像像素坐标。固定桌面的映射要求相同的物块左右顺序。输出还需交给对应的仿真规划器检查，无法直接驱动硬件。参阅[请求生命周期与接入边界](docs/PROTOCOL.md#agent-interface)。
+
 ## Skydive → 智元 G1 → 物理验收
 
 **两条新指令，同一张未编号的俯视图，两次独立的物理重置。** Skydive 经非官方 Freefall 对每条规则作答一次。执行器把画面从左到右的位置编号转换成物理对象 ID，用已知抓位求逆运动学。每局启动全新 Isaac Sim 6.2 场景。两局均完成四次夹取、持物搬运、释放、稳定落在指定篮内和双臂归位。

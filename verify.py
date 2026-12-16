@@ -170,6 +170,8 @@ def offsets():
 def main():
     seeds=[verify_sort(p) for p in sorted(E.glob("sort_20*"))]
     must(seeds==[1239146168,*range(18421,18426)],"missing sort trial")
+    from agent_api import replay
+    must(replay()==dict(g1_color_a="24|3|1",g1_color_b="34|2|1",x5_d7=[267,187]),"intent handoff")
     controls()
     offsets()
     from verify_transfer import verify_transfer

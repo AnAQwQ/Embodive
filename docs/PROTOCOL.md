@@ -16,6 +16,15 @@ The evidence verifier checks the input digest and response mapping, recorded ter
 
 The full 240 Hz JSONL rows and USD replays remain in the simulation workspace. The portable summaries replace the local model prefix with the relative model path. SHA-256 values in the audit and physics files refer to the original server files before that path edit. Evidence names preserve historical run identifiers. The working implementation at collection time used a different directory name. The two live assignments intentionally reuse the two earlier motion patterns. Their trajectory hashes match the corresponding control runs exactly. They count as two decisions on one image, with no added motion diversity. The current sandbox_check.py and sort_live.py were cleaned after collection. Their hashes differ from campaign_00.json. Git history and the recorded manifests distinguish collection from analysis.
 
+## Agent interface
+
+The importable `AgentPort` adapts the two archived decision types for simulation. Run `python -B agent_api.py` to inspect the capability manifest and replay the three first answers. No account, network, simulator or GPU is needed. This is a new offline compatibility test. The original runs used the transport and parsers in real_batch.py and channel.py.
+
+1. The simulator owns the request ID and epoch. Start a request with a trusted instruction and a calibrated simulation image. The 25 second budget starts in `begin`, before media delivery. Never send the complete experimental manifest, answer key or trusted scene metadata. Only the instruction and verified display RGB belong in the model input.
+2. The media layer is responsible for verifying the sent frame digest and for capturing the first complete text. Keep each request ID tied to its original transport session. An answer with a foreign ID cannot consume another request. A matching request is consumed even when its answer is malformed, late or based on the wrong pixels. If there is no reply, call `reset` before beginning again.
+3. For G1, the order and identities of four blocks are fixed. The physical destination indices are 0 for the center, 1 for the left and 2 for the right. This differs from the browser demo's left-to-right manual bin order. An image of the correct size alone cannot prove fixture identity. For X5, the two coordinates are converted independently into the original image resolution. They do not specify depth, jaw angle or joint targets.
+4. The port does not queue commands. The simulator must serialize its reset, state validation and immediate use of an intent. A reset invalidates pending requests and cannot revoke a value already handed out. Reject changes in calibration, scene identity or execution epoch. Cross-reset transfer is only supported by the separate recorded-image diagnostic below.
+
 ## Model and action boundaries
 
 1. The only remote input is a synthetic RGB image and constrained task text. Linux experiments use the unofficial [Freefall client](https://github.com/colonelpanic8/freefall) at commit `8a666efcc3a1844f5a2edfe9b27e40c6671b64e3`. No official public API compatibility is assumed.
