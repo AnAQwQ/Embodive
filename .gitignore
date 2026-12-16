@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+experiment/
+results/
+*.part
+*.log
+.env*
+*.pem
+private*
+*.usdc
+*.safetensors
+*.onnx

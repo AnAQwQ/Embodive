@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embodive — Hierarchical control for robot manipulation</title>
+<meta name="description" content="Embodive studies how often a high-level planner should intervene during simulated robot manipulation. Explore a sorting interface and a preliminary timing study on a simulated AgiBot G1.">
+<meta name="theme-color" content="#f8f8f3">
+<style>
+:root {
+  --paper:#f8f8f3;
+  --ink:#102e32;
+  --body:#3f585a;
+  --teal:#00675e;
+  --mint:#96e7cd;
+  --rule:#cbd7d2;
+  --orange:#f77749;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.5rem}
+body{margin:0;color:var(--ink);background:var(--paper);font:400 17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:#acead5;color:var(--ink)}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}
+h1,h2,h3{text-wrap:balance}
+h1,h2{font:400 clamp(2.5rem,4.5vw,4.3rem)/1.06 var(--serif);letter-spacing:-.05em}
+h3{font-size:1.14rem;letter-spacing:-.025em;line-height:1.35;font-weight:620}
+p{color:var(--body);text-wrap:pretty}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.33em}
+a:hover{color:var(--teal)}
+a:focus-visible,video:focus-visible{outline:3px solid #2074bb;outline-offset:6px}
+svg,img,video{display:block;max-width:100%}
+.shell{max-width:1330px;width:89%;margin-inline:auto}
+.skip{position:absolute;left:10px;top:-6em;background:white;padding:10px;z-index:10}
+.skip:focus{top:10px}
+.topline,.brand,nav,.links,.button,.caption,footer .shell,.overline{display:flex;align-items:center}
+.topline,.caption,footer .shell{justify-content:space-between}
+.topline{min-height:86px;border-bottom:1px solid var(--rule)}
+.brand{font-size:1.55rem;font-weight:700;letter-spacing:-.055em;gap:11px;text-decoration:none}
+.mark{width:34px;height:34px;flex:none;color:var(--teal)}
+nav{gap:clamp(1.2rem,3.3vw,3.4rem);font-size:.92rem;font-weight:520}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero,.split,.study,.limits{display:grid;align-items:center;gap:clamp(2rem,5.6vw,5.7rem)}
+.hero{grid-template-columns:1fr 1.08fr;padding-block:clamp(3.5rem,6.2vw,6.4rem)}
+.overline,.micro,.caption,.stamp{font:500 .73rem/1.5 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.overline{color:var(--teal);gap:12px;margin-bottom:23px}
+.overline::before{content:"";height:2px;width:26px;background:var(--orange);flex:none}
+h1{font-size:clamp(3.05rem,5.3vw,5.35rem);line-height:1.01}
+h1 em{color:var(--teal);font-weight:400}
+.intro{font-size:clamp(1.06rem,1.35vw,1.25rem);max-width:51ch;margin-top:25px;line-height:1.55}
+.links{margin-top:33px;gap:20px 28px;flex-wrap:wrap;font-size:.935rem;font-weight:600}
+.button{background:var(--ink);color:white;gap:13px;border-radius:6px;text-decoration:none;padding:.82rem 1.18rem}
+.button:hover{color:white;background:var(--teal)}
+.illustration{width:100%;height:auto;border-radius:14px}
+.caption{font-size:.68rem;line-height:1.5;color:#4c6666;gap:8px 14px;flex-wrap:wrap;margin-top:13px}
+.caption span:first-child{font-weight:600}
+.section{padding-block:clamp(3.8rem,6.7vw,6.7rem)}
+#method{border-top:1px solid var(--rule)}
+.split{grid-template-columns:1.18fr 1fr;align-items:start}
+.demo{align-self:center;min-width:0}
+video{width:100%;height:auto;max-height:650px;background:#122f34;border-radius:10px}
+.method-copy h2{margin-bottom:26px;font-size:clamp(2.35rem,3.55vw,3.55rem)}
+.steps{padding:0;list-style:none;counter-reset:step}
+.steps li{display:grid;grid-template-columns:38px 1fr;counter-increment:step;padding-block:19px;border-top:1px solid var(--rule)}
+.steps li::before{content:counter(step,decimal-leading-zero);color:var(--teal);font:500 .8rem/1.9 var(--mono)}
+.steps li:last-child{padding-bottom:0}
+.steps p,.limits p{font-size:1rem;margin-top:.42rem;line-height:1.55}
+.ink{background:var(--ink);color:var(--paper)}
+.ink .overline{color:var(--mint)}
+.ink p{color:#c7d9d7}
+.study{grid-template-columns:1.25fr 1fr;margin-top:2.6rem;gap:clamp(2rem,4.5vw,4.7rem)}
+.setup{max-width:74ch;font-size:1.1rem;line-height:1.57;margin-top:21px}
+.plot{border-radius:10px;background:white;padding:clamp(8px,1.5vw,22px)}
+.plot img{width:100%;height:auto}
+.ink .caption{color:#b5ceca}
+.stamp{color:var(--mint);margin-bottom:.7rem;display:block}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:14px 0;border-bottom:1px solid #476164;font-weight:450}
+thead th{font-size:.825rem;color:#c7d9d7;padding-top:0}
+td,thead th:last-child{text-align:right;white-space:nowrap}
+td{font:500 clamp(1.3rem,2.1vw,1.95rem)/1.3 var(--mono);letter-spacing:-.055em}
+tbody th{font-size:1rem}
+code{font:500 .93rem/1.4 var(--mono);color:var(--mint)}
+.result{font-size:1rem;margin-top:1.4rem}
+.result strong{color:white;font-weight:600}
+.measurements{border-top:1px solid #476164;margin-top:clamp(2rem,4vw,4rem);padding-top:23px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+dt{font-size:.86rem;color:#b9d2cf}
+dd{font-size:clamp(1.45rem,2.25vw,2.1rem);line-height:1.3;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.limits{grid-template-columns:.78fr 1.22fr;align-items:start}
+.limits h2{font-size:clamp(2.45rem,4vw,3.7rem)}
+.limits article + article{border-top:1px solid var(--rule);margin-top:21px;padding-top:21px}
+footer .shell{padding:27px 0 36px;gap:18px;flex-wrap:wrap;border-top:1px solid var(--rule);font-size:.86rem}
+footer .brand{font-size:1.12rem}
+footer .mark{width:25px;height:25px}
+footer p{margin-right:auto}
+@media (max-width:1050px){
+  .shell{width:91%}
+  .hero,.split,.study,.limits{gap:2.2rem}
+  .hero{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1.05fr 1fr}
+  .links{gap:15px;font-size:.875rem}
+  .button{padding:.73rem .92rem}
+}
+@media (max-width:820px){
+  .shell{width:min(89%,650px)}
+  .topline{min-height:72px}
+  .hero,.split,.study,.limits{grid-template-columns:1fr}
+  .hero{padding-block:3rem}
+  h1{font-size:clamp(2.9rem,8.8vw,4.4rem)}
+  .intro{max-width:100%}
+  .links{gap:20px}
+  .demo{order:2}
+  .section{padding-block:3.4rem}
+  .study{margin-top:2rem}
+  .measurements{grid-template-columns:repeat(2,1fr)}
+  td{font-size:1.5rem}
+}
+@media (max-width:520px){
+  .topline{align-items:flex-start;flex-direction:column;gap:13px;padding:17px 0}
+  nav{gap:0;justify-content:space-between;width:100%;font-size:.84rem}
+  .hero,.split,.study,.limits{gap:1.8rem}
+  .hero,.section{padding-block:2.6rem}
+  .overline{font-size:.67rem;gap:9px;margin-bottom:17px}
+  .overline::before{width:17px}
+  .intro,.setup{font-size:1rem}
+  .links{margin-top:24px}
+  .caption{font-size:.62rem;gap:6px 12px;letter-spacing:.04em}
+  .steps li{grid-template-columns:30px 1fr}
+  .measurements{gap:18px 10px}
+  .brand{font-size:1.38rem}
+  footer p{order:3;flex-basis:100%}
+}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  a{transition:color .16s,background .16s}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to research overview</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 36 36">
+    <path d="M2 3h32v7H2zM3 14h8v6l7 6 7-6v-6h8v9L18 36 3 23z" fill="currentColor"/>
+    <circle cx="18" cy="17.5" r="4" fill="#f77749"/>
+  </symbol>
+</svg>
+<header class="shell topline">
+  <a href="#top" class="brand"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Embodive</a>
+  <nav aria-label="Research sections">
+    <a href="#method">Approach</a>
+    <a href="#timing">Timing study</a>
+    <a href="#limits">Limitations</a>
+  </nav>
+</header>
+<main id="content">
+  <div class="shell hero">
+    <div>
+      <div class="overline">Hierarchical robot control</div>
+      <h1>How often should a robot ask for <em>a new plan?</em></h1>
+      <p class="intro">Embodive is a research framework for simulated manipulation. A planner chooses what to move and where. A local controller carries out the motion. We study how much work to give the controller between requests.</p>
+      <div class="links">
+        <a class="button" href="#demo"><svg aria-hidden="true" width="13" height="15" viewBox="0 0 13 15"><path d="M1 1l11 6.5L1 14Z" fill="#96e7cd"/></svg>Sorting demo</a>
+        <a href="#timing">See the timings ↓</a>
+      </div>
+    </div>
+    <figure>
+      <svg class="illustration" viewBox="0 0 640 480" role="img" aria-labelledby="artTitle artDesc">
+        <title id="artTitle">A gripper carrying a block above three bins</title>
+        <desc id="artDesc">A conceptual illustration of a single placement. The planner chooses a destination and the controller handles the movement.</desc>
+        <defs>
+          <pattern id="grid" x="0" y="0" width="52" height="26" patternUnits="userSpaceOnUse">
+            <path d="M0 13 26 0l26 13-26 13Z" fill="none" stroke="#bad0c8" stroke-width=".8"/>
+          </pattern>
+          <linearGradient id="floor" x2="0" y2="1">
+            <stop offset="0" stop-color="#e4efea"/>
+            <stop offset="1" stop-color="#d3e5dc"/>
+          </linearGradient>
+          <g id="tray" stroke-linejoin="round">
+            <path d="m-70 54 67-32 89 39-66 35Z" fill="#59998b" opacity=".23" stroke="none"/>
+            <path d="M-78 0 0-36 78 0 68 55 0 87-68 55Z" fill="#7fb5a3"/>
+            <path d="M-78 0 0 36v51l-68-32Z" fill="#f5f9f2"/>
+            <path d="M-78 0 0-36 78 0 0 36Z" fill="#b4dacc"/>
+            <path d="M-63 0 0-28 63 0 0 28Z" fill="#478b7c"/>
+            <path d="M0-28 63 0 0 28Z" fill="#7fb5a3"/>
+            <path d="M-78 0v10L0 46l78-36V0L0 36Z" fill="#e5f4ed"/>
+            <path d="M0 36v10" fill="none"/>
+            <path d="M-42 38-28 45" fill="none" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </defs>
+        <rect width="640" height="480" fill="url(#floor)"/>
+        <path d="M0 130h640v350H0Z" fill="url(#grid)"/>
+        <g font-family="ui-monospace,monospace" font-size="13" letter-spacing="1" fill="#305e56">
+          <text x="30" y="41">01 / SORT</text>
+          <text x="610" y="41" text-anchor="end">SCHEMATIC</text>
+        </g>
+        <g fill="none" stroke="#29564f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <use href="#tray" x="125" y="316"/>
+          <use href="#tray" x="320" y="316"/>
+          <use href="#tray" x="515" y="316"/>
+          <path d="M320 253v60" stroke="#005f53" stroke-width="2.2" stroke-dasharray="4 6"/>
+          <path d="m312 305 8 9 8-9" stroke="#005f53" stroke-width="2.2"/>
+          <path d="M288-6h64v87h-64Z" fill="#86bbaa"/>
+          <path d="M288-6h43v87h-43Z" fill="#f4faf3"/>
+          <path d="M299 0v60M309 0v60" stroke="#99baaf"/>
+          <rect x="274" y="67" width="92" height="28" rx="7" fill="#29564f"/>
+          <rect x="279" y="72" width="78" height="17" rx="4" fill="#498b7f"/>
+          <path d="M234 96h172l13 15v40l-15 13H236l-15-13v-40Z" fill="#73ac9e"/>
+          <path d="M234 96h154l13 15v40l-15 13H236l-15-13v-40Z" fill="#f7fbf4"/>
+          <rect x="241" y="113" width="140" height="34" rx="7" fill="#1a4948"/>
+          <path d="M259 130h55m12 0h23" stroke="#8ee1c1" stroke-width="4"/>
+          <circle cx="365" cy="130" r="4.5" fill="#ff9167" stroke="none"/>
+          <path d="M253 164h28l-22 28v28l18 10v21l-37-18v-49Z" fill="#71af9f"/>
+          <path d="M387 164h-28l22 28v28l-18 10v21l37-18v-49Z" fill="#71af9f"/>
+          <path d="M251 174 247 187v40l19 10M389 174l4 13v40l-19 10" stroke="#e6f4e6" stroke-width="3"/>
+          <g stroke="#9c4224">
+            <path d="M277 211 320 191 363 211v46l-43 20-43-20Z" fill="#f77749"/>
+            <path d="M320 231 363 211v46l-43 20Z" fill="#cc532a"/>
+            <path d="M277 211 320 191 363 211l-43 20Z" fill="#ffb38c"/>
+          </g>
+          <path d="M450 120h96v36M189 215H94v-36" stroke-dasharray="3 6" opacity=".75"/>
+          <circle cx="450" cy="120" r="3" fill="#29564f"/>
+          <circle cx="189" cy="215" r="3" fill="#29564f"/>
+        </g>
+        <g font-family="ui-monospace,monospace" text-anchor="middle" fill="#1a4948" font-size="14" letter-spacing="1.3">
+          <text x="125" y="445">LEFT</text>
+          <text x="320" y="445">MIDDLE</text>
+          <text x="515" y="445">RIGHT</text>
+          <text x="94" y="167" font-size="12">PICK</text>
+          <text x="546" y="178" font-size="12">PLACE</text>
+        </g>
+      </svg>
+      <figcaption class="caption"><span>Concept illustration</span><span>One placement · Three bins</span></figcaption>
+    </figure>
+  </div>
+  <section id="method" class="shell section split" aria-labelledby="methodTitle">
+    <figure id="demo" class="demo">
+      <video controls playsinline muted preload="metadata" width="1280" height="720" poster="../media/cover.png" src="../media/sort.mp4" aria-label="Recorded Skydive decision and a synthetic replay of the local controller" aria-describedby="demoCaption">
+        <a href="../media/sort.mp4">Open the sorting demonstration</a>
+      </video>
+      <figcaption id="demoCaption" class="caption"><span>Fig. 01 · One recorded sorting trial</span><a href="../media/sort.mp4">Open MP4 ↗</a></figcaption>
+    </figure>
+    <div class="method-copy">
+      <div class="overline">01 / Approach</div>
+      <h2 id="methodTitle">One placement or a whole round?</h2>
+      <ol class="steps">
+        <li><div><h3>Observe the scene</h3><p>Four numbered objects sit in front of three bins. The video shows the original synthetic image sent to Skydive with a request to group the objects by kind.</p></div></li>
+        <li><div><h3>Choose how far to plan</h3><p>The offline interface allows any basket order. The cloud trial fixed the order to cars, watches, cameras. The first text command arrived 0.954 s after the adapter logged the initial RGB frame locally. This interval includes transport.</p></div></li>
+        <li><div><h3>Execute and check</h3><p>A local controller grouped all four objects and returned both grippers home in 7.412 s of kinematic playback. The video reconstructs the motion from logged poses. The controller sent no hardware commands.</p></div></li>
+      </ol>
+    </div>
+  </section>
+  <section id="timing" class="ink section" aria-labelledby="timingTitle">
+    <div class="shell">
+      <div class="overline">02 / Preliminary timing study</div>
+      <h2 id="timingTitle">What does waiting cost?</h2>
+      <p class="setup">In a separate cup-lifting experiment, the same script ran once per mode. Except for the zero-delay reference, a worker waited 150 ms per request. Each 50 ms control window covers 12 physics steps, with a shorter final window. We timed the simulation loop, excluding initialization.</p>
+      <div class="study">
+        <figure>
+          <div class="plot"><img src="../media/timing.svg" alt="Elapsed wall time for the cup lift. The synchronous group of eight finished fastest in this trial. Exact times appear in the table."></div>
+          <figcaption class="caption"><span>Fig. 02 · Scripted cup lift</span><a href="../media/timing.svg">Open SVG ↗</a></figcaption>
+        </figure>
+        <div>
+          <span class="stamp">AgiBot G1_omnipicker</span>
+          <table aria-label="Measured wall time for one run per scheduling mode">
+            <thead><tr><th scope="col">Request schedule</th><th scope="col">Wall time</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>zero</code></th><td>4.744 s</td></tr>
+              <tr><th scope="row"><code>single</code></th><td>33.382 s</td></tr>
+              <tr><th scope="row"><code>sync8</code></th><td>8.046 s</td></tr>
+              <tr><th scope="row"><code>prefetch8</code></th><td>9.017 s</td></tr>
+            </tbody>
+          </table>
+          <p class="result">With injected delay, <strong>requesting eight windows synchronously was fastest.</strong> The four-window overlap increased the number of requests from 24 to 46. Raw queue measurements include each mode’s actual waiting time.</p>
+        </div>
+      </div>
+      <dl class="measurements">
+        <div><dt>Isaac Sim 6.2 · CPU PhysX</dt><dd>240 Hz</dd></div>
+        <div><dt>Physics steps</dt><dd>2,245</dd></div>
+        <div><dt>Simulated duration</dt><dd>9.354 s</dd></div>
+        <div><dt>Peak cup lift</dt><dd>83.37 mm</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="limits" class="section shell limits" aria-labelledby="limitsTitle">
+    <div>
+      <div class="overline">03 / Limitations</div>
+      <h2 id="limitsTitle">What remains open</h2>
+    </div>
+    <div>
+      <article>
+        <h3>Will the timing difference hold?</h3>
+        <p>One run per mode gives no estimate of variability. Repeated trials across layouts and delay distributions would help separate scheduling effects from run-to-run noise.</p>
+      </article>
+      <article>
+        <h3>Will a cloud planner generalize?</h3>
+        <p>Six trials on this synthetic table completed all four placements each. The video reconstructs the exploratory trial. Five further trials used predetermined seeds. These small, related permutations cannot establish generalization. The separate cup study measures scheduling with an injected delay and provides no estimate of vision-language-action policy success.</p>
+      </article>
+      <article>
+        <h3>How often should the controller check for changes?</h3>
+        <p>A longer plan can leave more time for a scene to change before the next decision. Testing recovery from misplaced objects and interrupted actions is a separate research question. All results shown here come from simulation.</p>
+      </article>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="shell">
+    <a class="brand" href="#top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Embodive</a>
+    <p>Independent robotics research · Simulation only</p>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+</body>
+</html>

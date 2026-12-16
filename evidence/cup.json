@@ -1,0 +1,62 @@
+{
+  "zero": {
+    "requests": 188,
+    "blocked_s": 0.053799886838532984,
+    "injected_s": 0,
+    "loop_wall_s": 4.744400135939941,
+    "cmd_sha256": "9df662ac2630d1fae1c29dfb2e3b6f323a464d619abaf9669735a4c0c69641ac",
+    "simulation_s": 9.354166666666666,
+    "steps": 2245,
+    "max_lift_mm": 83.37396383285522,
+    "measured_pick": true,
+    "longest_bilateral_lift_s": 2.025,
+    "step_wall_s": 4.610798485693522,
+    "scene_setup_s": 5.211423670058139,
+    "elapsed_s": 9.988558607990853
+  },
+  "single": {
+    "requests": 188,
+    "blocked_s": 28.29857795673888,
+    "injected_s": 0.15,
+    "loop_wall_s": 33.382409879006445,
+    "cmd_sha256": "9df662ac2630d1fae1c29dfb2e3b6f323a464d619abaf9669735a4c0c69641ac",
+    "simulation_s": 9.354166666666666,
+    "steps": 2245,
+    "max_lift_mm": 83.37396383285522,
+    "measured_pick": true,
+    "longest_bilateral_lift_s": 2.025,
+    "step_wall_s": 5.016568541526794,
+    "scene_setup_s": 0.34032434807159007,
+    "elapsed_s": 33.756303732981905
+  },
+  "sync8": {
+    "requests": 24,
+    "blocked_s": 3.610647786059417,
+    "injected_s": 0.15,
+    "loop_wall_s": 8.046326103969477,
+    "cmd_sha256": "9df662ac2630d1fae1c29dfb2e3b6f323a464d619abaf9669735a4c0c69641ac",
+    "simulation_s": 9.354166666666666,
+    "steps": 2245,
+    "max_lift_mm": 83.37396383285522,
+    "measured_pick": true,
+    "longest_bilateral_lift_s": 2.025,
+    "step_wall_s": 4.360323747852817,
+    "scene_setup_s": 0.36315266601741314,
+    "elapsed_s": 8.440740303019993
+  },
+  "prefetch8": {
+    "requests": 46,
+    "blocked_s": 4.484935370855965,
+    "injected_s": 0.15,
+    "loop_wall_s": 9.016539370990358,
+    "cmd_sha256": "9df662ac2630d1fae1c29dfb2e3b6f323a464d619abaf9669735a4c0c69641ac",
+    "simulation_s": 9.354166666666666,
+    "steps": 2245,
+    "max_lift_mm": 83.37396383285522,
+    "measured_pick": true,
+    "longest_bilateral_lift_s": 2.025,
+    "step_wall_s": 4.48468486580532,
+    "scene_setup_s": 0.3230195789365098,
+    "elapsed_s": 9.369019750971347
+  }
+}

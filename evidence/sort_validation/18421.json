@@ -1,0 +1,24 @@
+{
+  "expected": {
+    "camera": [
+      "3"
+    ],
+    "car": [
+      "1",
+      "2"
+    ],
+    "watch": [
+      "4"
+    ]
+  },
+  "ids": [
+    "2",
+    "1",
+    "4",
+    "3"
+  ],
+  "prompt": "Look at the numbered objects in the simulator. The input field is already focused. Type exactly one answer using a single computer.text action. Format: car IDs, vertical bar, watch IDs, vertical bar, camera IDs. Concatenate digits within each group. Each digit appears once. Use the actual visual IDs, no spaces, no Enter, no explanation. Then wait. Do not click or draw.",
+  "rgb_sha256": "df64f4ee7752a97a325c5ea976d8a1a91a81d6ade83b9c9e43e48ef6a853f3ba",
+  "scoring": "First complete ready computer.text only. All IDs once, car|watch|camera. No retry.",
+  "seed": 18421
+}

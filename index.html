@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Embodive · 智元 G1 分篮模拟</title>
+<style>
+:root{color-scheme:light;--ink:#172f3b;--muted:#59717e;--line:#d7e1e5;--sea:#00675e;--mint:#e7f5f0;--red:#b52c33;--gap:18px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f1f5f6;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,h3,p,figure,ol{margin:0}
+button{font:inherit;font-weight:600;line-height:1.3;cursor:pointer;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 15px;min-height:40px;transition:background-color .12s,border-color .12s}
+button:enabled:hover{border-color:var(--sea);background:#f1f9f7}
+button:focus-visible,input:focus-visible{outline:3px solid #147cd0;outline-offset:3px}
+button:disabled{cursor:default;color:#82929b;background:#f5f7f8}
+button[aria-pressed=true],button[aria-pressed=true]:hover{color:var(--sea);background:var(--mint);border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+.symbol{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1440px,95%);margin:auto}
+.bar{background:#fff;border-bottom:1px solid var(--line)}
+.nav,.brand,.actions,.status,.row,.phase,.monitor,.count,.step,.note{display:flex;align-items:center}
+.nav,.row{justify-content:space-between;gap:12px}
+.nav{min-height:72px}
+.brand{gap:11px}
+.logo{display:grid;place-items:center;width:38px;height:38px;background:var(--sea);color:#fff;border-radius:11px}
+.logo .symbol{width:27px;height:27px}
+h1{font-size:21px;letter-spacing:-.6px;line-height:1.25}
+.brand p{font-size:12px;color:var(--muted)}
+.actions{gap:9px}
+.monitor{font-size:13px;color:var(--muted);gap:7px;margin-right:12px}
+.stop{color:var(--red);border-color:#e5afb2;background:#fff8f8}
+.stop:enabled:hover{color:#fff;background:var(--red);border-color:var(--red)}
+main{padding:20px 0 30px}
+.card,.status{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 2px 3px #102f3d04}
+.status{min-height:64px;padding:12px 20px;gap:16px;margin-bottom:var(--gap)}
+.phase{gap:8px;color:var(--sea);background:var(--mint);border-radius:7px;padding:6px 12px;font-size:14px;font-weight:650;white-space:nowrap}
+.phase:before{content:"";display:block;background:currentColor;width:8px;height:8px;border-radius:50%;flex:none}
+.phase[data-kind=moving]{background:#e6effa;color:#205d9b}
+.phase[data-kind=stopped],.phase[data-kind=offline]{background:#ffedef;color:var(--red)}
+#message{flex:1;overflow-wrap:anywhere}
+#message.error{color:var(--red)}
+.count{font-size:14px;color:var(--muted);gap:9px;white-space:nowrap}
+.count strong{font-variant-numeric:tabular-nums;color:var(--ink);font-size:17px}
+.progress{display:flex;gap:4px}
+.progress i{background:#dfe8eb;border-radius:3px;width:19px;height:7px}
+.progress i.filled{background:#008a77}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(334px,28vw,398px);gap:var(--gap)}
+.card{padding:20px;min-width:0}
+h2{font-size:17px;display:flex;align-items:center;gap:9px}
+h2 .symbol{color:var(--muted)}
+.views{display:grid;grid-template-columns:calc(66.6667% + 11px) 1fr;gap:12px;margin-top:14px}
+.head{grid-row:span 2}
+figure{border-radius:9px;background:#e8eff1;overflow:hidden;min-width:0}
+img{display:block;width:100%;aspect-ratio:8/5;object-fit:contain;background:#e2eaed}
+img:not([src]){visibility:hidden}
+figcaption{background:#253f4b;color:#fff;display:flex;height:24px;line-height:24px;font-size:12px;padding:0 10px;align-items:center;justify-content:space-between;gap:10px}
+figcaption span{font-size:11px;color:#c0d3dc;font-variant-numeric:tabular-nums}
+#observe{font-size:14px;color:var(--sea);min-height:34px;padding:6px 11px}
+#observe:disabled{color:var(--muted)}
+.round{border-top:1px solid var(--line);padding-top:13px;margin-top:16px}
+.round .row{justify-content:flex-start;flex-wrap:wrap;gap:4px 14px}
+.entry{display:flex;gap:10px;margin-top:9px}
+#groups{flex:1;min-width:0;width:0;border:1px solid #9db5bf;border-radius:9px;padding:8px 12px;font:600 17px/1.4 ui-monospace,monospace;color:var(--ink);letter-spacing:1px}
+#groups::placeholder{font:400 14px system-ui;color:var(--muted);letter-spacing:0}
+#groups:disabled{background:#f5f7f8}
+#groupHint.valid{color:var(--sea);font-weight:600}
+#groupHint.invalid{color:var(--red)}
+.step{gap:10px;font-size:17px}
+.num{display:inline-grid;place-items:center;font:650 14px/1 system-ui;width:25px;height:25px;color:#fff;background:var(--ink);border-radius:50%}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0 23px}
+.choice{position:relative;padding:12px 9px;gap:10px;justify-content:flex-start;text-align:left;min-height:74px}
+.tag{font:700 17px/1 system-ui;display:grid;place-items:center;width:31px;height:31px;flex:none;background:#eaf0f2;border-radius:50%;color:#395562}
+.choice[aria-pressed=true] .tag{color:white;background:var(--sea)}
+.choice strong{display:block;font-size:15px;font-weight:650;overflow-wrap:anywhere}
+.choice small{font-size:12px;color:var(--muted);font-weight:400;display:block;margin-top:4px}
+.choice small.placed{color:var(--sea)}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.bins button{flex-direction:column;padding:11px 4px;min-height:75px;gap:5px}
+.bins .symbol{width:24px;height:24px}
+.note{justify-content:center;min-height:40px;font-size:14px;text-align:center;color:var(--muted);font-weight:500;overflow-wrap:anywhere}
+.note[data-ready=true]{font-weight:600;color:var(--sea)}
+#execute{width:100%;font-size:17px;letter-spacing:.5px;min-height:51px}
+#plan,#execute{background:var(--sea);border-color:var(--sea);color:white}
+#plan:enabled:hover,#execute:enabled:hover{background:#004e49}
+#plan:disabled,#execute:disabled{background:#dce7e9;border-color:#dce7e9;color:#5c737d}
+.history{grid-column:1/-1;padding:17px 20px}
+.hint{font-size:13px;color:var(--muted)}
+ol{list-style:none;padding:0;margin-top:10px;max-height:155px;overflow:auto}
+li{display:flex;align-items:baseline;gap:12px;border-top:1px solid #eaf0f2;padding:8px 2px;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+li:first-child{color:var(--ink)}
+li b{font:500 13px/1.5 ui-monospace,monospace;color:#718693;min-width:23px}
+li:first-child b{color:var(--sea)}
+.empty{font-weight:400;color:var(--muted)}
+@media(min-width:901px){
+  .controls{display:flex;flex-direction:column}
+  .choices{flex:2 1 auto}
+  .bins{flex:1 1 auto}
+}
+@media(max-width:1150px){
+  :root{--gap:14px}
+  .card{padding:16px}
+  .wrap{width:96%}
+  .choices{margin:12px 0 18px;gap:8px}
+  .choice{min-height:66px;padding:10px 8px;gap:8px}
+  .bins{margin:12px 0;gap:8px}
+  .bins button{min-height:65px}
+}
+@media(min-width:901px) and (max-height:780px){
+  :root{--gap:13px}
+  .nav{min-height:60px}
+  main{padding-top:14px}
+  .status{min-height:52px;padding:8px 16px}
+  .card{padding:15px}
+  .views{margin-top:10px}
+  .round{padding-top:9px;margin-top:11px}
+  .choices{margin:11px 0 16px;gap:8px}
+  .choice{min-height:62px;padding:9px}
+  .bins{margin:10px 0}
+  .bins button{min-height:62px;padding:8px 4px}
+  #execute{min-height:46px}
+  .history{padding:12px 16px}
+}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .monitor{margin-right:4px}
+  .actions{gap:6px}
+  .actions button{padding:9px 11px}
+  .choices{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bins button{flex-direction:row;min-height:48px;gap:10px}
+  .progress{display:none}
+}
+@media(max-width:660px){
+  :root{--gap:12px}
+  .wrap{width:94%}
+  .nav{flex-wrap:wrap;padding:11px 0;gap:10px}
+  .brand{gap:9px;flex:1}
+  h1{font-size:19px}
+  .monitor{font-size:12px;position:absolute;right:3%;top:22px}
+  .actions{width:100%;gap:9px}
+  .actions button{flex:1}
+  main{padding-top:12px}
+  .status{flex-wrap:wrap;gap:8px;padding:12px 14px}
+  #message{order:3;flex:0 0 100%;font-size:14px}
+  .count{margin-left:auto}
+  .card{padding:14px}
+  .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .views{grid-template-columns:1fr 1fr;gap:9px}
+  .head{grid-column:1/-1;grid-row:auto}
+  .entry{gap:7px}
+  #plan{padding:9px 11px}
+  #plan .symbol{display:none}
+  .bins button{gap:6px}
+  .bins .symbol{width:20px}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="claw" viewBox="0 0 24 24"><path d="M9 3h6v5H9zM5 18l-2-5 5-5h8l5 5-2 5M5 18l3 2M19 18l-3 2"/><rect x="9" y="13" width="6" height="7" rx="1"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M3 3l18 18M7 7a6 6 0 0 0-1 4 4 4 0 0 0 1 8h10M11 5a6 6 0 0 1 7 5 4.6 4.6 0 0 1 3 7"/></symbol>
+  <symbol id="homeicon" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7M5 9v11h5v-6h4v6h5V9"/></symbol>
+  <symbol id="reseticon" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .5 6"/></symbol>
+  <symbol id="stopicon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M4 6h4l1.5-2h5L16 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="basket" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5zM7 10l3-6m7 6-3-6M2 10h20M10 14v2m4-2v2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="history" viewBox="0 0 24 24"><path d="M3 5v5h5m-5 0a9 9 0 1 1 1 7m8-10v5l3 2"/></symbol>
+</svg>
+<header class="bar">
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="logo"><svg class="symbol" aria-hidden="true"><use href="#claw"/></svg></div>
+      <div><h1>Embodive</h1><p>离线双夹爪模拟 · 使用合成坐标 · 篮序自选</p></div>
+    </div>
+    <div class="actions">
+      <span class="monitor"><svg class="symbol" aria-hidden="true"><use href="#cloud"/></svg>未连接云端</span>
+      <button id="home" title="让模拟机械臂归位" disabled><svg class="symbol" aria-hidden="true"><use href="#homeicon"/></svg>归位</button>
+      <button id="reset" title="复位模拟场景" disabled><svg class="symbol" aria-hidden="true"><use href="#reseticon"/></svg>复位</button>
+      <button id="stop" class="stop" disabled><svg class="symbol" aria-hidden="true"><use href="#stopicon"/></svg>停止</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="status" role="status" aria-live="polite" aria-atomic="true">
+    <span id="phase" class="phase">连接中</span>
+    <p id="message">正在读取模拟画面…</p>
+    <div class="count">已入篮 <strong id="count">0 / 4</strong><span class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+  </section>
+  <div class="layout">
+    <section class="card">
+      <div class="row">
+        <h2><svg class="symbol" aria-hidden="true"><use href="#camera"/></svg>模拟相机</h2>
+        <button id="observe" disabled><svg class="symbol" aria-hidden="true"><use href="#reseticon"/></svg>重新观察</button>
+      </div>
+      <div class="views">
+        <figure class="head"><img id="head" alt="头部相机，物体编号与目标篮位置"><figcaption>头部视角<span id="version"></span></figcaption></figure>
+        <figure><img id="left" alt="左腕相机"><figcaption>左腕视角</figcaption></figure>
+        <figure><img id="right" alt="右腕相机"><figcaption>右腕视角</figcaption></figure>
+      </div>
+      <section class="round" aria-labelledby="roundTitle">
+        <div class="row">
+          <h2 id="roundTitle"><svg class="symbol" aria-hidden="true"><use href="#basket"/></svg><label for="groups">整轮分篮</label></h2>
+          <p id="groupHint" class="hint" aria-live="polite">按左、中、右填三组，每个编号用一次，含已入篮物体。格式示例 13|2|4 或 13 2 4。</p>
+        </div>
+        <div class="entry">
+          <input id="groups" type="text" autocomplete="off" spellcheck="false" placeholder="左篮 | 中篮 | 右篮" aria-describedby="groupHint" disabled>
+          <button id="plan" disabled>执行整轮<svg class="symbol" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </section>
+    </section>
+    <section class="card controls" aria-label="单步分篮">
+      <h2 class="step" id="objectTitle"><span class="num">1</span>选择物体</h2>
+      <div class="choices" id="objects" role="group" aria-labelledby="objectTitle"></div>
+      <h2 class="step" id="binTitle"><span class="num">2</span>选择目标篮</h2>
+      <div class="bins" role="group" aria-labelledby="binTitle">
+        <button data-bin="L" aria-pressed="false" disabled><svg class="symbol" aria-hidden="true"><use href="#basket"/></svg>左篮</button>
+        <button data-bin="M" aria-pressed="false" disabled><svg class="symbol" aria-hidden="true"><use href="#basket"/></svg>中篮</button>
+        <button data-bin="R" aria-pressed="false" disabled><svg class="symbol" aria-hidden="true"><use href="#basket"/></svg>右篮</button>
+      </div>
+      <p class="note" id="summary" aria-live="polite">请选择物体和目标篮</p>
+      <button id="execute" disabled>执行一次<svg class="symbol" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </section>
+    <section class="card history">
+      <div class="row">
+        <h2><svg class="symbol" aria-hidden="true"><use href="#history"/></svg>操作记录</h2>
+        <span class="hint">最新在前</span>
+      </div>
+      <ol id="events" aria-label="本轮操作记录"><li class="empty">暂无操作记录</li></ol>
+    </section>
+  </div>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const baskets = {L:"左篮", M:"中篮", R:"右篮"};
+const phases = {ready:"就绪", moving:"执行中", stopped:"已停止", complete:"全部入篮"};
+const bins = Array.from(document.querySelectorAll("[data-bin]"));
+let snapshot = null, connected = false, objectId = "", bin = "", pending = "";
+let readId = 0, writeId = 0, warning = "", lastEvents = null;
+
+const groupInput = el("groups"), groupHint = el("groupHint"), groupHelp = groupHint.textContent;
+let composing = false;
+function clearChoice() {
+  objectId = "";
+  bin = "";
+  composing = false;
+  if (groupInput.value) groupInput.value = "";
+}
+function readGroups() {
+  const text = groupInput.value.trim().replace(/[０-９｜]/g, c => String.fromCharCode(c.charCodeAt(0)-0xfee0));
+  if (!text || composing) return {};
+  if (/[^1-4|\s]/.test(text)) return {error:"请输入 1 至 4 的编号，用竖线或空格分隔三篮。"};
+  const parts = text.replace(/\s*\|\s*/g, "|").split(/\||\s+/);
+  const ids = parts.join("");
+  if (new Set(ids).size !== ids.length) return {error:"编号重复。每个物体只能放入一个篮子。"};
+  if (parts.length > 3 || parts.slice(0,-1).includes("") || (ids.length === 4 && (parts.length !== 3 || parts.includes(""))))
+    return {error:"请按左、中、右分成三组，每篮至少一个物体。"};
+  const missing = snapshot?.objects.filter(o => !ids.includes(o.id));
+  if (missing?.length) return {hint:"还需填写编号 " + missing.map(o => o.id).join("、") + "，用竖线或空格分隔三篮。"};
+  if (ids.length !== 4 || !snapshot) return {};
+  return {groups:parts.map(part => [...part])};
+}
+function renderPlan() {
+  const {groups, hint, error} = readGroups();
+  groupInput.disabled = !selectable();
+  groupInput.setAttribute("aria-invalid", String(!!error));
+  el("plan").disabled = groupInput.disabled || !groups;
+  groupHint.classList.toggle("valid", !!groups);
+  groupHint.classList.toggle("invalid", !!error);
+  setText(groupHint, groups ? groups.map((group,i) => Object.values(baskets)[i] + " " + group.join("、")).join("  ·  ") :
+    error || hint || groupHelp);
+}
+function sameFrame(a,b) {
+  return a && b && a.run_id === b.run_id && a.revision === b.revision;
+}
+function selectable() {
+  return connected && !pending && ["ready","complete"].includes(snapshot.phase);
+}
+function make(tag, text, className) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function setText(node, text) {
+  if (node.textContent !== text) node.textContent = text;
+}
+function renderFrame(s) {
+  for (const name of ["head","left","right"]) {
+    const source = s.views[name];
+    if (el(name).getAttribute("src") !== source) el(name).src = source;
+  }
+  setText(el("version"), "画面 " + s.revision);
+  setText(el("count"), s.placed + " / " + s.objects.length);
+  document.querySelectorAll(".progress i").forEach((part,i) => part.classList.toggle("filled", i < s.placed));
+  const fragment = document.createDocumentFragment();
+  for (const item of s.objects) {
+    const card = make("button", "", "choice");
+    card.dataset.object = item.id;
+    const info = document.createElement("span");
+    info.append(make("strong", item.label), make("small", item.bin ? "已入" + baskets[item.bin] : "待入篮", item.bin ? "placed" : ""));
+    card.append(make("span", item.id, "tag"), info);
+    card.addEventListener("click", () => {
+      if (!selectable() || !sameFrame(s, snapshot)) return;
+      warning = "";
+      if (objectId !== item.id) bin = "";
+      objectId = item.id;
+      renderControls();
+    });
+    fragment.append(card);
+  }
+  el("objects").replaceChildren(fragment);
+}
+function renderHistory(events) {
+  const key = JSON.stringify(events);
+  if (key === lastEvents) return;
+  lastEvents = key;
+  const list = el("events");
+  const rows = events.map((text,i) => {
+    const item = document.createElement("li");
+    item.append(make("b", String(i+1).padStart(2,"0")), make("span", text));
+    return item;
+  }).reverse();
+  list.replaceChildren(...(rows.length ? rows : [make("li","暂无操作记录","empty")]));
+  list.scrollTop = 0;
+}
+function renderControls() {
+  const phase = connected ? snapshot.phase : "offline";
+  const moving = phase === "moving", canSelect = selectable();
+  const obj = snapshot?.objects.find(o => o.id === objectId);
+  el("phase").dataset.kind = phase;
+  setText(el("phase"), phases[phase] || "连接中断");
+  setText(el("message"), warning || snapshot?.message || "模拟场景已就绪");
+  el("message").classList.toggle("error", Boolean(warning));
+  renderPlan();
+  for (const card of el("objects").children) {
+    card.disabled = !canSelect;
+    card.setAttribute("aria-pressed", String(card.dataset.object === objectId));
+  }
+  for (const btn of bins) {
+    btn.disabled = !canSelect || !obj;
+    btn.setAttribute("aria-pressed", String(btn.dataset.bin === bin));
+  }
+  el("execute").disabled = !canSelect || !obj || !bin;
+  el("home").disabled = !canSelect;
+  el("reset").disabled = !connected || !!pending || moving;
+  el("observe").disabled = !connected || !!pending || moving;
+  el("stop").disabled = !snapshot || pending === "stop" || (phase === "stopped" && !pending);
+  const summary = !connected ? "等待恢复连接" : pending ? "正在更新…" : moving ? "动作进行中，可随时停止" :
+    phase === "stopped" ? "复位后可重新选择" : !obj ? (phase === "complete" ? "选择已入篮物体可更换目标篮" : "请选择物体和目标篮") :
+    obj.id + "  " + obj.label + (bin ? "  →  " + baskets[bin] : " · 请选择目标篮");
+  setText(el("summary"), summary);
+  el("summary").dataset.ready = String(!el("execute").disabled);
+}
+async function request(path, options, ms) {
+  const control = new AbortController();
+  const timer = setTimeout(() => control.abort(), ms);
+  try {
+    const response = await fetch(path, {cache:"no-store", credentials:"same-origin", redirect:"error", ...options, signal:control.signal});
+    const data = await response.json();
+    if (!response.ok) throw new Error(typeof data.message === "string" ? data.message : "服务暂不可用");
+    return data;
+  } finally { clearTimeout(timer); }
+}
+async function refresh() {
+  const id = ++readId;
+  try {
+    const next = await request("/api/state", {}, 5000);
+    if (id !== readId) return false;
+    if (!Number.isInteger(next.revision) || !next.run_id || !next.token ||
+        !Object.hasOwn(phases, next.phase) || !Array.isArray(next.objects) ||
+        !Array.isArray(next.events) || !["head","left","right"].every(k => next.views?.[k]?.startsWith("data:image/png;base64,")))
+      throw new Error("无效画面");
+    const changed = !sameFrame(snapshot, next);
+    if (changed || !connected || next.phase === "moving" || next.phase === "stopped") {
+      const stalePlan = changed && groupInput.value && !pending;
+      clearChoice();
+      if (!connected || changed) warning = stalePlan ? "画面已更新，请核对后重新填写分篮编号。" : "";
+    }
+    snapshot = next;
+    connected = true;
+    if (changed) renderFrame(next);
+    renderHistory(next.events);
+    renderControls();
+    return true;
+  } catch {
+    if (id !== readId) return false;
+    connected = false;
+    clearChoice();
+    warning = "无法读取模拟状态，正在重连。画面可能已过期。";
+    renderControls();
+    return false;
+  }
+}
+async function command(action) {
+  if (!snapshot || (pending && action !== "stop") || pending === "stop") return;
+  if (action !== "stop" && (!connected || snapshot.phase === "moving")) return;
+  if (action === "place" && (!selectable() || !objectId || !bin)) return;
+  const groups = action === "plan" ? readGroups().groups : null;
+  if (action === "plan" && (!selectable() || !groups)) return;
+  const previous = snapshot, id = ++writeId;
+  ++readId;
+  const body = {run_id:previous.run_id, revision:previous.revision, action};
+  if (action === "place") Object.assign(body, {object_id:objectId, bin});
+  if (action === "plan") body.groups = groups;
+  pending = action;
+  warning = "";
+  renderControls();
+  try {
+    if (action === "place" || action === "plan") {
+      if (!await refresh() || id !== writeId) return;
+      if (!sameFrame(previous, snapshot) || !["ready","complete"].includes(snapshot.phase)) {
+        clearChoice();
+        warning = action === "plan" ? "画面已更新，请核对后重新填写分篮编号。" : "画面已更新，请重新选择物体和目标篮。";
+        return;
+      }
+    }
+    let failure = "";
+    try {
+      const reply = await request("/api/command", {
+        method:"POST", headers:{"Content-Type":"application/json","X-Session":snapshot.token},
+        body:JSON.stringify(body)
+      }, 12000);
+      if (reply.ok !== true) failure = reply.message || "操作未被接受。";
+    } catch (error) {
+      failure = error.name === "Error" ? error.message : "未收到操作回执，请核对最新画面和记录。";
+    }
+    if (id !== writeId) return;
+    clearChoice();
+    await refresh();
+    if (id === writeId && connected && failure) warning = failure;
+  } finally {
+    if (id === writeId) {
+      pending = "";
+      renderControls();
+    }
+  }
+}
+for (const button of bins) button.addEventListener("click", () => {
+  if (!objectId || !selectable()) return;
+  bin = button.dataset.bin;
+  warning = "";
+  renderControls();
+});
+for (const action of ["home","reset","stop","observe"])
+  el(action).addEventListener("click", () => command(action));
+el("execute").addEventListener("click", () => command("place"));
+groupInput.addEventListener("compositionstart", () => { composing = true; renderPlan(); });
+groupInput.addEventListener("compositionend", () => { composing = false; renderPlan(); });
+groupInput.addEventListener("input", () => {
+  if (!selectable()) return;
+  warning = "";
+  renderControls();
+});
+el("plan").addEventListener("click", () => command("plan"));
+async function poll() {
+  if (!pending) await refresh();
+  setTimeout(poll, snapshot?.phase === "moving" ? 600 : 1400);
+}
+poll();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "precommit_sha256": "f2daa9f695951d01f26a349719eeaf21ada2ffe10f61345e8702c5c96356c46e",
+  "attempts": 1,
+  "transport": "Freefall v0.7.0",
+  "started_at": 1797443859.4311695,
+  "connected": true,
+  "decision": "24|1|3",
+  "success": true,
+  "hardware_commands": 0,
+  "response_at": 1797443864.6791446,
+  "first_text_from_launch_s": 5.24797511100769,
+  "verified_input": true,
+  "first_rgb_to_response_s": 3.5803463459014893,
+  "local_playback_s": 7.510554760927334,
+  "ticks": 374,
+  "predictions": 192,
+  "home_and_grouped": true,
+  "correct_by_id": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true
+  },
+  "exit": 0,
+  "frames_to_encoder": 76,
+  "received_action_types": [
+    "computer.text"
+  ]
+}

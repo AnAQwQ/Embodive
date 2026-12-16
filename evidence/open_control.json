@@ -1,0 +1,17 @@
+{
+  "prefetch8": {
+    "requests": 46,
+    "blocked_s": 5.0053905982058495,
+    "injected_s": 0.15,
+    "loop_wall_s": 8.903950888896361,
+    "cmd_sha256": "40f1a1b2795e65fcceb780773286815cc5ac0d4acb4979394f623c4f944dc5d4",
+    "simulation_s": 9.354166666666666,
+    "steps": 2245,
+    "max_lift_mm": 0.0002384185791015625,
+    "measured_pick": false,
+    "longest_bilateral_lift_s": 0.0,
+    "step_wall_s": 3.8500125149730593,
+    "scene_setup_s": 0.31475195998791605,
+    "elapsed_s": 9.262777664000168
+  }
+}
