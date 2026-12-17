@@ -15,7 +15,7 @@ from g1_recover import dump, read, sha
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent/"G1-GenieSim"
 DATA = HERE/"results"
-FILES = ("g1_recover.py","g1_relocate.py","g1_bins.py","g1_movie.py","g1_offset.py")
+FILES = ("g1_recover.py","g1_relocate.py","g1_bins.py","g1_movie.py","g1_offset.py","pitch_route.py")
 CODE = FILES+("g1_bins_sim.py","recovery_suite.py")
 DEV = [("a","3",95,7)]
 EVAL = [("a","2",-82,-9),("b","1",94,11)]

@@ -49,9 +49,20 @@ def adapt(folder):
         raise ValueError("displacement outside registered range")
     job["source"] = xy
     t = time.perf_counter()
-    path = plan_one(job, batch_cups, False)
+    dump(folder/"estimate.json",dict(xy=xy,frame=sha(folder/"frame.jpg"),vision_s=vision))
+    failures = []
+    try:
+        path = plan_one(job, batch_cups, False)
+    except ValueError:
+        failures.append(dict(reason="fixed_orientation_exhausted"))
+        from pitch_route import side_grasp
+        try:
+            path = side_grasp(job,batch_cups,failures)
+        finally:
+            dump(folder/"search.json",failures)
     dump(folder/"new.json", dict(xy=xy, path=path["path"], jaw=path["jaw"],
-         vision_s=vision, ik_s=time.perf_counter()-t, frame=sha(folder/"frame.jpg")))
+         yaw=path["yaw_deg"],pitch=[path["tilt_deg"],path.get("end_tilt",path["tilt_deg"])],
+         dense=path.get("dense"),residual=path["max_weighted_fk_error"],vision_s=vision, ik_s=time.perf_counter()-t, frame=sha(folder/"frame.jpg")))
 
 
 def snapshot(sim, row, plan, folder):
@@ -94,11 +105,16 @@ def changed_path(sim, dest, plan, job, last, event):
     policy.mkdir()
     (policy/"frame.jpg").write_bytes((folder/"frame.jpg").read_bytes())
     dump(policy/"job.json",{k:job[k] for k in ("id","arm","source","destination","bin")})
-    worker("adapt",policy)
+    try:
+        worker("adapt",policy)
+    finally:
+        for filename in ("estimate.json","search.json"):
+            if (policy/filename).exists():
+                event[filename.split(".")[0]+"_record"]=read(policy/filename)
     update = read(policy/"new.json")
     if update["frame"]!=event["frame_sha256"] or update["jaw"]!=job["jaw"]:
         raise RuntimeError("bad observation binding")
-    event.update(estimate=update["xy"],vision_s=update["vision_s"],ik_s=update["ik_s"],
+    event.update(dense=update["dense"],pitch=update["pitch"],yaw=update["yaw"],fk_error=update["residual"],estimate=update["xy"],vision_s=update["vision_s"],ik_s=update["ik_s"],
                  update_sha256=sha(policy/"new.json"),adapt_wall_s=time.perf_counter()-start)
     return update["path"]
 
@@ -127,6 +143,17 @@ def run_item(job, sim, dest, plan, execute, track, initial_home, settled, hz, re
             rows.extend(execute(job,[("failed_open",.40,{job["jaw"]:OPEN}),*path[-2:]]))
         events.append(event)
         event.update(stop=sim.i, execution_wall_s=time.perf_counter()-t, **_probe(rows,rest[key],hz))
+        if dispatch:
+            held=[row for row in rows if row["phase"] in ("transfer","lower","over_bin")]
+            missed=worst=0
+            for row in held:
+                missed=0 if row["both"] else missed+1
+                worst=max(missed,worst)
+            gaps=[math.dist(r["obj"][:3],r["tip"]) for r in held]
+            event.update(longest_contact_loss_s=worst/hz,tip_range_mm=(max(gaps)-min(gaps))*1000,
+                peak_tilt_deg=max(math.degrees(math.acos(max(-1.,min(1.,1.-2*(r["scene"][key][3]**2+
+                    r["scene"][key][4]**2))))) for r in held),
+                min_transfer_lift_mm=1000*min(r["obj"][2]-rest[key] for r in held if r["phase"]=="transfer"))
         if dispatch or attempt:
             break
         now = track()

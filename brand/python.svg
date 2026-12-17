@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="115" height="21" viewBox="0 0 115 21" role="img" aria-label="Python 3.11+">
+  <title>Python · 3.11+</title>
+  <clipPath id="clip"><rect width="115" height="21" rx="4"/></clipPath>
+  <g clip-path="url(#clip)">
+    <path fill="#373e47" d="M0 0h70v21H0z"/><path fill="#316b96" d="M70 0h45v21H70z"/>
+  </g>
+  <g transform="translate(5 2.5)"><path fill="#81cbff" d="M7.8 1C4 1 4 2.4 4 4h4v.9H2.7C.3 4.9.4 11 2.9 11H4V9.6c0-1.5 1-2.2 2.2-2.2h3.6c1.4 0 2.3-.7 2.3-2.1V3C12.1 1.5 10.1 1 7.8 1Z"/><path fill="#ffdc66" d="M8.2 15c3.8 0 3.8-1.4 3.8-3H8v-.9h5.3c2.4 0 2.3-6.1-.2-6.1H13v.9c0 1.6-1.2 2.5-3.1 2.5H6.3C5 8.4 5 9.3 5 10.2V13c0 1.3 1.6 2 3.2 2Z"/><g fill="#38404b"><circle cx="6.2" cy="2.8" r=".8"/><circle cx="10.5" cy="13.3" r=".8"/></g></g>
+  <g fill="white" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
+    <text x="43.5" y="14.5">Python</text><text x="92.5" y="14.5">3.11+</text>
+  </g>
+</svg>
