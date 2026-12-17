@@ -46,7 +46,7 @@
 
 [智能体接口](agent_api.py) · [运动规划](g1_bins.py) · [抓空恢复](g1_recover.py) · [物理评分](g1_bins_sim.py)
 
-归档实验通过非官方客户端 [Freefall](https://github.com/colonelpanic8/freefall) 连接 Skydive。每次分篮请求只发送一张外部视角的图，机器人在仿真中执行动作，关节指令全部由本地生成。
+归档实验通过非官方客户端 [Freefall](https://github.com/colonelpanic8/freefall) 连接 Skydive。两次分篮请求使用[同一张外部俯视图](media/g1_input.jpg)，画面由仿真首帧记录重绘。关节指令全部由本地生成。[相机与计时说明](docs/PROTOCOL.md#camera-path)
 
 ## 快速上手
 
@@ -79,7 +79,7 @@ python -B verify_recovery.py
 
 **画面不变，只换指令。** 把黄块的搭档从青块改成紫块，Skydive 的首答从 `13|2|4` 变为 `23|1|4`。两次独立重置的智元 G1 仿真共搬运八件，全部稳定落入指定篮子。[两局对照视频](media/cloud_g1.mp4) · [首答 A](evidence/live_g1_color_a/summary.json) · [首答 B](evidence/live_g1_color_b/summary.json)
 
-**抓位过时了怎么办？** 在两个新布局中，重复原动作完成 **0/2** 局，重新观察并规划完成 **1/2** 局。右臂重新抓住橙块，抬升 121 毫米并稳定落篮。左臂没有找到符合约束的新轨迹。[查看两组对照](docs/RECOVERY.md)
+**抓位过时了怎么办？** 在两个新布局中，重复原动作完成 **0/2** 局，重新观察并规划完成 **1/2** 局。右臂重新抓住橙块，抬升 121 毫米并稳定落篮。左臂没有找到符合约束的新轨迹。[观看恢复视频](evidence/recovery_eval1/retry1.mp4) · [查看两组对照](docs/RECOVERY.md)
 
 | 测试 | 结果 | 条件 |
 | :--- | :--- | :--- |

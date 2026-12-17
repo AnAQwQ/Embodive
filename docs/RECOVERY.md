@@ -10,6 +10,8 @@
 | [Orange · right arm](../evidence/recovery_eval1/1_rgb_1.jpg) | [3/4](../evidence/recovery_eval1/1_repeat.json) | [4/4](../evidence/recovery_eval1/1_rgb.json) | The estimate was within 0.298 mm. The arm lifted the block 121.0 mm and released it in its designated bin. |
 | **All four sorted and both arms home** | **0/2** | **1/2** | Two layouts cannot establish a general success rate. |
 
+[Watch the orange block recovery](../evidence/recovery_eval1/retry1.mp4) · [Watch the rejected teal retry](../evidence/recovery_eval1/retry0.mp4)
+
 ### What changed
 
 The original G1 controller would return home and skip a missed block. The [new controller](../g1_recover.py) checks whether both fingers contacted the selected block in at least half of the last 0.20 seconds of the grasp check. That signal comes from target-specific simulated contact reports. If the grasp fails, the hand opens and returns home. A retry requires a clear robot, a sufficiently open gripper and a home error of at most 15 mm.

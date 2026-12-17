@@ -46,7 +46,7 @@ Give Skydive one unnumbered image and a rule such as *put teal and yellow togeth
 
 [Agent interface](agent_api.py) · [Motion planning](g1_bins.py) · [Grasp recovery](g1_recover.py) · [Physical scoring](g1_bins_sim.py)
 
-The recorded Skydive sessions used [Freefall](https://github.com/colonelpanic8/freefall), an unofficial client. The robot runs in simulation. The cloud sees one external view per sorting request and sends no joint commands.
+The recorded Skydive sessions used [Freefall](https://github.com/colonelpanic8/freefall), an unofficial client. The robot runs in simulation. Both sorting requests used the [same external view](media/g1_input.jpg), rendered from the first recorded simulator state. The controller generates joint commands locally. [Camera and timing details](docs/PROTOCOL.md#camera-path)
 
 ## Quickstart
 
@@ -79,7 +79,7 @@ These checks read the archived records. To run new physics trials, follow the [L
 
 **Same image, different instructions.** Switch yellow’s partner from teal to purple and the first reply changes from `13|2|4` to `23|1|4`. In two fresh G1 simulations, all eight blocks reached their assigned bins. [Compare the runs](media/cloud_g1.mp4) · [First reply A](evidence/live_g1_color_a/summary.json) · [First reply B](evidence/live_g1_color_b/summary.json)
 
-**What if the grasp is out of date?** On two new layouts, repeating the original motion completed **0/2** tasks. Replanning from a fresh view completed **1/2**. The right arm recovered the orange block and lifted it 121 mm. On the left, the planner rejected the new path. [Inspect both attempts](docs/RECOVERY.md)
+**What if the grasp is out of date?** On two new layouts, repeating the original motion completed **0/2** tasks. Replanning from a fresh view completed **1/2**. The right arm recovered the orange block and lifted it 121 mm. On the left, the planner rejected the new path. [Watch the recovery](evidence/recovery_eval1/retry1.mp4) · [Inspect both trials](docs/RECOVERY.md)
 
 | Test | Outcome | Scope |
 | :--- | :--- | :--- |

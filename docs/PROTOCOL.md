@@ -60,6 +60,20 @@ python3 -B g1_bins.py open --source evidence/sort_20261217_014402 --open-control
 
 For the original named control series, use `g1_bins_suite.py` followed by `g1_bins_audit.py` with the historical source under `results/sort_20261217_014402`. Read the internal scorer and per-object summaries. A successful Kit shutdown can mask an unsuccessful task status. The audit also checks that the open-gripper arm command stream is byte-equivalent and the two counterfactual IDs changed destinations.
 
+### Camera path
+
+The G1 runner starts a [minimal Isaac Sim app](../fixture/run_isaac.py) and advances PhysX at 240 Hz. The archived RGB views use a [separate offscreen renderer](../g1_movie.py) with a calibrated, nearly overhead camera. This path does not acquire images from an Isaac Sim RTX camera or from the G1 head.
+
+| Use | Image source | Consumer |
+| --- | --- | --- |
+| Two G1 sorting decisions | One external view rendered from the first logged physics step, before settling. The same pixels and two instructions. | Skydive via Freefall, once per instruction. The answers were collected before the two physics resets. |
+| [G1 retry](RECOVERY.md) | After a miss and return home, the runner copies the current scene and measured transforms into a disposable USD stage. It renders a new, unnumbered external view while physics is paused. | Local RGB locator and IK, with no new Skydive call. |
+| Demonstration videos | Recorded poses at 30 Hz with object positions from the physics log. | Human review only. |
+
+The inspected G1-OmniPicker robot asset contains eight USD camera prims. The asset paths include `/G01/head_link2/Head_Camera`, `/G01/head_link2/Top_Camera`, `/G01/gripper_l_base_link/Left_Camera` and `/G01/gripper_r_base_link/Right_Camera`. Resolve the paths on the composed stage before use, since the runner references the robot under `/G1`. Finding the prims does not verify that their render products have produced usable pixels.
+
+The frozen view isolates the effect of the instruction. It cannot measure camera-to-action latency or performance under head motion and occlusion. A native-sensor comparison would require an active rendering pipeline, calibrated intrinsics and extrinsics, physics step and render timestamps, and a new trial. See [Isaac Sim camera sensors](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/sensors/isaacsim_sensors_camera.html).
+
 ### RoboDojo
 
 Use the [general pickup benchmark](https://robodojo-benchmark.com/doc/sim-tasks/general-pickup/) with dual ARX X5 arms. This task has a different embodiment and scoring rule from the G1 fixture. Keep its environment separate from Isaac Sim 6.2.
