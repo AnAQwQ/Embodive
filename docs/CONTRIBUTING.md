@@ -30,3 +30,5 @@ git diff --cached --check
 ```
 
 The [layout tests](../tests/test_layout.py) check the root, local documentation links, command entry points and simulator workspace export. For video changes, decode the full file and review the first frame, key events and final state.
+
+[GitHub Actions](../.github/workflows/verify.yml) runs the portable checks on pushes and pull requests to `main`. The job has read-only repository access. It runs without a simulator or a cloud account. Review any failing check before publishing results.

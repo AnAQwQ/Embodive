@@ -17,12 +17,13 @@ ROOT = Path(__file__).resolve().parents[1]
 class Layout(unittest.TestCase):
     def test_root_stays_navigable(self):
         misplaced = sorted(p.name for p in ROOT.iterdir() if p.is_file() and
-                           p.suffix.lower() in {".py", ".ipynb", ".html", ".mp4", ".log", ".jsonl"})
+                           p.suffix.lower() in {".py", ".ipynb", ".html", ".mp4", ".log", ".jsonl",
+                                                ".mov", ".zip", ".npy", ".npz", ".pt", ".usdc"})
         self.assertEqual(misplaced, [], "Move scripts, demos and raw runs to their project directories")
 
     def test_docs_point_to_files_in_checkout(self):
         docs = [*ROOT.glob("README*.md"), *(ROOT / "docs").glob("*.md"),
-                ROOT / "experiments/README.md"]
+                *(ROOT / "experiments").rglob("README*.md")]
         for doc in docs:
             body = doc.read_text(encoding="utf8")
             for ref in re.findall(r'\]\(([^)]+)\)|(?:src|href|srcset)="([^"]+)"', body):
