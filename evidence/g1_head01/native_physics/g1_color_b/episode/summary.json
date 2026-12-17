@@ -1,0 +1,157 @@
+{
+  "mode": "surrogate_bins",
+  "decision": "34|2|1",
+  "source": "34|2|1",
+  "counterfactual": false,
+  "open_control": false,
+  "ids": [
+    "3",
+    "2",
+    "1",
+    "4"
+  ],
+  "backend": "Isaac Sim 6.2 PhysX TGS CPU requested",
+  "hz": 240,
+  "model": "robot.usda",
+  "task": "Four free surrogate blocks in a custom scene. No benchmark score.",
+  "policy": "Recorded assignment, fixture IK, bilateral contact guard, simulator scoring.",
+  "visual_closed_loop": false,
+  "cloud_calls": 0,
+  "physical_robot_commands": 0,
+  "cold_start_s": 2.5697538560489193,
+  "setup_s": 0.2725134060019627,
+  "plan_sha256": "c246ca57374ef8053269e7c9ea026b1e35d50c84fa3a8c9bdbc8abd59b3a523c",
+  "executor_sha256": "b9f458199ca49c79d06dcbf05f037449f542846dda6c5cf88e0b6e6583072980",
+  "items": {
+    "3": {
+      "arm": "left",
+      "requested_bin": "car",
+      "verify_bilateral_fraction": 1.0,
+      "transfer_dispatched": true,
+      "max_lift_mm": 121.04958295822144,
+      "longest_bilateral_lift_s": 4.341666666666667,
+      "bilateral_steps": 1249,
+      "over_bin_bilateral_fraction": 1.0,
+      "held_to_bin": true,
+      "measured_pick": true,
+      "landed_bin": "car",
+      "stable": true,
+      "on_floor": true,
+      "released": true,
+      "final_xyz": [
+        0.011191988363862038,
+        0.034402213990688324,
+        0.7720000147819519
+      ],
+      "placed": true,
+      "transported": true
+    },
+    "2": {
+      "arm": "left",
+      "requested_bin": "watch",
+      "verify_bilateral_fraction": 1.0,
+      "transfer_dispatched": true,
+      "max_lift_mm": 120.045006275177,
+      "longest_bilateral_lift_s": 4.141666666666667,
+      "bilateral_steps": 1204,
+      "over_bin_bilateral_fraction": 1.0,
+      "held_to_bin": true,
+      "measured_pick": true,
+      "landed_bin": "watch",
+      "stable": true,
+      "on_floor": true,
+      "released": true,
+      "final_xyz": [
+        0.025612257421016693,
+        0.16191543638706207,
+        0.7720000743865967
+      ],
+      "placed": true,
+      "transported": true
+    },
+    "1": {
+      "arm": "right",
+      "requested_bin": "camera",
+      "verify_bilateral_fraction": 1.0,
+      "transfer_dispatched": true,
+      "max_lift_mm": 120.97281217575073,
+      "longest_bilateral_lift_s": 4.15,
+      "bilateral_steps": 1205,
+      "over_bin_bilateral_fraction": 1.0,
+      "held_to_bin": true,
+      "measured_pick": true,
+      "landed_bin": "camera",
+      "stable": true,
+      "on_floor": true,
+      "released": true,
+      "final_xyz": [
+        0.025167902931571007,
+        -0.16211919486522675,
+        0.7720000743865967
+      ],
+      "placed": true,
+      "transported": true
+    },
+    "4": {
+      "arm": "right",
+      "requested_bin": "car",
+      "verify_bilateral_fraction": 1.0,
+      "transfer_dispatched": true,
+      "max_lift_mm": 121.00321054458618,
+      "longest_bilateral_lift_s": 4.329166666666667,
+      "bilateral_steps": 1248,
+      "over_bin_bilateral_fraction": 1.0,
+      "held_to_bin": true,
+      "measured_pick": true,
+      "landed_bin": "car",
+      "stable": true,
+      "on_floor": true,
+      "released": true,
+      "final_xyz": [
+        0.012141566723585129,
+        -0.035135895013809204,
+        0.7720000743865967
+      ],
+      "placed": true,
+      "transported": true
+    }
+  },
+  "complete": true,
+  "passed": true,
+  "steps": 14120,
+  "simulation_s": 58.833333333333336,
+  "elapsed_s": 27.3763287140755,
+  "observation": {
+    "joint_overrides": {
+      "idx21_arm_l_joint1": {
+        "original_rad": -1.0751,
+        "observed_target_rad": -0.7901
+      },
+      "idx61_arm_r_joint1": {
+        "original_rad": 1.0734,
+        "observed_target_rad": 0.7884
+      }
+    },
+    "settle_steps": 242,
+    "restore_s": 1.0,
+    "home_settle_s": 0.5,
+    "source_summary_sha256": "5c11ec49c26f1faeec178438c213e52a37bb7cc2cdf4bb387f476819177baf28",
+    "capture_isaacsim": "5.1.0.0",
+    "camera_path": "/G1/head_link2/Head_Camera"
+  },
+  "initial_xyz_error_m": 1.005093042966114e-07,
+  "restoration": {
+    "steps": 360,
+    "max_xyz_error_m": 1.3172473099623343e-07,
+    "block_contact": false,
+    "at_home_step": 602,
+    "interpolation": "half cosine"
+  },
+  "home_max_link_error_m": 1.1736450078376279e-05,
+  "home": true,
+  "semantic_match": true,
+  "measured_picks": 4,
+  "transported": 4,
+  "placed": 4,
+  "physical_completed": true
+}

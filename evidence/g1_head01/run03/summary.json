@@ -1,0 +1,192 @@
+{
+  "task": "fresh_G1_RTX_head_camera_probe",
+  "success": true,
+  "hardware_commands": 0,
+  "cloud_requests": 0,
+  "motion_commands": 0,
+  "simulation_only": true,
+  "source": "fresh physics stage, plan initial layout with explicit observation pose overrides",
+  "initial_joint_overrides": {
+    "idx21_arm_l_joint1": {
+      "original_rad": -1.0751,
+      "observed_target_rad": -0.7901
+    },
+    "idx61_arm_r_joint1": {
+      "original_rad": 1.0734,
+      "observed_target_rad": 0.7884
+    }
+  },
+  "isaacsim_version": "5.1.0.0",
+  "physics": "CPU PhysX TGS 240 Hz",
+  "head_stage_sha256": "0dc2063b36c7bf5cda8854852940dada2779016836b83ee628cb25e33dc9ff7e",
+  "scene_builder_sha256": "9d904f1bf622087648285386be23a48dd21369e77a6a39e3f20b9539be9598e5",
+  "plan_sha256": "789cbbc4e54fbfaa88c854c383b22497ddb0a97894e984fabb5de6d0322676b4",
+  "robot_asset_sha256": "e729ed3d3b44838628b7e9d4d412f9f02e90723dee3089ac71eb9bcc7c2df8b9",
+  "script_sha256": "21dfaab9605dc100df6b76073512ffa0c9019fe33d59cf929ddbb3b795420f27",
+  "camera_path": "/G1/head_link2/Head_Camera",
+  "product": "/Render/OmniverseKit/HydraTextures/G1HeadNative",
+  "resolution": [
+    1280,
+    800
+  ],
+  "renderer": "RaytracedLighting",
+  "renderer_requested": "RaytracedLighting",
+  "stats": {
+    "shape": [
+      800,
+      1280,
+      3
+    ],
+    "rgb_std": 40.35202665399869,
+    "rgb_mean": 149.96948372395832,
+    "valid_depth_pixels": 627160,
+    "depth_p05_p50_p95_m": [
+      0.28402291536331176,
+      0.5283100605010986,
+      0.6009903669357299
+    ],
+    "rgb_sha256": "084f6782fd3a6037c9b4ba90d01702251da750cded113ad111e3de61d202ee7c"
+  },
+  "clock": {
+    "physics_steps": 242,
+    "physics_s": 1.0083333859220147,
+    "timeline_s": 1.0000000521540642,
+    "elapsed_s": 28.07885822793469,
+    "unix_s": 1797486816.8747761
+  },
+  "captures": [
+    {
+      "index": 0,
+      "before": {
+        "physics_steps": 242,
+        "physics_s": 1.0083333859220147,
+        "timeline_s": 1.0000000521540642,
+        "elapsed_s": 22.642747436999343,
+        "unix_s": 1797486811.4386652
+      },
+      "after": {
+        "physics_steps": 242,
+        "physics_s": 1.0083333859220147,
+        "timeline_s": 1.0000000521540642,
+        "elapsed_s": 27.349248614977114,
+        "unix_s": 1797486816.145168
+      },
+      "rgb_shape": [
+        0
+      ],
+      "depth_shape": [
+        0
+      ],
+      "mean": 0.0
+    },
+    {
+      "index": 1,
+      "before": {
+        "physics_steps": 242,
+        "physics_s": 1.0083333859220147,
+        "timeline_s": 1.0000000521540642,
+        "elapsed_s": 27.349393773940392,
+        "unix_s": 1797486816.1453109
+      },
+      "after": {
+        "physics_steps": 242,
+        "physics_s": 1.0083333859220147,
+        "timeline_s": 1.0000000521540642,
+        "elapsed_s": 27.52842858794611,
+        "unix_s": 1797486816.3243463
+      },
+      "rgb_shape": [
+        800,
+        1280,
+        4
+      ],
+      "depth_shape": [
+        800,
+        1280
+      ],
+      "mean": 176.00656469726562
+    },
+    {
+      "index": 2,
+      "before": {
+        "physics_steps": 242,
+        "physics_s": 1.0083333859220147,
+        "timeline_s": 1.0000000521540642,
+        "elapsed_s": 27.530236396938562,
+        "unix_s": 1797486816.3261538
+      },
+      "after": {
+        "physics_steps": 242,
+        "physics_s": 1.0083333859220147,
+        "timeline_s": 1.0000000521540642,
+        "elapsed_s": 27.674729274003766,
+        "unix_s": 1797486816.470647
+      },
+      "rgb_shape": [
+        800,
+        1280,
+        4
+      ],
+      "depth_shape": [
+        800,
+        1280
+      ],
+      "mean": 176.2268515625
+    }
+  ],
+  "dt_s": [
+    0.004166666883975267,
+    0.004166666883975267
+  ],
+  "K_linear": [
+    [
+      634.0862402389937,
+      0.0,
+      640.0
+    ],
+    [
+      0.0,
+      634.0862402389938,
+      400.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_world_cv": [
+    [
+      -1.5921563186229558e-07,
+      -0.9659263877241435,
+      0.2588169497891559,
+      -0.15086644956851536
+    ],
+    [
+      -0.9999999999999779,
+      1.1789915032933523e-07,
+      -1.7515750605490152e-07,
+      -8.414603766517817e-08
+    ],
+    [
+      1.3867495856740553e-07,
+      -0.25881694978917813,
+      -0.9659263877241406,
+      1.2798658425510787
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "files": {
+    "head.png": "5da19ca1631da54f4a5eeec7200e3196c084badc496c79427351078247d595bf",
+    "head.jpg": "4e1acaa75ec6b6d8dc4920957bdf80bbff418cfcf0df9d43c0f220dce02b28b9",
+    "preview.jpg": "39afd65ddfdcb639bb95ff12756fccc5ae9ddd85e67f2a3007fa23e497b16567",
+    "depth_m.npy": "ec2463169e641519bfaf008100a0f163a84cc24971829d423114cd692b6145bf",
+    "camera_authored.json": "1a76c7821777bcdf17914e5f3625a99e8291af711c723adc2215917ecbe4354e",
+    "camera_params.json": "9223845022715718a57650228bdf0e083ae744cce37326704be3619fe052d7f0"
+  }
+}

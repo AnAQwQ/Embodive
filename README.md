@@ -6,6 +6,7 @@
 </h1>
 
 <p align="center">
+  <a href="https://github.com/AnAQwQ/Embodive/actions/workflows/verify.yml"><img src="https://github.com/AnAQwQ/Embodive/actions/workflows/verify.yml/badge.svg?branch=main" alt="Repository checks"></a>
   <a href="docs/PROTOCOL.md#g1-physics"><img src="brand/linux.svg" alt="Linux · Simulation"></a>
   <a href="docs/PROTOCOL.md#portable-evidence"><img src="brand/windows.svg" alt="Windows · Replay"></a>
   <a href="requirements-verify.txt"><img src="brand/python.svg" alt="Python 3.11+"></a>
@@ -40,7 +41,7 @@
 | :--- | :--- | :--- |
 | [**G1 · Four picks**](media/g1_head.mp4) · 57 s<br>Follow the active wrist and both grippers at 1× simulation speed. | [**G1 · A 16 mm shift**](media/g1_offset.mp4) · 18 s<br>Both grasps lift yellow. One leaves it stacked on teal. | [**X5 · Power bank**](media/x5_pickup.mp4) · 14 s<br>Four head snapshots and 25 Hz arm feedback from a development trial. |
 
-G1 views are reconstructed from recorded simulation poses. Skydive saw a single [external image](media/g1_input.jpg). [Compare two instructions](media/cloud_g1.mp4) · [Watch a missed grasp recover](evidence/recovery_eval1/retry1.mp4)
+These G1 videos reconstruct recorded poses. The original decisions used an [external image](media/g1_input.jpg). See the separate [native RTX head-camera trial](experiments/head_camera/). [Compare two instructions](media/cloud_g1.mp4) · [Watch a missed grasp recover](evidence/recovery_eval1/retry1.mp4)
 
 ## How it works
 
@@ -110,10 +111,11 @@ Start with the [agent interface](embodive/agent_api.py). See the [experiment map
 
 | Test | Outcome | Scope |
 | :--- | :--- | :--- |
+| [G1 native head RGB](experiments/head_camera/) | **2/2** first replies correct · **8/8** placed | One [RTX frame](evidence/g1_head01/run03/head.png), two instructions, separate physics resets. |
 | [G1 position correction](evidence/offset_eval01/results.json) | **2/8 → 8/8** complete | Fixed grasps vs. single-frame correction. Both picked 32/32 blocks. The difference was final placement. |
 | [RoboDojo General Pickup](evidence/x5_reference01/results.json) | **4/6** lifted | ARX X5, head camera and a local detector on CPU. |
 | [X5 with concurrent GPU inference](evidence/validation_a/results.json) | **0/3** lifted | Three different layouts. The separate [development retest](evidence/revision_a/results.json) passed 1/2. |
 
-The G1 experiments use a custom table with four colored blocks. The X5 benchmark uses a different robot and task. Only the two sorting instructions above involved new Skydive decisions for G1.
+The G1 experiments use a custom table with four colored blocks. The X5 benchmark uses a different robot and task. The [RoboDojo archive audit](docs/MATCHING.md) explains why the published X5 scores cannot be paired with Skydive-RUA.
 
 [Full protocol](docs/PROTOCOL.md) · [Experiment log in Chinese](docs/EXPERIMENTS.zh-CN.md) · [Recorded data](evidence/)

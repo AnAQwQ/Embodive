@@ -1,0 +1,98 @@
+{
+  "deck_z": 0.734,
+  "bin_centers": [
+    [
+      0.012,
+      0.0
+    ],
+    [
+      0.025,
+      0.162
+    ],
+    [
+      0.025,
+      -0.162
+    ]
+  ],
+  "bin_half_inner": [
+    0.085,
+    0.074
+  ],
+  "size_m": [
+    0.046,
+    0.046,
+    0.066
+  ],
+  "mass_kg": 0.065,
+  "ids": [
+    "3",
+    "2",
+    "1",
+    "4"
+  ],
+  "initial": {
+    "position": [
+      -0.76,
+      0.0,
+      0.0
+    ],
+    "quaternion": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "joints": {
+      "idx21_arm_l_joint1": -1.0751,
+      "idx22_arm_l_joint2": 0.6109,
+      "idx23_arm_l_joint3": 0.2793,
+      "idx24_arm_l_joint4": -1.2846,
+      "idx25_arm_l_joint5": 0.7295,
+      "idx26_arm_l_joint6": 1.4957,
+      "idx27_arm_l_joint7": -0.1868,
+      "idx61_arm_r_joint1": 1.0734,
+      "idx62_arm_r_joint2": -0.6109,
+      "idx63_arm_r_joint3": -0.2793,
+      "idx64_arm_r_joint4": 1.2846,
+      "idx65_arm_r_joint5": -0.7313,
+      "idx66_arm_r_joint6": -1.4957,
+      "idx67_arm_r_joint7": 0.1868,
+      "idx11_head_joint1": 0.0,
+      "idx12_head_joint2": 0.4363,
+      "idx02_body_joint2": 0.8727,
+      "idx01_body_joint1": 0.42,
+      "idx41_gripper_l_outer_joint1": 0.785,
+      "idx81_gripper_r_outer_joint1": 0.785
+    }
+  },
+  "jobs": [
+    {
+      "source": [
+        0.005,
+        0.294
+      ],
+      "id": "3"
+    },
+    {
+      "source": [
+        -0.025,
+        0.379
+      ],
+      "id": "2"
+    },
+    {
+      "source": [
+        -0.025,
+        -0.379
+      ],
+      "id": "1"
+    },
+    {
+      "source": [
+        0.005,
+        -0.294
+      ],
+      "id": "4"
+    }
+  ]
+}

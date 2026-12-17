@@ -1,0 +1,77 @@
+{
+  "cameraAperture": [
+    3.8959999084472656,
+    2.453000068664551
+  ],
+  "cameraApertureOffset": [
+    0.0,
+    0.0
+  ],
+  "cameraFisheyeLensP": [],
+  "cameraFisheyeLensS": [],
+  "cameraFisheyeMaxFOV": 0.0,
+  "cameraFisheyeNominalHeight": 0,
+  "cameraFisheyeNominalWidth": 0,
+  "cameraFisheyeOpticalCentre": [
+    0.0,
+    0.0
+  ],
+  "cameraFisheyePolynomial": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "cameraFocalLength": 1.9299999475479126,
+  "cameraFocusDistance": 400.0,
+  "cameraFStop": 0.0,
+  "cameraNearFar": [
+    0.009999999776482582,
+    10000000.0
+  ],
+  "cameraOpenCVFx": 0.0,
+  "cameraOpenCVFy": 0.0,
+  "cameraProjection": [
+    0.9907597503734277,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.5852156005974845,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    9.999999786482582e-10,
+    -1.0,
+    0.0,
+    0.0,
+    0.009999999786482581,
+    0.0
+  ],
+  "cameraViewTransform": [
+    -1.5921563184316926e-07,
+    0.9659263877241433,
+    -0.25881694978915604,
+    0.0,
+    -0.9999999999999776,
+    -1.1789915036541026e-07,
+    1.7515750599416526e-07,
+    -0.0,
+    1.3867495863540907e-07,
+    0.258816949789178,
+    0.9659263877241405,
+    -0.0,
+    -2.856516775318069e-07,
+    -0.1855250888479538,
+    -1.275302984369705,
+    1.0
+  ],
+  "metersPerSceneUnit": 1.0,
+  "renderProductResolution": [
+    1280,
+    800
+  ]
+}

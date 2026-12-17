@@ -76,18 +76,19 @@ For the original named control series, use `g1_bins_suite.py` followed by `g1_bi
 
 ### Camera path
 
-The G1 runner starts a [minimal Isaac Sim app](../experiments/fixture/run_isaac.py) and advances PhysX at 240 Hz. The archived inputs for Skydive use a [separate offscreen renderer](../experiments/g1/g1_movie.py) with a calibrated, nearly overhead camera. The later head and wrist replays reconstruct those perspectives offline. No G1 run captured a live RTX camera stream.
+The G1 runner starts a [minimal Isaac Sim app](../experiments/fixture/run_isaac.py) and advances PhysX at 240 Hz. The original two inputs for Skydive use a [separate offscreen renderer](../experiments/g1/g1_movie.py) with a calibrated, nearly overhead camera. The later head and wrist replays reconstruct those perspectives offline. The [native camera trial](../experiments/head_camera/) captured an RTX still on a separate Isaac Sim 5.1 stage.
 
 | Use | Image source | Consumer |
 | --- | --- | --- |
-| Two G1 sorting decisions | One external view rendered from the first logged physics step, before settling. The same pixels and two instructions. | Skydive via Freefall, once per instruction. The answers were collected before the two physics resets. |
+| [Native G1 head RGB](../evidence/g1_head01/run03/head.png) | Final valid read from the authored head camera, paused at step 242. | Two new Skydive replies. Each ran in a fresh 6.2 physics stage. |
+| Original G1 sorting decisions | One external view rendered from the first logged physics step, before settling. The same pixels and two instructions. | Skydive via Freefall, once per instruction. The answers were collected before the two physics resets. |
 | [G1 retry](RECOVERY.md) | After a miss and return home, the runner copies the current scene and measured transforms into a disposable USD stage. It renders a new, unnumbered external view while physics is paused. | Local RGB locator and IK, with no new Skydive call. |
 | [G1 head and wrist replay](../media/g1_head.mp4) | The asset's head and active-wrist camera projection and view matrices evaluated on the recorded USD stage. The offline renderer uses 30 Hz poses and the corresponding object transforms in the 240 Hz log. | Human review only. No live camera buffer was recorded. |
 | [G1 offset comparison](../media/g1_offset.mp4) | Synchronized external views of the last transfer in offset pair 00. Fixed and corrected plans used separate physics runs. | Human review only. |
 
 The inspected G1-OmniPicker robot asset contains eight USD camera prims. The asset paths include `/G01/head_link2/Head_Camera`, `/G01/head_link2/Top_Camera`, `/G01/gripper_l_base_link/Left_Camera` and `/G01/gripper_r_base_link/Right_Camera`. Resolve the paths on the composed stage before use, since the runner references the robot under `/G1`. Finding the prims does not verify that their render products have produced usable pixels.
 
-The frozen view isolates the effect of the instruction. It cannot measure camera-to-action latency or performance under head motion and occlusion. A native-sensor comparison would require an active rendering pipeline, calibrated intrinsics and extrinsics, physics step and render timestamps, and a new trial. See [Isaac Sim camera sensors](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/sensors/isaacsim_sensors_camera.html).
+The frozen view isolates the effect of the instruction. It cannot measure camera-to-action latency or performance under head motion and occlusion. The native replay supplies [camera metadata](../evidence/g1_head01/run03/camera_params.json) and [capture timestamps](../evidence/g1_head01/run03/summary.json). Its view and arm posture also changed, so these runs do not isolate the effect of the renderer. See [Isaac Sim camera sensors](https://docs.isaacsim.omniverse.nvidia.com/6.2.0/sensors/isaacsim_sensors_camera.html).
 
 ### RoboDojo
 

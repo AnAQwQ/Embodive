@@ -1,6 +1,7 @@
 """Stage a fresh simulator workspace with the filenames used at collection."""
 from pathlib import Path
 import hashlib
+import json
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,6 +17,37 @@ def copy_verified(source, dest):
     with source.open("rb") as original, dest.open("rb") as staged:
         if hashlib.file_digest(original, "sha256").digest() != hashlib.file_digest(staged, "sha256").digest():
             raise OSError(f"Copy verification failed for {dest.name}")
+
+
+def stage_head_replays(work):
+    """Rebuild the exact native-camera executors with relative, private lab paths."""
+    from experiments.head_camera.execute_native import adapt
+    from .verify_native import verify_native
+
+    records = work / "evidence" / "g1_head01"
+    planner = (work / "g1_bins.py").read_text(encoding="utf8")
+    if planner.count("source_dir=str(source)") != 1:
+        raise ValueError("Review the G1 planner before exporting")
+    scripts = {
+        "g1_bins.py": planner.replace("source_dir=str(source)", 'source_dir="source"'),
+        "g1_bins_sim.py": adapt((work / "g1_bins_sim.py").read_text(encoding="utf8")),
+    }
+    for task in verify_native(records):
+        trial = records / "native_physics" / task
+        score = json.loads((trial / "physics.json").read_bytes())
+        root = work / "head_camera" / task
+        root.mkdir(parents=True)
+        for filename, source in scripts.items():
+            raw = source.encode("utf8")
+            key = "planner_sha256" if filename == "g1_bins.py" else "executor_sha256"
+            if hashlib.sha256(raw).hexdigest() != score[key]:
+                raise ValueError(f"{filename} changed since the archived run")
+            (root / filename).write_bytes(raw)
+        for filename in ("summary.json", "precommit.json"):
+            copy_verified(records / "native_live" / task / filename, root / "source" / filename)
+        for filename in ("request.json", "plan.json"):
+            relative = Path("results/episode") / filename
+            copy_verified(trial / "episode" / filename, root / relative)
 
 
 def prepare(directory):
@@ -35,4 +67,5 @@ def prepare(directory):
     for file in (ROOT / "evidence").rglob("*"):
         if file.is_file():
             copy_verified(file, work / file.relative_to(ROOT))
+    stage_head_replays(work)
     return work

@@ -6,6 +6,7 @@
 </h1>
 
 <p align="center">
+  <a href="https://github.com/AnAQwQ/Embodive/actions/workflows/verify.yml"><img src="https://github.com/AnAQwQ/Embodive/actions/workflows/verify.yml/badge.svg?branch=main" alt="Repository checks"></a>
   <a href="docs/PROTOCOL.md#g1-physics"><img src="brand/linux.svg" alt="Linux · Simulation"></a>
   <a href="docs/PROTOCOL.md#portable-evidence"><img src="brand/windows.svg" alt="Windows · Replay"></a>
   <a href="requirements-verify.txt"><img src="brand/python.svg" alt="Python 3.11+"></a>
@@ -40,7 +41,7 @@
 | :--- | :--- | :--- |
 | [**G1 · 四件分篮**](media/g1_head.mp4) · 57 秒<br>按仿真原速播放，腕部画面随左右臂切换。 | [**G1 · 偏移 16 毫米**](media/g1_offset.mp4) · 18 秒<br>两次都抓起了黄块，其中一次却把它叠在青块上。 | [**X5 · 抓取充电宝**](media/x5_pickup.mp4) · 14 秒<br>开发试验的四张头部快照，配合 25 Hz 机械臂反馈。 |
 
-G1 画面按仿真位姿记录重建。Skydive 当时只看了一张[外部俯视图](media/g1_input.jpg)。[对比两条指令](media/cloud_g1.mp4) · [观看抓空恢复](evidence/recovery_eval1/retry1.mp4)
+以上 G1 视频按仿真位姿记录重建，原始决策使用[外部俯视图](media/g1_input.jpg)。另见[原生 RTX 头部相机实验](docs/EXPERIMENTS.zh-CN.md#原生头部相机)。[对比两条指令](media/cloud_g1.mp4) · [观看抓空恢复](evidence/recovery_eval1/retry1.mp4)
 
 ## 框架如何工作
 
@@ -110,10 +111,11 @@ python -m embodive timing
 
 | 测试 | 结果 | 条件 |
 | :--- | :--- | :--- |
+| [智元 G1 原生头部相机](docs/EXPERIMENTS.zh-CN.md#原生头部相机) | 首答正确 **2/2**，放稳 **8/8** | 同一张 [RTX 原图](evidence/g1_head01/run03/head.png)，两条指令，分别重建物理场景。 |
 | [智元 G1 抓位修正](evidence/offset_eval01/results.json) | 整局完成 **2/8 → 8/8** | 对比固定抓位和单帧视觉修正。两组都抓起了 32/32 件，差异来自最终放置。 |
 | [RoboDojo 桌面抓取](evidence/x5_reference01/results.json) | 抬升达标 **4/6** | ARX X5 双臂、头部相机和本地 CPU 检测器。 |
 | [X5 与 GPU 检测并行](evidence/validation_a/results.json) | 抬升达标 **0/3** | 使用三个不同布局。另列的[开发复测](evidence/revision_a/results.json)通过 1/2。 |
 
-智元 G1 使用自建桌面和四个彩色方块。X5 是不同机器人上的独立任务。上述 G1 实验只有两条分篮指令重新调用了 Skydive。
+智元 G1 使用自建桌面和四个彩色方块。X5 是不同机器人上的独立任务。[RoboDojo 协议核查](docs/MATCHING.md)列出了与 Skydive-RUA 配对比较还缺少的条件。
 
 [完整实验手册](docs/EXPERIMENTS.zh-CN.md) · [复现协议](docs/PROTOCOL.md) · [归档数据](evidence/)

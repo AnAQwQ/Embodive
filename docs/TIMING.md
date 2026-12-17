@@ -4,6 +4,10 @@
 
 A saved four-block assignment took **33.544 s** to run locally, measured as the median of four fresh G1 simulations. A single clock covered planning through process exit. The earlier Skydive experiment timed the replies separately. No run timed the entire path from live camera capture to final placement.
 
+## Native head-camera trial
+
+The [two native head-frame trials](../experiments/head_camera/) used a separate capture and fresh resets. Cloud replies took **3.702 s** and **1.484 s** from the first RGB write. Local planning through simulator exit took **40.417 s** and **33.791 s**, including planning of 4.541 s and 3.027 s. Each execution advanced 14,120 steps at 240 Hz, or 58.833 simulated seconds. These separate intervals are excluded from the four-run median below.
+
 ## Four fresh G1 runs
 
 We replayed the two assignments in A, B, B, A order on a shared Linux server with an Intel Xeon Gold 6530. Each run started a new planner and a new Isaac Sim 6.2 process, requesting PhysX TGS on CPU. We kept the first run and did not flush system caches. No cloud session or hardware command was involved.

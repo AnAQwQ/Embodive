@@ -1,0 +1,106 @@
+{
+  "ids": [
+    "3",
+    "2",
+    "1",
+    "4"
+  ],
+  "decision": "24|3|1",
+  "recorded_decision": "24|3|1",
+  "counterfactual": false,
+  "open_control": false,
+  "precommit_sha256": "cc82e621828de032a554999bdd48040d8702ae2f1b7ffacd2c706ba0a422ff37",
+  "source_summary_sha256": "3103983b8c5388bfd55ffc98dd32474f817be40079342b7ad3399998af5e7f37",
+  "jobs": [
+    {
+      "id": "3",
+      "arm": "left",
+      "source": [
+        0.005,
+        0.294
+      ],
+      "destination": [
+        0.025,
+        0.162
+      ],
+      "bin": "watch",
+      "slot": 0
+    },
+    {
+      "id": "2",
+      "arm": "left",
+      "source": [
+        -0.025,
+        0.379
+      ],
+      "destination": [
+        0.012,
+        0.035
+      ],
+      "bin": "car",
+      "slot": 1
+    },
+    {
+      "id": "1",
+      "arm": "right",
+      "source": [
+        -0.025,
+        -0.379
+      ],
+      "destination": [
+        0.025,
+        -0.162
+      ],
+      "bin": "camera",
+      "slot": 2
+    },
+    {
+      "id": "4",
+      "arm": "right",
+      "source": [
+        0.005,
+        -0.294
+      ],
+      "destination": [
+        0.012,
+        -0.035
+      ],
+      "bin": "car",
+      "slot": 3
+    }
+  ],
+  "labels": [
+    "car",
+    "watch",
+    "camera"
+  ],
+  "deck_z": 0.734,
+  "size_m": [
+    0.046,
+    0.046,
+    0.066
+  ],
+  "mass_kg": 0.065,
+  "bin_centers": [
+    [
+      0.012,
+      0.0
+    ],
+    [
+      0.025,
+      0.162
+    ],
+    [
+      0.025,
+      -0.162
+    ]
+  ],
+  "bin_half_inner": [
+    0.085,
+    0.074
+  ],
+  "offset_m": 0.134,
+  "source_dir": "source",
+  "planner_sha256": "c81a08d0f043e01ead9b293af10c2b7ac155b8d8ffc3ddb4d2de4132a793e8af",
+  "executor_sha256": "b9f458199ca49c79d06dcbf05f037449f542846dda6c5cf88e0b6e6583072980"
+}

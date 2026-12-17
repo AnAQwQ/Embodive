@@ -209,6 +209,8 @@ def main():
     print("Six synthetic decisions and three physical controls verified.")
     for name in ("g1_color_a","g1_color_b"):
         print(json.dumps(live(name)))
+    from .verify_native import verify_native
+    print("G1 native head frame, decisions and physical scores verified:", verify_native())
 
 
 if __name__=="__main__":main()

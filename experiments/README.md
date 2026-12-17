@@ -5,6 +5,7 @@
 | Question | Start here | Evidence |
 | :--- | :--- | :--- |
 | How does a reply become a sorting plan? | [First reply](cloud/real_batch.py) → [handoff](cloud/cloud_campaign.py) → [G1 planning](g1/g1_bins.py) | [A](../evidence/live_g1_color_a/) · [B](../evidence/live_g1_color_b/) |
+| What did the native G1 camera see? | [RTX capture, cloud answers and resets](head_camera/) | [RGB frame](../evidence/g1_head01/run03/head.png) · [Runs](../evidence/g1_head01/) |
 | Did the robot actually carry each block? | [Contact and placement checks](g1/g1_bins_sim.py) | [Open-gripper control](../evidence/bins_audit.json) |
 | Can a new grasp rescue a miss? | [Recovery](g1/g1_recover.py) · [RGB localization](g1/g1_relocate.py) | [Paired trials](../docs/RECOVERY.md) |
 | How long does a local run take? | [G1 timer](g1/g1_timed.py) | [Four repeats](../docs/TIMING.md) |

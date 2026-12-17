@@ -56,5 +56,15 @@ class Layout(unittest.TestCase):
                             "embodive.bridge, trace_chunks; real_batch.prepare('g1_color_a')"],
                            cwd=dest, check=True)
             self.assertFalse((dest / "experiment").exists())
+            for task in ("g1_color_a", "g1_color_b"):
+                run = dest / "head_camera" / task
+                episode = run / "results/episode"
+                self.assertFalse((episode / "started.json").exists())
+                for name in ("plan.json", "request.json"):
+                    source = ROOT / "evidence/g1_head01/native_physics" / task / "episode" / name
+                    self.assertEqual(source.read_bytes(), (episode / name).read_bytes())
+                subprocess.run([sys.executable, "-B", "-c",
+                                "from pathlib import Path; import g1_bins; "
+                                "g1_bins.bind(Path('source'))"], cwd=run, check=True)
             with self.assertRaises(FileExistsError):
                 prepare(dest)

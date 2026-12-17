@@ -1,0 +1,113 @@
+{
+  "files_verified": true,
+  "paused_capture_verified": true,
+  "layout_check_only": true,
+  "order": "left to right, blocks then bins",
+  "rows": [
+    {
+      "kind": "block",
+      "uv": [
+        155,
+        403
+      ],
+      "rgb": [
+        102,
+        187,
+        196
+      ],
+      "median_depth_m": 0.49616,
+      "median_depth_delta_mm": 0.07,
+      "support": 1.0
+    },
+    {
+      "kind": "block",
+      "uv": [
+        270,
+        366
+      ],
+      "rgb": [
+        176,
+        149,
+        199
+      ],
+      "median_depth_m": 0.50394,
+      "median_depth_delta_mm": 0.08,
+      "support": 1.0
+    },
+    {
+      "kind": "block",
+      "uv": [
+        1009,
+        366
+      ],
+      "rgb": [
+        206,
+        195,
+        79
+      ],
+      "median_depth_m": 0.50393,
+      "median_depth_delta_mm": 0.07,
+      "support": 1.0
+    },
+    {
+      "kind": "block",
+      "uv": [
+        1124,
+        403
+      ],
+      "rgb": [
+        204,
+        155,
+        100
+      ],
+      "median_depth_m": 0.49616,
+      "median_depth_delta_mm": 0.07,
+      "support": 1.0
+    },
+    {
+      "kind": "bin",
+      "uv": [
+        459,
+        366
+      ],
+      "rgb": [
+        153,
+        192,
+        166
+      ],
+      "median_depth_m": 0.56789,
+      "median_depth_delta_mm": -0.07,
+      "support": 1.0
+    },
+    {
+      "kind": "bin",
+      "uv": [
+        639,
+        380
+      ],
+      "rgb": [
+        113,
+        167,
+        191
+      ],
+      "median_depth_m": 0.56451,
+      "median_depth_delta_mm": -0.08,
+      "support": 1.0
+    },
+    {
+      "kind": "bin",
+      "uv": [
+        820,
+        366
+      ],
+      "rgb": [
+        194,
+        161,
+        131
+      ],
+      "median_depth_m": 0.56788,
+      "median_depth_delta_mm": -0.07,
+      "support": 1.0
+    }
+  ]
+}

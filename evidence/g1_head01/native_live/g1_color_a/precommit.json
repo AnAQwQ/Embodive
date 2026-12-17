@@ -1,0 +1,49 @@
+{
+  "colors": {
+    "1": "orange",
+    "2": "teal",
+    "3": "purple",
+    "4": "yellow"
+  },
+  "expected": {
+    "camera": [
+      "1"
+    ],
+    "car": [
+      "2",
+      "4"
+    ],
+    "watch": [
+      "3"
+    ]
+  },
+  "ids": [
+    "3",
+    "2",
+    "1",
+    "4"
+  ],
+  "image_sha256": "5da19ca1631da54f4a5eeec7200e3196c084badc496c79427351078247d595bf",
+  "mode": "g1",
+  "native_rgb_sha256": "084f6782fd3a6037c9b4ba90d01702251da750cded113ad111e3de61d202ee7c",
+  "original_size": [
+    1280,
+    800
+  ],
+  "prompt": "Find the four small colored blocks on the table, ignoring the large bins. Number the small blocks from left to right as 1,2,3,4. Sort the blocks into three groups in this exact color order: teal and yellow / purple / orange. Use a single computer.text action. Type only the left-to-right numbers of the blocks in each group, separated by vertical bars. Two digits then | then one digit then | then one digit. Use each of 1,2,3,4 exactly once. No spaces, no Enter. The field is already focused. Then wait.",
+  "rgb_sha256": "b8dfb98c6a0be460c7efa8043746a0f3062207479332841cfc69c36d8712f8af",
+  "scoring": "Single RTX still, first ready text, no retries.",
+  "slots": [
+    "car",
+    "watch",
+    "camera"
+  ],
+  "task": "g1_color_a",
+  "transform": "1152x720, black 64px sides",
+  "view": [
+    "2",
+    "3",
+    "4",
+    "1"
+  ]
+}
