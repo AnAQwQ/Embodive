@@ -83,6 +83,10 @@ class PreviewTests(unittest.TestCase):
         pages = {path: Links(self.get(path)[1]) for path in REPORTS}
         videos = {urljoin(REPORTS[0], ref) for ref in pages[REPORTS[0]].videos}
         self.assertTrue({MOVIE, "/media/g1_sort.mp4", "/media/sort.mp4"} <= videos)
+        for page in REPORTS[:2]:
+            clips = {urljoin(page, ref) for ref in pages[page].videos}
+            self.assertTrue({"/media/g1_head.mp4", "/media/g1_offset.mp4",
+                             "/media/x5_pickup.mp4"} <= clips)
         checked = set()
         types = {".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml",
                  ".mp4": "video/mp4", ".json": "application/json", ".md": "text/plain"}

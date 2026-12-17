@@ -22,7 +22,8 @@
 </p>
 
 <p align="center">
-  <a href="media/cloud_g1.mp4">Watch the demo</a> &nbsp;·&nbsp;
+  <a href="#demos">Demos</a> &nbsp;·&nbsp;
+  <a href="#timing">Timing</a> &nbsp;·&nbsp;
   <a href="#quickstart">Quickstart</a> &nbsp;·&nbsp;
   <a href="docs/PROTOCOL.md">Reproduction</a> &nbsp;·&nbsp;
   <a href="docs/RECOVERY.md">Grasp recovery</a>
@@ -30,8 +31,16 @@
 
 <p align="center">
   <a href="media/g1_sort.mp4"><img src="media/g1-preview.gif" width="100%" alt="AgiBot G1 sorting blocks, shown from the side and above"></a>
-  <br><sub>AgiBot G1-OmniPicker &nbsp; / &nbsp; Isaac Sim 6.2 &nbsp; / &nbsp; 240 Hz PhysX &nbsp; / &nbsp; 2× simulation replay</sub>
+  <br><sub>AgiBot G1-OmniPicker &nbsp; / &nbsp; Isaac Sim 6.2 &nbsp; / &nbsp; 240 Hz PhysX &nbsp; / &nbsp; <a href="media/g1_sort.mp4">2× overview</a> &nbsp; · &nbsp; <a href="media/g1_head.mp4">1× head &amp; wrist replay</a></sub>
 </p>
+
+## Demos
+
+| [![G1 head, wrist and external views](media/g1_head.jpg)](media/g1_head.mp4) | [![Fixed and corrected placement](media/g1_offset.jpg)](media/g1_offset.mp4) | [![X5 head image and gripper feedback](media/x5_pickup.jpg)](media/x5_pickup.mp4) |
+| :--- | :--- | :--- |
+| [**G1 · Four picks**](media/g1_head.mp4) · 57 s<br>Follow the active wrist and both grippers at 1× simulation speed. | [**G1 · A 16 mm shift**](media/g1_offset.mp4) · 18 s<br>Both grasps lift yellow. One leaves it stacked on teal. | [**X5 · Power bank**](media/x5_pickup.mp4) · 14 s<br>Four head snapshots and 25 Hz arm feedback from a development trial. |
+
+G1 views are reconstructed from recorded simulation poses. Skydive saw a single [external image](media/g1_input.jpg). [Compare two instructions](media/cloud_g1.mp4) · [Watch a missed grasp recover](evidence/recovery_eval1/retry1.mp4)
 
 ## How it works
 
@@ -46,7 +55,19 @@ Give Skydive one unnumbered image and a rule such as *put teal and yellow togeth
 
 [Agent interface](agent_api.py) · [Motion planning](g1_bins.py) · [Grasp recovery](g1_recover.py) · [Physical scoring](g1_bins_sim.py)
 
-The recorded Skydive sessions used [Freefall](https://github.com/colonelpanic8/freefall), an unofficial client. The robot runs in simulation. Both sorting requests used the [same external view](media/g1_input.jpg), rendered from the first recorded simulator state. The controller generates joint commands locally. [Camera and timing details](docs/PROTOCOL.md#camera-path)
+The recorded Skydive sessions used [Freefall](https://github.com/colonelpanic8/freefall), an unofficial client. Embodive generated all joint commands locally. [Camera setup](docs/PROTOCOL.md#camera-path)
+
+## Timing
+
+**33.544 s median on the host** for a four-block G1 task, from launching the planner with a saved decision through simulator exit. Four repeats finished in 31.666–42.994 s. All 16 blocks landed correctly and both arms returned home each time.
+
+| Clock | Measured interval | Result |
+| :--- | :--- | :--- |
+| Skydive · two original requests | First RGB write to first complete reply, including transport | **2.340 s** for A · **3.596 s** for B |
+| Local execution · four fresh runs | Planning and IK, Kit startup, physics, scoring, replay export and exit | **33.544 s** median |
+| Simulation · each run | 13,758 steps at **240 Hz**, drive targets sampled during motion | **57.325 s** simulated · **30 Hz** pose recording |
+
+The two replies were collected before execution. We have no continuous camera-to-completion measurement. [Per-run timings, X5 and reproduction](docs/TIMING.md) · [Raw G1 repeats](evidence/g1_timed01/results.json)
 
 ## Quickstart
 
@@ -69,6 +90,7 @@ python -m pip install -r requirements-verify.txt
 python -B -m unittest discover -q
 python -B verify.py
 python -B verify_recovery.py
+python -B timing_report.py
 ```
 
 These checks read the archived records. To run new physics trials, follow the [Linux setup](docs/PROTOCOL.md#g1-physics). Simulator assets, model weights and credentials are excluded.

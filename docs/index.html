@@ -152,7 +152,7 @@ footer p{margin-right:auto}
     <a href="report_zh.html" lang="zh">中文实验报告</a>
     <a href="#method">Approach</a>
     <a href="#g1">G1 physics</a>
-    <a href="#timing">Timing study</a>
+    <a href="#local-timing">Task timing</a>
     <a href="#limits">Limitations</a>
   </nav>
 </header>
@@ -164,7 +164,7 @@ footer p{margin-right:auto}
       <p class="intro">Embodive is a research framework for simulated manipulation. A planner chooses what to move and where. A local controller carries out the motion. We study how much work to give the controller between requests.</p>
       <div class="links">
         <a class="button" href="#demo"><svg aria-hidden="true" width="13" height="15" viewBox="0 0 13 15"><path d="M1 1l11 6.5L1 14Z" fill="#96e7cd"/></svg>Sorting demo</a>
-        <a href="#timing">See the timings ↓</a>
+        <a href="#local-timing">See the timings ↓</a>
       </div>
     </div>
     <figure>
@@ -263,6 +263,31 @@ footer p{margin-right:auto}
     <figure>
       <video controls playsinline muted preload="metadata" width="1280" height="720" poster="../media/g1_input.jpg" src="../media/cloud_g1.mp4" aria-label="Two AgiBot G1 sorting runs side by side"></video>
       <figcaption class="caption"><span>Re-rendered simulation · 3× playback</span><a href="../media/cloud_g1.mp4">Open comparison ↗</a></figcaption>
+    </figure>
+  </section>
+  <section id="local-timing" class="shell section split" aria-labelledby="localTitle">
+    <figure>
+      <video controls playsinline muted preload="none" width="1280" height="720" poster="../media/g1_head.jpg" src="../media/g1_head.mp4" aria-label="G1 sorting from head, wrist and external perspectives"></video>
+      <figcaption class="caption"><span>USD camera replay · 1× simulation speed</span><a href="../media/g1_head.mp4">Open MP4 ↗</a></figcaption>
+    </figure>
+    <div>
+      <div class="overline">Local task timing</div>
+      <h2 id="localTitle">33.544 seconds on the host</h2>
+      <p>Four new runs used stored decisions in A, B, B, A order. The median includes planning, Kit startup, physics, scoring, replay export and shutdown. All 16 blocks reached their bins.</p>
+      <p>Each run spans 57.325 simulated seconds at 240 Hz. Camera views are reconstructed at 30 Hz. The original Skydive replies took 2.340 and 3.596 seconds after the first RGB write, in separate sessions before execution.</p>
+      <p><a href="../evidence/g1_timed01/results.json">Per-run timers ↗</a> · <a href="#timing">Separate cup scheduling study ↓</a></p>
+    </div>
+  </section>
+  <section class="shell section split" aria-label="More recorded trials">
+    <figure>
+      <video controls playsinline muted preload="none" width="1280" height="720" poster="../media/g1_offset.jpg" src="../media/g1_offset.mp4" aria-label="Last G1 placement with fixed and visually corrected grasps"></video>
+      <figcaption class="caption"><span>G1 · shift of 16 mm · 1×</span><a href="../media/g1_offset.mp4">Open MP4 ↗</a></figcaption>
+      <p>Both grasps lift the yellow block. Only the corrected run places it on the bin floor.</p>
+    </figure>
+    <figure>
+      <video controls playsinline muted preload="none" width="1280" height="720" poster="../media/x5_pickup.jpg" src="../media/x5_pickup.mp4" aria-label="Power bank pickup with four X5 snapshots and arm feedback"></video>
+      <figcaption class="caption"><span>X5 · development layout 7</span><a href="../media/x5_pickup.mp4">Open MP4 ↗</a></figcaption>
+      <p>Four head snapshots and 25 Hz feedback cover 4.40 simulated seconds. The arm lifts the power bank 106.9 mm using a previously recorded image point.</p>
     </figure>
   </section>
   <section id="g1" class="shell section split" aria-labelledby="g1Title">

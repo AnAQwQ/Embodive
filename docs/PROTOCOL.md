@@ -1,5 +1,7 @@
 # Running Embodive
 
+[Timing and replay guide](TIMING.md) · [逐局计时与视频说明](TIMING.zh-CN.md)
+
 Use CPython 3.11 or later for full local checks. The tested CPython 3.13 packages are pinned in requirements-verify.txt. The portable verifier uses the SHA-256 file digest helper added in Python 3.11. Run physics separately on a workstation with the required simulators and licensed assets. All interfaces in this repository target simulation.
 
 ## Portable evidence
@@ -7,6 +9,7 @@ Use CPython 3.11 or later for full local checks. The tested CPython 3.13 package
 ```sh
 python -B -m unittest discover -q
 python -B verify.py
+python -B timing_report.py
 python -B server.py --port 18775
 ```
 
@@ -62,13 +65,14 @@ For the original named control series, use `g1_bins_suite.py` followed by `g1_bi
 
 ### Camera path
 
-The G1 runner starts a [minimal Isaac Sim app](../fixture/run_isaac.py) and advances PhysX at 240 Hz. The archived RGB views use a [separate offscreen renderer](../g1_movie.py) with a calibrated, nearly overhead camera. This path does not acquire images from an Isaac Sim RTX camera or from the G1 head.
+The G1 runner starts a [minimal Isaac Sim app](../fixture/run_isaac.py) and advances PhysX at 240 Hz. The archived inputs for Skydive use a [separate offscreen renderer](../g1_movie.py) with a calibrated, nearly overhead camera. The later head and wrist replays reconstruct those perspectives offline. No G1 run captured a live RTX camera stream.
 
 | Use | Image source | Consumer |
 | --- | --- | --- |
 | Two G1 sorting decisions | One external view rendered from the first logged physics step, before settling. The same pixels and two instructions. | Skydive via Freefall, once per instruction. The answers were collected before the two physics resets. |
 | [G1 retry](RECOVERY.md) | After a miss and return home, the runner copies the current scene and measured transforms into a disposable USD stage. It renders a new, unnumbered external view while physics is paused. | Local RGB locator and IK, with no new Skydive call. |
-| Demonstration videos | Recorded poses at 30 Hz with object positions from the physics log. | Human review only. |
+| [G1 head and wrist replay](../media/g1_head.mp4) | The asset's head and active-wrist camera projection and view matrices evaluated on the recorded USD stage. The offline renderer uses 30 Hz poses and the corresponding object transforms in the 240 Hz log. | Human review only. No live camera buffer was recorded. |
+| [G1 offset comparison](../media/g1_offset.mp4) | Synchronized external views of the last transfer in offset pair 00. Fixed and corrected plans used separate physics runs. | Human review only. |
 
 The inspected G1-OmniPicker robot asset contains eight USD camera prims. The asset paths include `/G01/head_link2/Head_Camera`, `/G01/head_link2/Top_Camera`, `/G01/gripper_l_base_link/Left_Camera` and `/G01/gripper_r_base_link/Right_Camera`. Resolve the paths on the composed stage before use, since the runner references the robot under `/G1`. Finding the prims does not verify that their render products have produced usable pixels.
 
@@ -175,5 +179,7 @@ timeout 1200 ../.vision128/bin/python -B -u "$root/refinement.py" batch
 Each selected case gets a new reset, a fresh head image and a cold CUDA detector process. Re-evaluate the trigger on this new image. Disallow motion if the trigger changes, a geometry check fails or the instruction changes. Each process has a 520 second deadline. Record failures and timeouts in place. The unmodified plan on the new image is diagnostic only. Only the eligible revision is executed for native scoring. The new trials cannot establish paired causal effects, generalization or warm-detector timing. The offline command `python -B verify.py` in Embodive checks the archived evidence without running the simulator.
 
 ## Interpreting performance
+
+The [local G1 timing repeats](TIMING.md) used `g1_bins.py --plan-only` and then `--from-plan` on each saved assignment. They bypass the cloud campaign wrapper and its additional pre-motion reset check. Trace digests match the corresponding original runs. The replay manifest retains the collection-time script hashes. `python -B timing_report.py --json` includes both the archived cloud observations and these separate local timings.
 
 The scheduling experiment injects a fixed worker delay. The CPU simulation loop may run faster than the simulated clock, which can hide less delay than a real-time replay assumes. The benchmark in [Skydive-RUA](https://github.com/Roboparty/skydive-RUA/blob/main/docs/robodojo/README.md) uses different observation, timing and step conditions. A twofold gain requires matched end-to-end measurements, including failures and resets. The comparison script documents the predeclared paired bootstrap gate. The present fixtures establish integration and limited causal controls.

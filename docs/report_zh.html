@@ -273,6 +273,12 @@ footer { border-top:1px solid var(--line); padding:.6rem 0 1.5rem }
       <p>先收齐两次首答，再分别重建 Isaac Sim 6.2 场景。两局重置误差均为 0 mm。PhysX 每秒推进 240 步，每局 13,758 步，对应仿真时间 57.325 秒。执行时未绑定物体，也未直接改写物体位姿。</p>
       <p>两局 Kit 启动各耗时 10.891、2.231 秒，执行阶段各耗时 29.057、27.978 秒。分段采集的时间不能相加当作在线端到端时延。<a href="../evidence/campaign_00.json">查看实验配置与版本记录</a></p>
     </details>
+    <h3>从规划开始，到本地仿真退出</h3>
+    <p>按 A、B、B、A 复用决策，新开四局。整局用时依次为 42.994、35.220、31.868、31.666 秒，中位数 <strong>33.544 秒</strong>。包含规划、启动、物理执行、验收、导出回放和退出。没有新云端请求。四局均完成分篮和归位。<a href="../evidence/g1_timed01/results.json">逐局记录</a></p>
+    <figure>
+      <video controls playsinline preload="none" width="1280" height="720" poster="../media/g1_head.jpg" src="../media/g1_head.mp4" aria-label="智元 G1 原速头部、腕部和全景视角"></video>
+      <figcaption class="line"><span>原始 A 局。按 USD 相机参数和 30 Hz 位姿记录重建，仿真原速播放。云端只看了外部俯视图。</span><a href="../media/g1_head.mp4">打开原速视频</a></figcaption>
+    </figure>
   </section>
 
   <section class="study" id="controls" aria-labelledby="controls-title">
@@ -318,6 +324,10 @@ footer { border-top:1px solid var(--line); padding:.6rem 0 1.5rem }
   <section class="study" id="offset" aria-labelledby="offset-title">
 <p class="kicker">补充实验　预先固定的八组偏移</p>
 <h2 id="offset-title">抓位修正让六个失败场景完成了分篮</h2>
+<figure>
+<video controls playsinline preload="none" width="1280" height="720" poster="../media/g1_offset.jpg" src="../media/g1_offset.mp4" aria-label="首组偏移对照，黄块释放后能否落到底部"></video>
+<figcaption class="line"><span>首组偏移 16 毫米，截取最后一次搬运。左侧黄块叠在青块上，右侧落到篮底。</span><a href="../media/g1_offset.mp4">打开对比视频</a></figcaption>
+</figure>
 <p class="intro">仅改变四块起始位置的 Y 坐标。固定抓位完成 2/8 整局。根据单帧颜色质心修正抓位后，完成 8/8 整局。两种方法都通过了 32/32 次抓起与篮上方持物检查，全部差异都出现在 4 号方块的最终放置验收。</p>
 <div class="split"><div><p><strong>修正了什么？</strong> 给定相同的已录分组和标定好的参考图，控制器把各颜色质心相对参考像素的水平位移换算成 Y 向抓位偏移。图像来自静置前的场景重绘，静置后的实际坐标只进评分程序。落点保持不变。</p>
 <p><strong>多花了多少时间？</strong> 读图与定位增加的开销中位数为 132 毫秒。32 件物体的绝对定位误差中位数从 17.00 毫米降到 0.48 毫米，最大误差从 22.00 毫米降到 1.05 毫米。</p>
@@ -338,6 +348,10 @@ footer { border-top:1px solid var(--line); padding:.6rem 0 1.5rem }
 <section class="study" id="pickup" aria-labelledby="pickup-title">
 <p class="kicker">RoboDojo　独立开发场景 7</p>
 <h2 id="pickup-title">同一个云端点，第三版抓起了充电宝</h2>
+<figure>
+<video controls playsinline preload="none" width="1280" height="720" poster="../media/x5_pickup.jpg" src="../media/x5_pickup.mp4" aria-label="X5 开发布局 7 头部快照和控制反馈"></video>
+<figcaption class="line"><span>四张头部快照配合 25 Hz 机械臂反馈，覆盖 4.40 秒仿真时间。视频保留停帧。</span><a href="../media/x5_pickup.mp4">打开抓取视频</a></figcaption>
+</figure>
 <p class="intro">这项任务使用双臂 ARX X5。目标是把桌面上的黑色充电宝抬升超过 100 毫米。Skydive 看了一张原生头部图，返回归一化坐标 418,391，换算为 640 × 480 图上的像素点 (267,187)。后续三次物理试验都复用这个点，没有重新询问模型。</p>
 <div class="pair">
 <figure><img width="640" height="480" loading="lazy" src="../evidence/x5_anchor2/x5_d7/head.jpg" alt="重置后的桌面，黑色充电宝位于白盘左上方"><figcaption>第三版初态。材质尚未完全加载，初始帧的桌面和小车偏黑。</figcaption></figure>

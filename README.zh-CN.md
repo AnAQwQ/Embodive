@@ -22,7 +22,8 @@
 </p>
 
 <p align="center">
-  <a href="media/cloud_g1.mp4">双任务视频</a> &nbsp;·&nbsp;
+  <a href="#演示视频">演示视频</a> &nbsp;·&nbsp;
+  <a href="#任务耗时">任务耗时</a> &nbsp;·&nbsp;
   <a href="#快速上手">快速上手</a> &nbsp;·&nbsp;
   <a href="docs/PROTOCOL.md">复现协议</a> &nbsp;·&nbsp;
   <a href="docs/RECOVERY.md">抓空恢复</a>
@@ -30,8 +31,16 @@
 
 <p align="center">
   <a href="media/g1_sort.mp4"><img src="media/g1-preview.gif" width="100%" alt="智元 G1 将方块分篮，左侧是机器人全景，右侧是桌面俯视图"></a>
-  <br><sub>AgiBot G1-OmniPicker &nbsp; / &nbsp; Isaac Sim 6.2 &nbsp; / &nbsp; 240 Hz PhysX &nbsp; / &nbsp; 2× 仿真回放</sub>
+  <br><sub>AgiBot G1-OmniPicker &nbsp; / &nbsp; Isaac Sim 6.2 &nbsp; / &nbsp; 240 Hz PhysX &nbsp; / &nbsp; <a href="media/g1_sort.mp4">2 倍速全景</a> &nbsp; · &nbsp; <a href="media/g1_head.mp4">原速头部与腕部视角</a></sub>
 </p>
+
+## 演示视频
+
+| [![G1 头部、腕部和全景三视角](media/g1_head.jpg)](media/g1_head.mp4) | [![固定抓位与修正抓位的落篮对照](media/g1_offset.jpg)](media/g1_offset.mp4) | [![X5 头部快照和夹爪反馈](media/x5_pickup.jpg)](media/x5_pickup.mp4) |
+| :--- | :--- | :--- |
+| [**G1 · 四件分篮**](media/g1_head.mp4) · 57 秒<br>按仿真原速播放，腕部画面随左右臂切换。 | [**G1 · 偏移 16 毫米**](media/g1_offset.mp4) · 18 秒<br>两次都抓起了黄块，其中一次却把它叠在青块上。 | [**X5 · 抓取充电宝**](media/x5_pickup.mp4) · 14 秒<br>开发试验的四张头部快照，配合 25 Hz 机械臂反馈。 |
+
+G1 画面按仿真位姿记录重建。Skydive 当时只看了一张[外部俯视图](media/g1_input.jpg)。[对比两条指令](media/cloud_g1.mp4) · [观看抓空恢复](evidence/recovery_eval1/retry1.mp4)
 
 ## 框架如何工作
 
@@ -46,7 +55,19 @@
 
 [智能体接口](agent_api.py) · [运动规划](g1_bins.py) · [抓空恢复](g1_recover.py) · [物理评分](g1_bins_sim.py)
 
-归档实验通过非官方客户端 [Freefall](https://github.com/colonelpanic8/freefall) 连接 Skydive。两次分篮请求使用[同一张外部俯视图](media/g1_input.jpg)，画面由仿真首帧记录重绘。关节指令全部由本地生成。[相机与计时说明](docs/PROTOCOL.md#camera-path)
+归档实验通过非官方客户端 [Freefall](https://github.com/colonelpanic8/freefall) 连接 Skydive，关节指令全部由本地生成。[相机说明](docs/PROTOCOL.md#camera-path)
+
+## 任务耗时
+
+智元 G1 完成一局四件分篮，**服务器实际耗时中位数为 33.544 秒**。计时从用已存决策启动规划开始，到仿真进程退出为止。四局用时 31.666–42.994 秒，16 件物体全部正确落篮，每局双臂均归位。
+
+| 计时对象 | 计时范围 | 结果 |
+| :--- | :--- | :--- |
+| Skydive · 原始两次请求 | 首帧 RGB 写出至收到完整首答，含传输 | A **2.340 秒** · B **3.596 秒** |
+| 本地执行 · 四局独立复测 | 规划与逆运动学、Kit 启动、物理仿真、验收、导出回放及退出 | 中位数 **33.544 秒** |
+| 仿真时钟 · 每局 | **240 Hz** 共 13,758 步，运动时逐步更新关节目标 | 仿真 **57.325 秒** · 位姿记录 **30 Hz** |
+
+原始实验先收齐两次首答，再分局执行。尚未连续测量从相机采图到任务完成的总延迟。[逐局计时、X5 与复现方法](docs/TIMING.zh-CN.md) · [四局原始记录](evidence/g1_timed01/results.json)
 
 ## 快速上手
 
@@ -69,6 +90,7 @@ python -m pip install -r requirements-verify.txt
 python -B -m unittest discover -q
 python -B verify.py
 python -B verify_recovery.py
+python -B timing_report.py
 ```
 
 这些命令会核对归档数据。重新运行物理仿真请参阅 [Linux 环境配置](docs/PROTOCOL.md#g1-physics)。仓库未附带授权仿真资产、模型权重或账号凭据。

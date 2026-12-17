@@ -1,8 +1,8 @@
 # Embodive 实验手册
 
-[English](../README.md) · [简体中文](../README.zh-CN.md) · [复现协议](PROTOCOL.md) · [抓空恢复](RECOVERY.md)
+[English](../README.md) · [简体中文](../README.zh-CN.md) · [逐局计时](TIMING.zh-CN.md) · [复现协议](PROTOCOL.md) · [抓空恢复](RECOVERY.md)
 
-这里保留 v0.1.0 的完整实验记录和接入示例。所有运行命令均从仓库根目录执行。
+这里保留早期实验记录和接入示例。所有运行命令均从仓库根目录执行。新增的[四局本地复测](TIMING.zh-CN.md)单独计时，从规划启动到仿真退出的中位数为 33.544 秒。[头部与腕部回放](../media/g1_head.mp4) · [落篮对比](../media/g1_offset.mp4) · [X5 抓取快照与反馈](../media/x5_pickup.mp4)
 
 Embodive 将低频视觉决策和高频执行分开。云端看一张图，按任务指令输出有限的决策。本地检查首答、映射对象、规划动作、控制接触和释放。当前版本只接仿真，没有真机接口。控制器不调用 π 系列权重。
 
