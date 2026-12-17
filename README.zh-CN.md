@@ -53,7 +53,7 @@ G1 画面按仿真位姿记录重建。Skydive 当时只看了一张[外部俯�
 | **执行** | 控制器确认夹爪两侧都接触到目标，才开始搬运。开启恢复策略后，抓空时可以归位、重新拍摄 RGB 图并重算一次抓位。 |
 | **验收** | 仿真器检查目标是否被抬起、到达篮上方时是否仍被夹住、释放后是否稳定落篮，以及双臂是否归位。 |
 
-[智能体接口](agent_api.py) · [运动规划](g1_bins.py) · [抓空恢复](g1_recover.py) · [物理评分](g1_bins_sim.py)
+[智能体接口](embodive/agent_api.py) · [运动规划](experiments/g1/g1_bins.py) · [抓空恢复](experiments/g1/g1_recover.py) · [物理评分](experiments/g1/g1_bins_sim.py)
 
 归档实验通过非官方客户端 [Freefall](https://github.com/colonelpanic8/freefall) 连接 Skydive，关节指令全部由本地生成。[相机说明](docs/PROTOCOL.md#camera-path)
 
@@ -75,10 +75,10 @@ G1 画面按仿真位姿记录重建。Skydive 当时只看了一张[外部俯�
 
 ```sh
 python -m pip install Pillow
-python -B agent_api.py
+python -m embodive replay
 ```
 
-第一条示例会将 `13|2|4` 映射到物理方块编号 `24|3|1`。想手动试试分篮，可以运行 `python -B server.py --port 18775`，打开 [localhost:18775](http://127.0.0.1:18775/)。
+第一条示例会将 `13|2|4` 映射到物理方块编号 `24|3|1`。想手动试试分篮，可以运行 `python -m embodive serve --port 18775`，打开 [localhost:18775](http://127.0.0.1:18775/)。
 
 <details>
 <summary><strong>核验归档记录</strong></summary>
@@ -88,14 +88,19 @@ python -B agent_api.py
 ```sh
 python -m pip install -r requirements-verify.txt
 python -B -m unittest discover -q
-python -B verify.py
-python -B verify_recovery.py
-python -B timing_report.py
+python -m embodive verify
+python -m embodive timing
 ```
 
 这些命令会核对归档数据。重新运行物理仿真请参阅 [Linux 环境配置](docs/PROTOCOL.md#g1-physics)。仓库未附带授权仿真资产、模型权重或账号凭据。
 
 </details>
+
+## 代码导航
+
+[**核心框架**](embodive/) · [**智元 G1**](experiments/g1/) · [**RoboDojo**](experiments/x5/) · [**Skydive**](experiments/cloud/) · [**测试**](tests/) · [**工具**](tools/)
+
+建议从[智能体接口](embodive/agent_api.py)开始阅读。[实验目录](experiments/README.md)列出了每项实验的脚本和记录，[贡献指南](docs/CONTRIBUTING.md)说明项目组织与发布检查。使用 `python -m embodive --help` 查看全部命令。
 
 ## 实验结果
 

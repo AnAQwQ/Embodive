@@ -8,9 +8,9 @@ Use CPython 3.11 or later for full local checks. The tested CPython 3.13 package
 
 ```sh
 python -B -m unittest discover -q
-python -B verify.py
-python -B timing_report.py
-python -B server.py --port 18775
+python -m embodive verify
+python -m embodive timing
+python -m embodive serve --port 18775
 ```
 
 Open the local demo at http://127.0.0.1:18775. Use [the recorded experiments](index.html) for video playback. The browser does not start a cloud session. A manual round accepts one pick or a complete grouping. The controller rejects stale revisions and duplicate IDs, checks a short action prefix and observes again before continuing. The abstract table has deterministic attachment physics. Only the G1 and RoboDojo adapters use native physics.
@@ -21,7 +21,7 @@ The full 240 Hz JSONL rows and USD replays remain in the simulation workspace. T
 
 ## Agent interface
 
-The importable `AgentPort` adapts the two archived decision types for simulation. Run `python -B agent_api.py` to inspect the capability manifest and replay the three first answers. No account, network, simulator or GPU is needed. This is a new offline compatibility test. The original runs used the transport and parsers in real_batch.py and channel.py.
+The importable `AgentPort` adapts the two archived decision types for simulation. Run `python -m embodive replay` to inspect the capability manifest and replay the three first answers. No account, network, simulator or GPU is needed. This is a new offline compatibility test. The original runs used the transport and parsers in real_batch.py and channel.py.
 
 1. The simulator owns the request ID and epoch. Start a request with a trusted instruction and a calibrated simulation image. The 25 second budget starts in `begin`, before media delivery. Never send the complete experimental manifest, answer key or trusted scene metadata. Only the instruction and verified display RGB belong in the model input.
 2. The media layer is responsible for verifying the sent frame digest and for capturing the first complete text. Keep each request ID tied to its original transport session. An answer with a foreign ID cannot consume another request. A matching request is consumed even when its answer is malformed, late or based on the wrong pixels. If there is no reply, call `reset` before beginning again.
@@ -35,6 +35,17 @@ The importable `AgentPort` adapts the two archived decision types for simulation
 3. The first complete incoming text after session creation consumes the request, even if it cannot be decoded. Missing frame evidence, a wrong frame digest or an out-of-window timestamp prevents motion. A syntactically valid but wrong grouping still counts. The adapter accepts no shell, joint path or arbitrary external input path.
 4. A validated grouping becomes four physical pickup goals. The G1 block controller uses known geometry, guarded finite motions and a bilateral contact check. A failed check prevents the affected transfer, except in the deliberate open-gripper control. The pose stream is used by the evaluator. The visual offset variant adds a single initial correction from an external camera. This is a task-level policy with scripted motor control.
 5. Camera-only diagnostics and the physics scorer are separate. Scoring a transported object requires sustained bilateral lift, bilateral contact for at least 60% of the over-bin phase, a final over-bin height above 25 mm, release and a stable footprint. The dispatch guard checks bilateral contact for at least half the previous 0.20 seconds. These tests do not require uninterrupted contact along the entire path. Validation uses the original task decision as well as the specific motion request.
+
+## Lab workspace
+
+Run portable commands in the repository root. For the Linux simulator and original client scripts, create a separate directory once per experiment series.
+
+```sh
+python -m embodive prepare-lab ../Embodive-Sim
+cd ../Embodive-Sim
+```
+
+This creates a new folder outside the checkout. It restores the collection-time script layout for sibling imports, verifies the copies and includes the archived inputs. It never overwrites an existing directory. Install the separate G1-GenieSim and Embodive-Lab environments next to Embodive-Sim. No credentials, models or proprietary assets are copied. Use Embodive-Sim for the remaining simulation commands unless another working directory is specified. Run `python -m embodive verify` and `python -m embodive timing` in the source checkout.
 
 ### Isolated interactive mode
 
@@ -50,7 +61,7 @@ The recorded session used a detached worker with the same decision handoff in `r
 
 ### G1 physics
 
-The simulation scripts expect a sibling `G1-GenieSim` fixture containing the lab's Isaac Sim 6.2 launcher, stage, IK helpers, replay recorder, installed environments and licensed AgiBot G1-OmniPicker asset. The authored helper scripts are included in fixture/. Place them in an isolated sibling G1-GenieSim workspace with the official genie_sim source and GenieSimAssets tree, the .probe Python environment for IK and .kit Python environment for Isaac Sim. The exported launcher runs from the fixture working directory and relies on the operator's own license setup. It has an updated portable hash for the scheduling test. For the cup batch only, generate batch_paths.json by running batch_cups.py with the IK environment. The original paths and hashes are documented in [the frozen input manifest](../evidence/bins_frozen.json). This repository is not a standalone Isaac installer. The table, baskets and free blocks are custom fixtures. The test is separate from any official GenieSim benchmark.
+The simulation scripts expect a sibling `G1-GenieSim` fixture containing the lab's Isaac Sim 6.2 launcher, stage, IK helpers, replay recorder, installed environments and licensed AgiBot G1-OmniPicker asset. The authored helper scripts are included in [experiments/fixture](../experiments/fixture/). Place them in an isolated sibling G1-GenieSim workspace with the official genie_sim source and GenieSimAssets tree, the .probe Python environment for IK and .kit Python environment for Isaac Sim. The exported launcher runs from the fixture working directory and relies on the operator's own license setup. It has an updated portable hash for the scheduling test. For the cup batch only, generate batch_paths.json by running batch_cups.py with the IK environment. The original paths and hashes are documented in [the frozen input manifest](../evidence/bins_frozen.json). This repository is not a standalone Isaac installer. The table, baskets and free blocks are custom fixtures. The test is separate from any official GenieSim benchmark.
 
 The following commands are for a fresh workspace. Keep a separate results directory per experimental series, with the selected archived input copied into the expected results location. Source evidence is read-only. Reusing a run tag intentionally fails.
 
@@ -65,7 +76,7 @@ For the original named control series, use `g1_bins_suite.py` followed by `g1_bi
 
 ### Camera path
 
-The G1 runner starts a [minimal Isaac Sim app](../fixture/run_isaac.py) and advances PhysX at 240 Hz. The archived inputs for Skydive use a [separate offscreen renderer](../g1_movie.py) with a calibrated, nearly overhead camera. The later head and wrist replays reconstruct those perspectives offline. No G1 run captured a live RTX camera stream.
+The G1 runner starts a [minimal Isaac Sim app](../experiments/fixture/run_isaac.py) and advances PhysX at 240 Hz. The archived inputs for Skydive use a [separate offscreen renderer](../experiments/g1/g1_movie.py) with a calibrated, nearly overhead camera. The later head and wrist replays reconstruct those perspectives offline. No G1 run captured a live RTX camera stream.
 
 | Use | Image source | Consumer |
 | --- | --- | --- |
@@ -89,8 +100,8 @@ Use the [general pickup benchmark](https://robodojo-benchmark.com/doc/sim-tasks/
 
 ```sh
 # From the RoboDojo checkout in the lab's 5.1 environment
-python -B /path/to/Embodive/x5_run.py 7
-python -B /path/to/Embodive/x5_eval.py x5_demo 7 --mode dino --capture-end
+python -B /path/to/Embodive-Sim/x5_run.py 7
+python -B /path/to/Embodive-Sim/x5_eval.py x5_demo 7 --mode dino --capture-end
 ```
 
 Set X5_POLICY_PY to the absolute path of the simulator Python interpreter and place the checked detector in the sibling Embodive-Lab/gdino directory. Each reset uses the layout ID as its simulation seed. Check results.json for aborted and unstarted attempts even if Kit exits normally.
@@ -103,7 +114,7 @@ On development layout 7, a single raw head frame supported three separate replay
 
 The offline suite uses a different observation path. After 200 settling steps, perform ten render requests before the first capture. Follow with two groups of eleven render requests plus one observation request each. Use only the last image for detection. Check the initial physical clock, substep, command count, both arms and both measured finger positions before and after startup and after each capture. Fail closed on drift. The fixed number of refreshes does not guarantee complete texture loading.
 
-Run `python -B /path/to/Embodive/x5_suite.py x5_reference01` from the RoboDojo checkout in its Linux simulator environment. Use a new tag in a new workspace. Freeze the six layout files, model, scripts and configuration before starting. In order 0 through 5, use one process per layout with a 520 s whole-process limit and a 200-command upper bound. Each layout has one observation and at most one planned trajectory. Keep the highest-scoring detection after score, size and area filtering. The shape screen may select a short-axis candidate. The physical planner separately decides whether to apply the thin-object prior. Invalid observations, missing proposals, unsuccessful motion and engineering aborts all count against the denominator. The terminal task reward determines success. Keep failures even if Kit exits normally.
+Run `python -B /path/to/Embodive-Sim/x5_suite.py x5_reference01` from the RoboDojo checkout in its Linux simulator environment. Use a new tag in a new workspace. Freeze the six layout files, model, scripts and configuration before starting. In order 0 through 5, use one process per layout with a 520 s whole-process limit and a 200-command upper bound. Each layout has one observation and at most one planned trajectory. Keep the highest-scoring detection after score, size and area filtering. The shape screen may select a short-axis candidate. The physical planner separately decides whether to apply the thin-object prior. Invalid observations, missing proposals, unsuccessful motion and engineering aborts all count against the denominator. The terminal task reward determines success. Keep failures even if Kit exits normally.
 
 [Skydive-RUA’s RoboDojo report](https://github.com/Roboparty/skydive-RUA/blob/main/docs/robodojo/README.md) gives 2 of 6 for its Skydive JSON configuration under a 1,500-step budget, with the simulator running during inference. Our frozen six use a local CPU detector, paused planning and scripted IK. No comparison of model quality or relative speed follows from these different protocols.
 
@@ -126,15 +137,15 @@ The runner checks hashes of the model files, six images, URDF and original plan 
 
 Use two independent Python 3.11 environments. The simulator retained Isaac Sim 5.1 and PyTorch 2.7.0+cu126. That PyTorch build could not launch a test kernel on this RTX 5090. The detector process uses PyTorch 2.7.0+cu128 and torchvision 0.22.0+cu128 with Transformers 4.57.6, NumPy 1.26.0, Pillow 11.3.0, SciPy 1.15.3 and opencv-python-headless 4.11.0.86. The demonstration uses an NVIDIA GPU with compatible drivers, local checkpoint files and the original frozen reference run. The GPU smoke test verified CUDA capability 12.0 before benchmarking. The software and model files remain on the simulation host.
 
-The validation driver expects sibling directories Embodive and Embodive-Lab. In the latter it uses RoboDojo, gdino, .sim51 and .vision128. Copy the reference manifest into results/x5_reference01 and the complete layout 0 inputs and summary into results/x5_reference01_0/x5_d0, keeping the same evidence subpaths. Use an isolated copy of the workspace and the agreed license setup. From the RoboDojo root, launch a new series as follows.
+The validation driver expects sibling directories Embodive-Sim and Embodive-Lab. In the latter it uses RoboDojo, gdino, .sim51 and .vision128. Copy the reference manifest into results/x5_reference01 and the complete layout 0 inputs and summary into results/x5_reference01_0/x5_d0, keeping the same evidence subpaths. Use an isolated copy of the workspace and the agreed license setup. From the RoboDojo root, launch a new series as follows.
 
 ```sh
 export PATH="$PWD/../.sim51/bin:$PATH"
 export ROBODOJO_ROOT="$PWD" PXR_WORK_THREAD_LIMIT=3 HF_HUB_OFFLINE=1
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=4 NUMEXPR_NUM_THREADS=4 PYTHONNOUSERSITE=1
 unset EMB_WATCHED
-chmod u+x ../../Embodive/gpu_launch.py
-../.vision128/bin/python -B -u ../../Embodive/gpu_validation.py validation_replay
+chmod u+x ../../Embodive-Sim/gpu_launch.py
+../.vision128/bin/python -B -u ../../Embodive-Sim/gpu_validation.py validation_replay
 ```
 
 Use a fresh tag matching validation_ followed by lowercase ASCII letters or digits. A single FP32 detector warms on the previously used layout 0 without executing a motion. Layouts 12, 13 and 14 then run once each in separate simulator processes in that order. The X5 evaluator and planning policy are unchanged. A local launcher recognizes one invocation format. Files inside each private case directory bind one random episode value, frame, instruction, calibration, prediction and acknowledgement. The detector runs in the parent process. There is no network listener. An independent 520 second process-group watchdog bounds each Kit invocation. A separate 2,000 second limit applies to the overall GPU worker. A stalled simulator may still need to reach its own deadline after a parent timeout.
@@ -152,7 +163,7 @@ set -eu
 export ROBODOJO_ROOT="$PWD" PXR_WORK_THREAD_LIMIT=3 HF_HUB_OFFLINE=1
 export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=4 NUMEXPR_NUM_THREADS=4 PYTHONNOUSERSITE=1
 unset EMB_WATCHED
-root="../../Embodive"
+root="../../Embodive-Sim"
 mkdir -m 700 "$root/results"
 for name in x5_reference01 validation_a x5_validation_a_12 x5_validation_a_13 x5_validation_a_14
 do
@@ -167,7 +178,7 @@ Inspect all three screen files. The archived run hashed the protocol, selection 
 
 ```sh
 set -eu
-root="../../Embodive"
+root="../../Embodive-Sim"
 for name in protocol eligible screen_12 screen_13 screen_14
 do
   cmp "$root/results/revision_a/$name.json" "$root/evidence/revision_a/$name.json"
@@ -176,10 +187,10 @@ cp "$root/evidence/revision_a/reviewed.json" "$root/results/revision_a/"
 timeout 1200 ../.vision128/bin/python -B -u "$root/refinement.py" batch
 ```
 
-Each selected case gets a new reset, a fresh head image and a cold CUDA detector process. Re-evaluate the trigger on this new image. Disallow motion if the trigger changes, a geometry check fails or the instruction changes. Each process has a 520 second deadline. Record failures and timeouts in place. The unmodified plan on the new image is diagnostic only. Only the eligible revision is executed for native scoring. The new trials cannot establish paired causal effects, generalization or warm-detector timing. The offline command `python -B verify.py` in Embodive checks the archived evidence without running the simulator.
+Each selected case gets a new reset, a fresh head image and a cold CUDA detector process. Re-evaluate the trigger on this new image. Disallow motion if the trigger changes, a geometry check fails or the instruction changes. Each process has a 520 second deadline. Record failures and timeouts in place. The unmodified plan on the new image is diagnostic only. Only the eligible revision is executed for native scoring. The new trials cannot establish paired causal effects, generalization or warm-detector timing. The offline command `python -m embodive verify` in Embodive checks the archived evidence without running the simulator.
 
 ## Interpreting performance
 
-The [local G1 timing repeats](TIMING.md) used `g1_bins.py --plan-only` and then `--from-plan` on each saved assignment. They bypass the cloud campaign wrapper and its additional pre-motion reset check. Trace digests match the corresponding original runs. The replay manifest retains the collection-time script hashes. `python -B timing_report.py --json` includes both the archived cloud observations and these separate local timings.
+The [local G1 timing repeats](TIMING.md) used `g1_bins.py --plan-only` and then `--from-plan` on each saved assignment. They bypass the cloud campaign wrapper and its additional pre-motion reset check. Trace digests match the corresponding original runs. The replay manifest retains the collection-time script hashes. `python -m embodive timing --json` includes both the archived cloud observations and these separate local timings.
 
 The scheduling experiment injects a fixed worker delay. The CPU simulation loop may run faster than the simulated clock, which can hide less delay than a real-time replay assumes. The benchmark in [Skydive-RUA](https://github.com/Roboparty/skydive-RUA/blob/main/docs/robodojo/README.md) uses different observation, timing and step conditions. A twofold gain requires matched end-to-end measurements, including failures and resets. The comparison script documents the predeclared paired bootstrap gate. The present fixtures establish integration and limited causal controls.

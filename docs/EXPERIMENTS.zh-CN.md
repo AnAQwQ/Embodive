@@ -8,12 +8,12 @@ Embodive 将低频视觉决策和高频执行分开。云端看一张图，按�
 
 ### 智能体从哪里接入
 
-在项目目录执行 `python -B agent_api.py` 可查看动作格式，并离线回放三条归档首答。无需登录，不运行仿真。框架保留图像摘要、请求编号、超时和物理编号映射，智能体只需看图和指令。以下是一个用归档画面重放首答的可运行例子。
+在项目目录执行 `python -m embodive replay` 可查看动作格式，并离线回放三条归档首答。无需登录，不运行仿真。框架保留图像摘要、请求编号、超时和物理编号映射，智能体只需看图和指令。以下是一个用归档画面重放首答的可运行例子。
 
 ```python
 from PIL import Image
-from agent_api import AgentPort, digest
-from real_batch import contract
+from embodive.agent_api import AgentPort, digest
+from experiments.cloud import contract
 
 port = AgentPort()
 path, task = contract("g1_color_a")
@@ -152,16 +152,16 @@ USB 集线器的首次检测中，机械臂框和目标框得分分别为 0.3083
 基础演示需要 Python 3.10+ 和 Pillow。完整测试和离线核验需要 Python 3.11+、Pillow、NumPy、SciPy 和 OpenCV。可在独立 Python 3.13 环境中用 [requirements-verify.txt](../requirements-verify.txt) 安装本次验收用的四项依赖。浏览器演示只监听回环地址，支持手动分篮与中断，不消耗云端额度。
 
 ```sh
-python -B server.py --port 18775
+python -m embodive serve --port 18775
 # http://127.0.0.1:18775
 python -B -m unittest discover -q
-python -B verify.py
+python -m embodive verify
 ```
 
 用 Linux、FFmpeg 和 DejaVu 字体从归档记录重建演示视频。程序会复核输入像素、冻结的答案、记录顺序、每件物体的终点和双臂归位。
 
 ```sh
-python -B make_media.py evidence/sort_20261217_014402 results/demo_export
+python -m tools.media.make_media evidence/sort_20261217_014402 results/demo_export
 ```
 
 ## 早期分篮和动作调度实验
@@ -201,7 +201,7 @@ python -B make_media.py evidence/sort_20261217_014402 results/demo_export
 - `bridge.py`、`motion.py`、`table.py` 将轮次、版本、动作边界、分组不变量和终止条件放在执行端。云端不执行任意代码。
 - `channel.py` 只接受首个完整文本动作，核对首帧哈希和时间。无效首答不能被后续答案覆盖。
 - `trace_chunks.py` 可离线重放有延迟的动作队列。在线物理计时在 `isaac_chunks.py`。方法借鉴 [π0.5](https://arxiv.org/abs/2504.16054) 和 [Real-Time Chunking](https://arxiv.org/abs/2506.07339) 的分层与时间重叠思路。
-- `python -B compare.py baseline.jsonl candidate.jsonl` 对相同布局和种子进行配对比较。全部失败、超时、工程中止计入预算。要求至少 25 个布局，按布局成对重采样，吞吐比区间下界至少 2 且成功率差下界非负。当前没有达到这个证据标准。
+- `python -m tools.compare baseline.jsonl candidate.jsonl` 对相同布局和种子进行配对比较。全部失败、超时、工程中止计入预算。要求至少 25 个布局，按布局成对重采样，吞吐比区间下界至少 2 且成功率差下界非负。当前没有达到这个证据标准。
 - [OpenAI Skydive](https://openai.com/index/meet-skydive/) 提供视觉决策。[Skydive-RUA](https://github.com/Roboparty/skydive-RUA) 是外部参照。此工程独立实现控制链，没有把分篮与抓杯结果折算为对方的 RoboDojo 抓取分数。
 
 Private research preview · simulation only · no robot hardware commands.

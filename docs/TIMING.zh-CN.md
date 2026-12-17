@@ -17,7 +17,7 @@
 
 ¹ **仿真进程已包含 Kit 启动和执行器用时**。执行器负责场景装配、运动、记录和评分。仿真进程还计入启动脚本、导出回放和退出。规划进程包含启动、校验决策、求解逆运动学和写入计划。总耗时不包含事后日志分析和视频编码。各列分别四舍五入。
 
-每局结束时双臂均归位。四份逐步物理日志的 SHA-256 都与原始 A 或 B 局对应记录一致。这说明两条已知动作可以重复执行。四局数据不足以估计长尾延迟或新场景成功率。[逐局数据和各阶段步数](../evidence/g1_timed01/results.json) · [计时脚本](../g1_timed.py)
+每局结束时双臂均归位。四份逐步物理日志的 SHA-256 都与原始 A 或 B 局对应记录一致。这说明两条已知动作可以重复执行。四局数据不足以估计长尾延迟或新场景成功率。[逐局数据和各阶段步数](../evidence/g1_timed01/results.json) · [计时脚本](../experiments/g1/g1_timed.py)
 
 ## 原始 Skydive 首答
 
@@ -41,7 +41,7 @@
 | 右臂 · 橙 | 34.154 秒 | 37.754 秒 | 42.329 秒 |
 | 右臂 · 黄 | 47.821 秒 | 51.600 秒 | 56.325 秒 |
 
-表中为仿真时钟上的累计时间。[G1 视频脚本](../g1_views.py)使用机器人 USD 资产中头部和腕部相机的位姿与投影矩阵重建视角。从第 1 步开始，每隔 8 步记录一次，位姿采样率 **30 Hz**。1,720 帧以 30 fps 播放，片长 57.333 秒。画面采用离线渲染，没有回传给模型。[16 毫米偏移对比](../media/g1_offset.mp4)截取首组配对实验最后一次搬运，结尾定格 3 秒。
+表中为仿真时钟上的累计时间。[G1 视频脚本](../tools/media/g1_views.py)使用机器人 USD 资产中头部和腕部相机的位姿与投影矩阵重建视角。从第 1 步开始，每隔 8 步记录一次，位姿采样率 **30 Hz**。1,720 帧以 30 fps 播放，片长 57.333 秒。画面采用离线渲染，没有回传给模型。[16 毫米偏移对比](../media/g1_offset.mp4)截取首组配对实验最后一次搬运，结尾定格 3 秒。
 
 ## RoboDojo 桌面抓取
 
@@ -63,16 +63,17 @@ ARX X5 的指令频率为 **25 Hz**，物理步频为 **250 Hz**，每条指令�
 在仓库根目录使用 Python 3.11 或以上版本。下列命令只读取归档，使用标准库，无需联网。
 
 ```sh
-python -B timing_report.py
-python -B timing_report.py --json
-python -B -m unittest -q test_timing_report
+python -m embodive timing
+python -m embodive timing --json
+python -m unittest -q tests.test_timing_report
 ```
 
-重新计时需要准备 [Linux G1 仿真环境](PROTOCOL.md#g1-physics)，并使用未用过的运行名。生成 G1 视频需要服务器保留的完整物理日志与 USD 记录。生成 X5 短片只需要仓库内素材、Pillow 和 FFmpeg。
+重新计时需要准备 [Linux G1 仿真环境](PROTOCOL.md#g1-physics)，并使用未用过的运行名。生成 G1 视频需要服务器保留在 `results/` 下的完整物理日志与 USD 记录。其他路径请加 `--results /path/to/archive`。四局计时复测不会生成原始视频所需的全部记录。生成 X5 短片只需要仓库内素材、Pillow 和 FFmpeg。
 
 ```sh
-python3 -B g1_timed.py --run timing_repeat
-../G1-GenieSim/.probe/bin/python -B g1_views.py head --output results/clips
-../G1-GenieSim/.probe/bin/python -B g1_views.py offset --output results/clips
-python -B pickup_movie.py
+python -m embodive prepare-lab ../Embodive-Sim
+python3 -B ../Embodive-Sim/g1_timed.py --run timing_repeat
+../G1-GenieSim/.probe/bin/python -m tools.media.g1_views head --output results/clips
+../G1-GenieSim/.probe/bin/python -m tools.media.g1_views offset --output results/clips
+python -m tools.media.pickup_movie
 ```

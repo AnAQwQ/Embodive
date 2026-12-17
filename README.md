@@ -53,7 +53,7 @@ Give Skydive one unnumbered image and a rule such as *put teal and yellow togeth
 | **Act** | The local controller checks for contact on both fingers before carrying a block. The recovery controller can return home, read a new RGB frame and replan once. |
 | **Verify** | The simulator scores lift, contact over the bin, stable placement after release and the return of both arms. |
 
-[Agent interface](agent_api.py) · [Motion planning](g1_bins.py) · [Grasp recovery](g1_recover.py) · [Physical scoring](g1_bins_sim.py)
+[Agent interface](embodive/agent_api.py) · [Motion planning](experiments/g1/g1_bins.py) · [Grasp recovery](experiments/g1/g1_recover.py) · [Physical scoring](experiments/g1/g1_bins_sim.py)
 
 The recorded Skydive sessions used [Freefall](https://github.com/colonelpanic8/freefall), an unofficial client. Embodive generated all joint commands locally. [Camera setup](docs/PROTOCOL.md#camera-path)
 
@@ -75,10 +75,10 @@ From the repository root, replay the recorded decisions with Python 3.11 or late
 
 ```sh
 python -m pip install Pillow
-python -B agent_api.py
+python -m embodive replay
 ```
 
-The first example maps `13|2|4` to the physical block IDs `24|3|1`. For the interactive sorting demo, run `python -B server.py --port 18775` and open [localhost:18775](http://127.0.0.1:18775/).
+The first example maps `13|2|4` to the physical block IDs `24|3|1`. For the interactive sorting demo, run `python -m embodive serve --port 18775` and open [localhost:18775](http://127.0.0.1:18775/).
 
 <details>
 <summary><strong>Verify the archived runs</strong></summary>
@@ -88,14 +88,19 @@ Use a separate Python 3.13 environment for the pinned dependencies.
 ```sh
 python -m pip install -r requirements-verify.txt
 python -B -m unittest discover -q
-python -B verify.py
-python -B verify_recovery.py
-python -B timing_report.py
+python -m embodive verify
+python -m embodive timing
 ```
 
 These checks read the archived records. To run new physics trials, follow the [Linux setup](docs/PROTOCOL.md#g1-physics). Simulator assets, model weights and credentials are excluded.
 
 </details>
+
+## Repository guide
+
+[**Framework**](embodive/) · [**G1**](experiments/g1/) · [**RoboDojo**](experiments/x5/) · [**Skydive**](experiments/cloud/) · [**Tests**](tests/) · [**Tools**](tools/)
+
+Start with the [agent interface](embodive/agent_api.py). See the [experiment map](experiments/README.md) for the scripts and recorded evidence, or the [contributing guide](docs/CONTRIBUTING.md) for project conventions. Run `python -m embodive --help` for all commands.
 
 ## Experiments
 

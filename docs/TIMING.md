@@ -17,7 +17,7 @@ We replayed the two assignments in A, B, B, A order on a shared Linux server wit
 
 ¹ Kit startup and executor time are **inside** the simulation process. The executor timer includes scene setup, motion, trace logging and scoring. The process also covers launcher overhead, replay export and shutdown. Planning includes process startup, validating the stored assignment, inverse kinematics and writing the plan. Total time excludes later log analysis and MP4 encoding. Values are rounded independently.
 
-All four runs returned both arms home. Each step log matched its original A or B SHA-256 digest. This tests repeatability on two known motion patterns. The samples cannot estimate tail latency or generalization to unfamiliar layouts. [Run data and phase counts](../evidence/g1_timed01/results.json) · [Timer](../g1_timed.py)
+All four runs returned both arms home. Each step log matched its original A or B SHA-256 digest. This tests repeatability on two known motion patterns. The samples cannot estimate tail latency or generalization to unfamiliar layouts. [Run data and phase counts](../evidence/g1_timed01/results.json) · [Timer](../experiments/g1/g1_timed.py)
 
 ## The two original Skydive replies
 
@@ -41,7 +41,7 @@ The controller applies scripted drive targets on each **240 Hz** physics step (4
 | Right · orange | 34.154 s | 37.754 s | 42.329 s |
 | Right · yellow | 47.821 s | 51.600 s | 56.325 s |
 
-These are cumulative simulation timestamps. [G1 views](../g1_views.py) reconstruct head and active-wrist perspectives using the robot's USD camera transforms and projection matrices. The recording samples poses at **30 Hz**, starting at step 1 and taking every eighth step. At 30 fps, 1,720 frames last 57.333 s. The video uses offline shading. It was never fed back to the agent. The [16 mm comparison](../media/g1_offset.mp4) isolates the last transfer of the first offset pair, followed by a three-second hold.
+These are cumulative simulation timestamps. [G1 views](../tools/media/g1_views.py) reconstruct head and active-wrist perspectives using the robot's USD camera transforms and projection matrices. The recording samples poses at **30 Hz**, starting at step 1 and taking every eighth step. At 30 fps, 1,720 frames last 57.333 s. The video uses offline shading. It was never fed back to the agent. The [16 mm comparison](../media/g1_offset.mp4) isolates the last transfer of the first offset pair, followed by a three-second hold.
 
 ## RoboDojo General Pickup
 
@@ -63,16 +63,17 @@ Skydive returned [one image point](../evidence/live_x5_d7/summary.json) in **1.2
 From the repository root, read the archives with Python 3.11+ using only the standard library.
 
 ```sh
-python -B timing_report.py
-python -B timing_report.py --json
-python -B -m unittest -q test_timing_report
+python -m embodive timing
+python -m embodive timing --json
+python -m unittest -q tests.test_timing_report
 ```
 
-For a new local run, prepare the [Linux G1 fixture](PROTOCOL.md#g1-physics) and use a fresh tag. Video generation needs the full measurement archive on the simulation host. The X5 edit only needs the packaged frames, Pillow and FFmpeg.
+For a new local run, prepare the [Linux G1 fixture](PROTOCOL.md#g1-physics) and use a fresh tag. The two G1 video commands read the original full measurement archive under `results/` on the simulation host. Use `--results /path/to/archive` for other locations. The four new timing runs do not recreate that archive. The X5 edit only needs the packaged frames, Pillow and FFmpeg.
 
 ```sh
-python3 -B g1_timed.py --run timing_repeat
-../G1-GenieSim/.probe/bin/python -B g1_views.py head --output results/clips
-../G1-GenieSim/.probe/bin/python -B g1_views.py offset --output results/clips
-python -B pickup_movie.py
+python -m embodive prepare-lab ../Embodive-Sim
+python3 -B ../Embodive-Sim/g1_timed.py --run timing_repeat
+../G1-GenieSim/.probe/bin/python -m tools.media.g1_views head --output results/clips
+../G1-GenieSim/.probe/bin/python -m tools.media.g1_views offset --output results/clips
+python -m tools.media.pickup_movie
 ```
