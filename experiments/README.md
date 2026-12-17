@@ -9,6 +9,7 @@
 | Can a new grasp rescue a miss? | [Recovery](g1/g1_recover.py) · [RGB localization](g1/g1_relocate.py) | [Paired trials](../docs/RECOVERY.md) |
 | How long does a local run take? | [G1 timer](g1/g1_timed.py) | [Four repeats](../docs/TIMING.md) |
 | How does X5 perform in RoboDojo? | [Policy](x5/x5_policy.py) · [Environment](x5/x5_env.py) · [Suite](x5/x5_suite.py) | [Six layouts](../evidence/x5_reference01/results.json) |
+| Can we compare X5 to Skydive-RUA? | [Archive checker](../tools/check_robodojo.py) | [Protocol differences](../docs/MATCHING.md) |
 | What happens when requests are slow? | [Action queue](scheduling/trace_chunks.py) · [Scripted cup test](scheduling/isaac_chunks.py) | [Injected delays](../evidence/cup.json) |
 
 ## Running the scripts

@@ -102,7 +102,7 @@ print(intent.decision, intent.destinations)
 
 两个开发画面上的[提示词对照](../evidence/probe01/results.json)只改类别描述，记录检测框中心首次落入人工参考框的排名。充电宝从第 3 升到第 2，滚筒从保留的四个候选均未命中变为第 3。两张图均未让目标排到第一，无法据此决定执行抓取。
 
-[Skydive-RUA 的 RoboDojo 报告](https://github.com/Roboparty/skydive-RUA/blob/main/docs/robodojo/README.md)在 Skydive JSON 配置中记录 2/6，使用 1,500 步预算且推理时仿真继续运行。本地六局没有调用 Skydive。模型、时间推进和动作预算都不同，不能按分数比值宣称追平或提升两倍。
+[Skydive-RUA 的 RoboDojo 报告](https://github.com/Roboparty/skydive-RUA/blob/main/docs/robodojo/README.md)在 Skydive JSON 配置中记录 2/6，使用 1,500 步预算且推理时仿真继续运行。本地六局没有调用 Skydive。[协议核查](MATCHING.md)覆盖了对方公开的 24 局和 675 条有效回答，其中 Skydive JSON 的六局全都超过本地 200 步上限。模型、时间推进和动作预算都不同，不能按分数比值宣称追平或提升两倍。
 
 六局整局墙钟合计 1,357.3 秒，包括启动、重置、检测、规划、执行和退出。第 0 局仅模型加载就用了 130.0 秒。完整实验保留这些成本，另对已录图像做常驻模型测量。
 
