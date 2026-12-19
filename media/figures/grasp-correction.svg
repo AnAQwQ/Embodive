@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1120" height="328" viewBox="0 0 1120 328" role="img" aria-labelledby="title desc">
+  <title id="title">Grasp correction in eight paired scenes</title>
+  <desc id="desc">Both methods lifted all 32 blocks. Fixed grasps completed scenes 01 and 04. A single RGB correction completed all eight. The six differences occurred at release.</desc>
+  <!-- Columns follow evidence/offset_eval01/results.json in recorded order. -->
+  <defs>
+    <g id="check" fill="none" stroke="white" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-10 0l7 7L10-7"/>
+    </g>
+    <g id="cross" stroke="#A84416" stroke-width="3.6" stroke-linecap="round">
+      <path d="M-7-7L7 7M-7 7L7-7"/>
+    </g>
+    <g id="pass">
+      <rect x="-23" y="-24" width="46" height="48" rx="6" fill="#007366"/>
+      <use xlink:href="#check"/>
+    </g>
+    <g id="fail">
+      <rect x="-23" y="-24" width="46" height="48" rx="6" fill="#FFE2D0"/>
+      <use xlink:href="#cross"/>
+    </g>
+  </defs>
+  <rect width="1120" height="328" rx="18" fill="#F6F9F7"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#102E32">
+    <g font-size="22" font-weight="bold" fill="#476560">
+      <text x="40" y="67">Grasp plan</text>
+      <g text-anchor="middle">
+        <text x="510" y="39">Paired scenes</text>
+        <text x="825" y="67">Tasks complete</text>
+        <text x="1008" y="67">Blocks lifted</text>
+      </g>
+    </g>
+    <g text-anchor="middle" font-size="19" fill="#476560">
+      <text x="321" y="73">00</text><text x="375" y="73">01</text>
+      <text x="429" y="73">02</text><text x="483" y="73">03</text>
+      <text x="537" y="73">04</text><text x="591" y="73">05</text>
+      <text x="645" y="73">06</text><text x="699" y="73">07</text>
+    </g>
+    <path d="M40 86H1080M40 249H1080" stroke="#C9DAD4" stroke-width="1.5"/>
+    <g transform="translate(0 131)">
+      <text x="40" y="9" font-size="27" font-weight="bold">Fixed grasps</text>
+      <use xlink:href="#fail" x="321"/><use xlink:href="#pass" x="375"/>
+      <use xlink:href="#fail" x="429"/><use xlink:href="#fail" x="483"/>
+      <use xlink:href="#pass" x="537"/><use xlink:href="#fail" x="591"/>
+      <use xlink:href="#fail" x="645"/><use xlink:href="#fail" x="699"/>
+      <g text-anchor="middle" font-size="32" font-weight="bold">
+        <text x="825" y="11">2/8</text><text x="1008" y="11">32/32</text>
+      </g>
+    </g>
+    <g transform="translate(0 204)">
+      <text x="40" y="9" font-size="27" font-weight="bold">RGB correction</text>
+      <use xlink:href="#pass" x="321"/><use xlink:href="#pass" x="375"/>
+      <use xlink:href="#pass" x="429"/><use xlink:href="#pass" x="483"/>
+      <use xlink:href="#pass" x="537"/><use xlink:href="#pass" x="591"/>
+      <use xlink:href="#pass" x="645"/><use xlink:href="#pass" x="699"/>
+      <g text-anchor="middle" font-size="32" font-weight="bold">
+        <text x="825" y="11" fill="#007366">8/8</text><text x="1008" y="11">32/32</text>
+      </g>
+    </g>
+    <g font-size="22" fill="#355750">
+      <use xlink:href="#pass" transform="translate(55 287) scale(.65)"/>
+      <text x="82" y="295">Complete</text>
+      <use xlink:href="#fail" transform="translate(227 287) scale(.65)"/>
+      <text x="254" y="295">Incomplete</text>
+      <text x="1080" y="295" text-anchor="end">All six failures occurred at release.</text>
+    </g>
+  </g>
+</svg>

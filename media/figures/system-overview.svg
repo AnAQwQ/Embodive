@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1120" height="384" viewBox="0 0 1120 384" role="img" aria-labelledby="title description">
+  <title id="title">From a single RGB image to a verified AgiBot G1 sort</title>
+  <desc id="description">Skydive receives one frame and a rule, then replies 13|2|4 for the center, left and right bins. Embodive plans local arm motions. Isaac Sim runs the grasps and scores the placements. After a miss, an optional local retry uses a fresh view and the saved decision.</desc>
+  <defs>
+    <!-- A consistent oblique view of each physical block. -->
+    <g id="cube">
+      <path fill="currentColor" d="M-15-8l8-7h22V8l-8 7h-22z"/>
+      <path fill="#fff" opacity=".33" d="M-15-8l8-7h22L7-8z"/>
+      <path fill="#102e32" opacity=".22" d="M7-8l8-7V8l-8 7z"/>
+    </g>
+    <g id="tray">
+      <rect width="60" height="72" rx="4" fill="currentColor"/>
+      <rect x="5" y="5" width="50" height="62" rx="1" fill="#fff" opacity=".62"/>
+      <path d="M5 5h50v5H10v57H5z" fill="#102e32" opacity=".16"/>
+    </g>
+    <g id="arrow" stroke="#007366" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M-16 0h31M6-9l9 9-9 9"/>
+    </g>
+    <g id="arm" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-30 6l-40-18-19 33" fill="none" stroke="#28484e" stroke-width="22"/>
+      <path d="M-30 6l-40-18-19 33" fill="none" stroke="#b4cccd" stroke-width="15"/>
+      <circle cx="-70" cy="-12" r="13" fill="#36585f"/>
+      <circle cx="-70" cy="-12" r="6" fill="#91e5cf"/>
+      <path d="M-89 22l10 14" stroke="#28484e" stroke-width="13"/>
+      <path d="M-89 49V38l7-5h8l7 5v11" stroke="#102e32" stroke-width="5" fill="none"/>
+    </g>
+  </defs>
+
+  <path fill="#f6f9f7" d="M0 0h1120v384H0z"/>
+  <path fill="#e7f3ef" d="M560 0h560v384H560z"/>
+  <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif" fill="#102e32">
+    <g font-size="30" font-weight="700">
+      <text x="144" y="56">Observation</text>
+      <text x="414" y="56">Skydive</text>
+      <text x="706" y="56">Embodive</text>
+      <text x="976" y="56">Isaac Sim</text>
+    </g>
+
+    <!-- Left to right in the original unnumbered image: teal, purple, yellow, orange. -->
+    <g transform="translate(144 152)">
+      <rect x="-96" y="-54" width="192" height="108" rx="3" fill="#e1e9e8"/>
+      <path d="M-101-37v-22h22m158 0h22v22m0 74v22H79m-158 0h-22V37"
+            stroke="#007366" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <g transform="scale(.57 .76)">
+        <use xlink:href="#tray" x="-93" y="-44" color="#56ad77"/>
+        <use xlink:href="#tray" x="-30" y="-36" color="#418fc4"/>
+        <use xlink:href="#tray" x="33" y="-44" color="#d58a59"/>
+      </g>
+      <use xlink:href="#cube" transform="translate(-81 8) scale(.62)" color="#29b3cb"/>
+      <use xlink:href="#cube" transform="translate(-64 -11) scale(.62)" color="#995fdb"/>
+      <use xlink:href="#cube" transform="translate(64 -11) scale(.62)" color="#ffcc23"/>
+      <use xlink:href="#cube" transform="translate(81 8) scale(.62)" color="#fc783d"/>
+    </g>
+    <use xlink:href="#arrow" x="279" y="152"/>
+
+    <!-- Group order in the reply is center, left, right. -->
+    <g transform="translate(414 152)">
+      <g fill="#fff" stroke="#a1bdb7" stroke-width="2">
+        <rect x="-94" y="-42" width="78" height="84" rx="10"/>
+        <rect x="-8" y="-42" width="47" height="84" rx="10"/>
+        <rect x="47" y="-42" width="47" height="84" rx="10"/>
+      </g>
+      <use xlink:href="#cube" x="-72" y="-11" color="#29b3cb"/>
+      <use xlink:href="#cube" x="-38" y="-11" color="#ffcc23"/>
+      <use xlink:href="#cube" x="15" y="-11" color="#995fdb"/>
+      <use xlink:href="#cube" x="70" y="-11" color="#fc783d"/>
+      <g font-size="21" font-weight="bold">
+        <text x="-72" y="29">1</text>
+        <text x="-38" y="29">3</text>
+        <text x="15" y="29">2</text>
+        <text x="70" y="29">4</text>
+      </g>
+    </g>
+    <use xlink:href="#arrow" x="560" y="152"/>
+
+    <!-- The local planner solves for both arms. -->
+    <g transform="translate(706 145)">
+      <path d="M-32 31V4Q-32-9-17-9h34Q32-9 32 4v27" fill="#719095"/>
+      <use xlink:href="#arm"/>
+      <use xlink:href="#arm" transform="scale(-1 1)"/>
+      <rect x="-24" y="-48" width="48" height="33" rx="12" fill="#36585f"/>
+      <rect x="-17" y="-40" width="34" height="12" rx="6" fill="#102e32"/>
+      <circle cx="-10" cy="-34" r="3" fill="#91e5cf"/>
+      <circle cx="10" cy="-34" r="3" fill="#91e5cf"/>
+      <path d="M-20 3h40l-4 27h-32z" fill="#36585f"/>
+      <path d="M-79 64Q-56 22-21 63M79 64Q56 22 21 63" stroke="#007366"
+            stroke-width="3" stroke-dasharray="5 5" fill="none"/>
+      <g fill="#fff" stroke="#007366" stroke-width="3">
+        <circle cx="-21" cy="63" r="5"/><circle cx="21" cy="63" r="5"/>
+      </g>
+      <use xlink:href="#cube" transform="translate(-79 63) scale(.63)" color="#29b3cb"/>
+      <use xlink:href="#cube" transform="translate(79 63) scale(.63)" color="#fc783d"/>
+    </g>
+    <use xlink:href="#arrow" x="841" y="152"/>
+
+    <!-- Physical bin order on the table is left, center, right. -->
+    <g transform="translate(976 152)">
+      <use xlink:href="#tray" x="-98" y="-37" color="#56ad77"/>
+      <use xlink:href="#tray" transform="translate(-34 -29) scale(1.133 1)" color="#418fc4"/>
+      <use xlink:href="#tray" x="38" y="-37" color="#d58a59"/>
+      <use xlink:href="#cube" transform="translate(-68 0) scale(.82)" color="#995fdb"/>
+      <use xlink:href="#cube" transform="translate(-14 8) scale(.82)" color="#29b3cb"/>
+      <use xlink:href="#cube" transform="translate(14 8) scale(.82)" color="#ffcc23"/>
+      <use xlink:href="#cube" transform="translate(68 0) scale(.82)" color="#fc783d"/>
+      <circle cx="85" cy="-40" r="20" fill="#007366" stroke="#e7f3ef" stroke-width="4"/>
+      <path d="M77-40l6 6 10-12" stroke="#fff" stroke-width="4" stroke-linecap="round"
+            stroke-linejoin="round" fill="none"/>
+    </g>
+
+    <g font-size="23">
+      <text x="144" y="264">One frame + rule</text>
+      <text x="414" y="264" font-size="27" font-family="Menlo, Consolas, monospace" font-weight="bold">13|2|4</text>
+      <text x="706" y="264">Dual-arm plan</text>
+      <text x="976" y="264">Execute &amp; verify</text>
+    </g>
+
+    <g stroke="#007366" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M48 298v14q0 17 17 17h92m246 0h92q17 0 17-17v-14" opacity=".5"/>
+      <path d="M1068 298v14q0 17-17 17h-27m-368 0h-27q-17 0-17-17v-14"/>
+      <path d="M604 306l8-9 8 9"/>
+    </g>
+    <g fill="#007366" font-weight="bold" font-size="22">
+      <text x="280" y="336">One cloud request</text>
+      <text x="840" y="336">One optional local RGB retry</text>
+    </g>
+  </g>
+</svg>

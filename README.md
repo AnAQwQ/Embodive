@@ -1,90 +1,150 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/Embodive-dark.svg">
-    <img src="brand/Embodive-bod.svg" alt="Embodive" width="400">
-  </picture>
-</h1>
+<p align="center">
+  <img src="brand/banner.png" width="100%" alt="Embodive — From language to dual-arm manipulation. Concept illustration of a robot sorting blocks.">
+</p>
+
+<p align="center">
+  <strong>OpenAI Skydive groups blocks by instruction. Embodive sorts them in Isaac Sim.</strong><br>
+  An independent framework for visual reasoning and dual-arm manipulation with the AgiBot G1.
+</p>
 
 <p align="center">
   <a href="https://github.com/AnAQwQ/Embodive/actions/workflows/verify.yml"><img src="https://github.com/AnAQwQ/Embodive/actions/workflows/verify.yml/badge.svg?branch=main" alt="Repository checks"></a>
-  <a href="docs/PROTOCOL.md#g1-physics"><img src="brand/linux.svg" alt="Linux · Simulation"></a>
-  <a href="docs/PROTOCOL.md#portable-evidence"><img src="brand/windows.svg" alt="Windows · Replay"></a>
-  <a href="requirements-verify.txt"><img src="brand/python.svg" alt="Python 3.11+"></a>
   <a href="docs/PROTOCOL.md"><img src="brand/isaac.svg" alt="Isaac Sim 6.2 and 5.1"></a>
+  <a href="#quickstart"><img src="brand/python.svg" alt="Python 3.11+"></a>
+  &nbsp; <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
-  <strong>English</strong> &nbsp; <a href="README.zh-CN.md"><kbd> 简体中文 </kbd></a>
-</p>
-
-<p align="center">
-  <strong>Embodive is an independent robot control framework for OpenAI Skydive.</strong><br>
-  Skydive reads the scene. Embodive plans, executes and verifies each grasp in simulation.
-</p>
-
-<p align="center">
+  <a href="#same-scene-different-instructions">Overview</a> &nbsp;·&nbsp;
+  <a href="#method">Method</a> &nbsp;·&nbsp;
   <a href="#demos">Demos</a> &nbsp;·&nbsp;
-  <a href="#timing">Timing</a> &nbsp;·&nbsp;
+  <a href="#experiments">Experiments</a> &nbsp;·&nbsp;
   <a href="#quickstart">Quickstart</a> &nbsp;·&nbsp;
-  <a href="docs/PROTOCOL.md">Reproduction</a> &nbsp;·&nbsp;
-  <a href="docs/RECOVERY.md">Grasp recovery</a>
+  <a href="docs/PROTOCOL.md">Reproduction</a>
 </p>
 
 <p align="center">
-  <a href="media/g1_sort.mp4"><img src="media/g1-preview.gif" width="100%" alt="AgiBot G1 sorting blocks, shown from the side and above"></a>
-  <br><sub>AgiBot G1-OmniPicker &nbsp; / &nbsp; Isaac Sim 6.2 &nbsp; / &nbsp; 240 Hz PhysX &nbsp; / &nbsp; <a href="media/g1_sort.mp4">2× overview</a> &nbsp; · &nbsp; <a href="media/g1_head.mp4">1× head &amp; wrist replay</a></sub>
+  <a href="media/g1_sort.mp4"><img src="media/g1-preview.gif" width="100%" alt="AgiBot G1 sorting four blocks into three bins, seen from the side and above"></a>
+  <br><sub>G1-OmniPicker &nbsp; · &nbsp; Isaac Sim 6.2 &nbsp; · &nbsp; 240 Hz PhysX &nbsp; · &nbsp; <a href="media/g1_sort.mp4">2×&nbsp;overview</a> &nbsp; · &nbsp; <a href="media/g1_head.mp4">1× head and wrist replay</a></sub>
 </p>
+
+<table>
+  <tr>
+    <td width="300" align="center" valign="top"><img src="brand/icons/vision.svg" width="42" alt=""><br><strong>Visual reasoning</strong><br>One frame, two sorting rules</td>
+    <td width="300" align="center" valign="top"><img src="brand/icons/manipulation.svg" width="42" alt=""><br><strong>Dual-arm control</strong><br>Plan and check contact</td>
+    <td width="300" align="center" valign="top"><img src="brand/icons/recovery.svg" width="42" alt=""><br><strong>Grasp recovery</strong><br>Replan after a miss</td>
+  </tr>
+</table>
+
+## Same scene, different instructions
+
+**Which block goes with yellow?** We sent Skydive the same [unnumbered image](media/g1_input.jpg) twice. Rule A paired yellow with teal. Rule B paired it with purple. In each run, orange went right and the remaining block went left.
+
+[![One external RGB image and two final views. The center bin holds teal and yellow in A, purple and yellow in B.](media/figures/instruction-comparison.png)](media/cloud_g1.mp4)
+
+**Figure 1.** Skydive changed its first reply from `13|2|4` to `23|1|4`. Embodive ran each assignment in a fresh simulation. **All four blocks landed correctly in each run**, and both arms returned home.
+
+[Watch both runs at 3×](media/cloud_g1.mp4) · [Reply A](evidence/live_g1_color_a/summary.json) · [Outcome A](evidence/exec_g1_color_a/summary.json) · [Reply B](evidence/live_g1_color_b/summary.json) · [Outcome B](evidence/exec_g1_color_b/summary.json)
+
+## Method
+
+![Observation, one Skydive request, local dual-arm planning and physics verification. An optional retry uses a fresh local view.](media/figures/system-overview.svg)
+
+**Figure 2.** Skydive returns a grouping. Embodive generates every joint command locally.
+
+1. **Read the reply.** Number the blocks from left to right. The three groups correspond to **center, left and right**. In `13|2|4`, blocks 1 and 3 share the center bin.
+2. **Plan the grasps.** Check that every block appears exactly once. Map visual positions to object IDs (`24|3|1` for A), then solve for both arms using the calibrated scene.
+3. **Execute and score.** Check both fingers for contact before moving the block to its bin. The simulator scores lift, contact above the bin, stable placement and the return of both arms.
+
+[Agent interface](embodive/agent_api.py) · [Motion planner](experiments/g1/g1_bins.py) · [Recovery controller](experiments/g1/g1_recover.py) · [Physics checks](experiments/g1/g1_bins_sim.py)
 
 ## Demos
 
-| [![G1 head, wrist and external views](media/g1_head.jpg)](media/g1_head.mp4) | [![Fixed and corrected placement](media/g1_offset.jpg)](media/g1_offset.mp4) | [![X5 head image and gripper feedback](media/x5_pickup.jpg)](media/x5_pickup.mp4) |
+<table>
+  <tr>
+    <td width="33.33%" valign="top">
+      <a href="media/g1_head.mp4"><img src="media/figures/g1_head.jpg" width="100%" alt="G1 carrying the purple block"><br><strong>G1 · Four picks</strong></a><br>
+      Follow the active wrist at 1× speed.
+    </td>
+    <td width="33.33%" valign="top">
+      <a href="media/g1_offset.mp4"><img src="media/figures/g1_offset.jpg" width="100%" alt="The yellow block stacked on teal versus resting on the bin floor"><br><strong>G1 · A 16 mm shift</strong></a><br>
+      Watch where the yellow block lands.
+    </td>
+    <td width="33.33%" valign="top">
+      <a href="media/x5_pickup.mp4"><img src="media/figures/x5_pickup.jpg" width="100%" alt="X5 tabletop with a power bank"><br><strong>X5 · Power bank</strong></a><br>
+      Four snapshots and 25 Hz arm feedback.
+    </td>
+  </tr>
+</table>
+
+The G1 videos reconstruct recorded poses. The decisions in Figure 1 used an external view. The X5 clip shows a separate development trial.
+
+## Experiments
+
+### Both plans lifted every block. Where did they land?
+
+In [scene 00](media/g1_offset.mp4), the fixed grasp left yellow stacked on teal. With a single RGB correction, yellow rested on the bin floor. Only the second placement passed.
+
+![Fixed grasps completed scenes 01 and 04. Single-frame correction completed all eight. Both methods lifted all 32 blocks.](media/figures/grasp-correction.svg)
+
+**Figure 3.** In eight paired layouts, both methods lifted **32/32 blocks**. Correcting the grasp position raised the number of complete tasks from **2/8 to 8/8**. [Per-scene records](evidence/offset_eval01/results.json)
+
+### Can a fresh view rescue a missed grasp?
+
+![After a miss the arm returns home. A fresh view leads to a successful right-arm retry and a rejected left-arm path.](media/figures/recovery.svg)
+
+**Figure 4.** Repeating the original motion completed **0/2 tasks**. One local replan completed **1/2** without another cloud request. The right arm lifted orange **121 mm**. On the left, no tested path met the joint constraints.
+
+[Right arm · recovery](evidence/recovery_eval1/retry1.mp4) · [Left arm · rejected path](evidence/recovery_eval1/retry0.mp4) · [Paired trials](docs/RECOVERY.md)
+
+### Native G1 head camera
+
+In a separate test, Skydive received the same [native RTX frame](evidence/g1_head01/run03/head.png) with two rules. **Both first replies were correct**. Across two fresh physics scenes, **8/8 blocks** landed correctly. [Camera setup and evidence](experiments/head_camera/)
+
+<details>
+<summary><strong>Timing · Skydive replies, local execution and simulation time</strong></summary>
+
+| Clock | What it measures | Result |
 | :--- | :--- | :--- |
-| [**G1 · Four picks**](media/g1_head.mp4) · 57 s<br>Follow the active wrist and both grippers at 1× simulation speed. | [**G1 · A 16 mm shift**](media/g1_offset.mp4) · 18 s<br>Both grasps lift yellow. One leaves it stacked on teal. | [**X5 · Power bank**](media/x5_pickup.mp4) · 14 s<br>Four head snapshots and 25 Hz arm feedback from a development trial. |
+| Skydive · Figure 1 | First RGB write to complete reply, including transport | A **2.340 s** · B **3.596 s** |
+| Local host · four repeats | Saved decision through planning, simulation, scoring, replay export and exit | Median **33.544 s** · range 31.666–42.994 s |
+| Simulation · each repeat | 13,758 steps at 240 Hz, with poses logged at 30 Hz | **57.325 s** |
 
-These G1 videos reconstruct recorded poses. The original decisions used an [external image](media/g1_input.jpg). See the separate [native RTX head-camera trial](experiments/head_camera/). [Compare two instructions](media/cloud_g1.mp4) · [Watch a missed grasp recover](evidence/recovery_eval1/retry1.mp4)
+All 16 placements passed and both arms returned home each time. We collected the two replies before execution. These clocks do not measure continuous camera-to-completion latency.
 
-## How it works
+[Timing protocol](docs/TIMING.md) · [Four saved runs](evidence/g1_timed01/results.json)
 
-Give Skydive one unnumbered image and a rule such as *put teal and yellow together, purple on the left and orange on the right*. Its entire reply for that scene was `13|2|4`.
+</details>
 
-| Stage | What happens |
-| :--- | :--- |
-| **Decide** | Skydive groups the blocks by their positions from left to right. Each group maps to a bin in the order **center, left, right**. |
-| **Plan** | Embodive checks that every block appears once, maps positions to object IDs and solves for both arms in the calibrated scene. |
-| **Act** | The local controller checks for contact on both fingers before carrying a block. The recovery controller can return home, read a new RGB frame and replan once. |
-| **Verify** | The simulator scores lift, contact over the bin, stable placement after release and the return of both arms. |
+<details>
+<summary><strong>ARX X5 · RoboDojo General Pickup</strong></summary>
 
-[Agent interface](embodive/agent_api.py) · [Motion planning](experiments/g1/g1_bins.py) · [Grasp recovery](experiments/g1/g1_recover.py) · [Physical scoring](experiments/g1/g1_bins_sim.py)
+X5 uses a different robot and a lift threshold. These trials do not measure G1 sorting performance.
 
-The recorded Skydive sessions used [Freefall](https://github.com/colonelpanic8/freefall), an unofficial client. Embodive generated all joint commands locally. [Camera setup](docs/PROTOCOL.md#camera-path)
+| Configuration | Lifts passed | Conditions |
+| :--- | ---: | :--- |
+| [Local CPU detector](evidence/x5_reference01/results.json) | **4/6** | Head camera, six trials |
+| [Concurrent GPU inference](evidence/validation_a/results.json) | **0/3** | Three different layouts |
 
-## Timing
+A separate [development retest](evidence/revision_a/results.json) passed 1/2. The [protocol audit](docs/MATCHING.md) explains why these results cannot be paired with the published Skydive-RUA scores.
 
-**33.544 s median on the host** for a four-block G1 task, from launching the planner with a saved decision through simulator exit. Four repeats finished in 31.666–42.994 s. All 16 blocks landed correctly and both arms returned home each time.
-
-| Clock | Measured interval | Result |
-| :--- | :--- | :--- |
-| Skydive · two original requests | First RGB write to first complete reply, including transport | **2.340 s** for A · **3.596 s** for B |
-| Local execution · four fresh runs | Planning and IK, Kit startup, physics, scoring, replay export and exit | **33.544 s** median |
-| Simulation · each run | 13,758 steps at **240 Hz**, drive targets sampled during motion | **57.325 s** simulated · **30 Hz** pose recording |
-
-The two replies were collected before execution. We have no continuous camera-to-completion measurement. [Per-run timings, X5 and reproduction](docs/TIMING.md) · [Raw G1 repeats](evidence/g1_timed01/results.json)
+</details>
 
 ## Quickstart
 
-From the repository root, replay the recorded decisions with Python 3.11 or later. No account, GPU or simulator is required.
+Replay the recorded decisions from the repository root with Python 3.11+. No account, GPU or simulator is required.
 
 ```sh
 python -m pip install Pillow
 python -m embodive replay
 ```
 
-The first example maps `13|2|4` to the physical block IDs `24|3|1`. For the interactive sorting demo, run `python -m embodive serve --port 18775` and open [localhost:18775](http://127.0.0.1:18775/).
+Look for `g1_color_a` → `24|3|1` and `g1_color_b` → `34|2|1` under `recorded_handoffs`. To try sorting by hand, run `python -m embodive serve --port 18775` and open [the local demo](http://127.0.0.1:18775/).
 
 <details>
-<summary><strong>Verify the archived runs</strong></summary>
+<summary><strong>Verify the archive or run new physics trials</strong></summary>
 
-Use a separate Python 3.13 environment for the pinned dependencies.
+For the archived records, use a separate Python 3.13 environment with the [pinned dependencies](requirements-verify.txt).
 
 ```sh
 python -m pip install -r requirements-verify.txt
@@ -93,29 +153,20 @@ python -m embodive verify
 python -m embodive timing
 ```
 
-These checks read the archived records. To run new physics trials, follow the [Linux setup](docs/PROTOCOL.md#g1-physics). Simulator assets, model weights and credentials are excluded.
+These commands check saved records. For new physics runs, follow the [Linux simulator setup](docs/PROTOCOL.md#g1-physics). Licensed simulator assets, model weights and credentials are excluded.
 
 </details>
+
+## Limitations
+
+All trials ran in simulation. The G1 task uses four blocks on a calibrated table. The two rules share one layout and reuse known motion patterns, so they cannot establish performance on unfamiliar scenes. No physical robot received commands.
 
 ## Repository guide
 
 [**Framework**](embodive/) · [**G1**](experiments/g1/) · [**RoboDojo**](experiments/x5/) · [**Skydive**](experiments/cloud/) · [**Tests**](tests/) · [**Tools**](tools/)
 
-Start with the [agent interface](embodive/agent_api.py). See the [experiment map](experiments/README.md) for the scripts and recorded evidence, or the [contributing guide](docs/CONTRIBUTING.md) for project conventions. Run `python -m embodive --help` for all commands.
+[Experiment map](experiments/README.md) · [Recorded data](evidence/) · [Experiment log in Chinese](docs/EXPERIMENTS.zh-CN.md) · [Contributing](docs/CONTRIBUTING.md) · `python -m embodive --help`
 
-## Experiments
+### Acknowledgements
 
-**Same image, different instructions.** Switch yellow’s partner from teal to purple and the first reply changes from `13|2|4` to `23|1|4`. In two fresh G1 simulations, all eight blocks reached their assigned bins. [Compare the runs](media/cloud_g1.mp4) · [First reply A](evidence/live_g1_color_a/summary.json) · [First reply B](evidence/live_g1_color_b/summary.json)
-
-**What if the grasp is out of date?** On two new layouts, repeating the original motion completed **0/2** tasks. Replanning from a fresh view completed **1/2**. The right arm recovered the orange block and lifted it 121 mm. On the left, the planner rejected the new path. [Watch the recovery](evidence/recovery_eval1/retry1.mp4) · [Inspect both trials](docs/RECOVERY.md)
-
-| Test | Outcome | Scope |
-| :--- | :--- | :--- |
-| [G1 native head RGB](experiments/head_camera/) | **2/2** first replies correct · **8/8** placed | One [RTX frame](evidence/g1_head01/run03/head.png), two instructions, separate physics resets. |
-| [G1 position correction](evidence/offset_eval01/results.json) | **2/8 → 8/8** complete | Fixed grasps vs. single-frame correction. Both picked 32/32 blocks. The difference was final placement. |
-| [RoboDojo General Pickup](evidence/x5_reference01/results.json) | **4/6** lifted | ARX X5, head camera and a local detector on CPU. |
-| [X5 with concurrent GPU inference](evidence/validation_a/results.json) | **0/3** lifted | Three different layouts. The separate [development retest](evidence/revision_a/results.json) passed 1/2. |
-
-The G1 experiments use a custom table with four colored blocks. The X5 benchmark uses a different robot and task. The [RoboDojo archive audit](docs/MATCHING.md) explains why the published X5 scores cannot be paired with Skydive-RUA.
-
-[Full protocol](docs/PROTOCOL.md) · [Experiment log in Chinese](docs/EXPERIMENTS.zh-CN.md) · [Recorded data](evidence/)
+The archived Skydive sessions used [Freefall](https://github.com/colonelpanic8/freefall), an unofficial client. See the [integration notes](docs/PROTOCOL.md#model-and-action-boundaries) for details. The [cover illustration](brand/social-preview.png) is AI-generated concept art.
