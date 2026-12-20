@@ -144,6 +144,10 @@ G1 视频根据记录的仿真位姿重建。图 1 的分组决策使用外部�
 
 视频使用官方 Isaac RGB-D approach 采集的真实帧。局部候选只有 **14 像素**、置信度为 **0.62**，因此在发送给后端之前就被观测门置为 `HOLD`。追踪记录显示 **0 次后端调用、0 个关节块、0 条真机指令**。这是框架安全边界演示，不是 Skydive 性能或任务成功率结果。
 
+作为独立的物理回归，官方 G1 夹取基准在 **5/5 次开环 GPU 运行**中通过，覆盖标准物体、两组宽度/质量、+2 mm 偏移、−3 mm 偏移以及一次重复。最小保持抬升高度为 **142.501–142.827 mm**。[回归数据](results/r32_physics_sweep_summary.json)
+
+这项回归只核对仿真器和脚本夹取的物理裕量，不测视觉策略、Skydive、云端延迟或真机。
+
 参见[操作者架构](docs/OPERATOR_ARCHITECTURE.zh-CN.md)、[框架架构](docs/ARCHITECTURE.zh-CN.md)、[R32 研究记录](research/R32.md)和[实验目录](experiments/README.md)。
 
 ## 快速上手

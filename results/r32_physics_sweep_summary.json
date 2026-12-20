@@ -1,0 +1,69 @@
+{
+  "run_tag": "embodive_r32_physics_sweep_20261220_1017",
+  "backend": "Isaac Sim 6.2 PhysX TGS GPU requested",
+  "purpose": "open-loop physical regression for the official G1 grasp fixture after control-plane changes",
+  "runs": [
+    {
+      "name": "grasp",
+      "width_mm": 34.0,
+      "mass_g": 45.0,
+      "offset_mm": 0.0,
+      "max_lift_mm": 143.833,
+      "minimum_held_lift_mm": 142.71,
+      "elapsed_s": 36.703,
+      "passed": true
+    },
+    {
+      "name": "variant0",
+      "width_mm": 25.0,
+      "mass_g": 30.0,
+      "offset_mm": 0.0,
+      "max_lift_mm": 143.594,
+      "minimum_held_lift_mm": 142.501,
+      "elapsed_s": 35.778,
+      "passed": true
+    },
+    {
+      "name": "variant1",
+      "width_mm": 44.0,
+      "mass_g": 75.0,
+      "offset_mm": 2.0,
+      "max_lift_mm": 143.731,
+      "minimum_held_lift_mm": 142.594,
+      "elapsed_s": 38.188,
+      "passed": true
+    },
+    {
+      "name": "variant2",
+      "width_mm": 34.0,
+      "mass_g": 45.0,
+      "offset_mm": -3.0,
+      "max_lift_mm": 143.934,
+      "minimum_held_lift_mm": 142.827,
+      "elapsed_s": 36.074,
+      "passed": true
+    },
+    {
+      "name": "variant3",
+      "width_mm": 34.0,
+      "mass_g": 45.0,
+      "offset_mm": 0.0,
+      "max_lift_mm": 143.833,
+      "minimum_held_lift_mm": 142.71,
+      "elapsed_s": 35.878,
+      "passed": true
+    }
+  ],
+  "aggregate": {
+    "passed": 5,
+    "total": 5,
+    "pass_rate": 1.0,
+    "min_minimum_held_lift_mm": 142.501,
+    "max_minimum_held_lift_mm": 142.827,
+    "min_max_lift_mm": 143.594,
+    "max_max_lift_mm": 143.934
+  },
+  "official_skydive": false,
+  "physical_robot_commands": 0,
+  "claim_boundary": "open-loop physics regression only; no visual policy, Skydive call, cloud latency or physical-robot claim"
+}

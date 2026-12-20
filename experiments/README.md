@@ -27,6 +27,7 @@ keeps its script, JSON result and research note separate.
 | R32-A | `embodive/lease_authority.py` + `tests/test_lease_authority.py` | pre-request observation gate plus post-response lease gate | weak candidate blocked before provider lease; nominal short lease and stale/hypothesis holds audited |
 | R32-A2 | `r32_preflight_gate_audit.py` | official RGB-D → pre-request observation gate | weak candidate dispatches zero provider calls; nominal candidate is permitted |
 | R32-D | `tools/media/r32_gate_movie.py` | official RGB-D candidate → observation gate → HOLD visualization | 12-second reproducible safety-boundary demo; no provider, IK or robot command |
+| R32-F | `G1-GenieSim/run_isaac.py --modes grasp --gpu --sweep` | official G1 open-loop physics regression across width, mass and offset variants | 5/5 passed; minimum held lift 142.501–142.827 mm; no provider or robot command |
 
 Isaac runs belong under `G1-GenieSim/results/<run-tag>`. Contract-only JSON
 belongs under `g1_v24/next/results`. A result is not a visual closed-loop claim

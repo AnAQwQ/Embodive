@@ -33,7 +33,17 @@
       "physical_robot_commands": 0
     },
     "published_artifact": "media/r32_gate_demo.mp4",
-    "published_artifact_duration_s": 12.0
+    "published_artifact_duration_s": 12.0,
+    "physics_sweep": {
+      "passed": 5,
+      "total": 5,
+      "pass_rate": 1.0,
+      "min_minimum_held_lift_mm": 142.501,
+      "max_minimum_held_lift_mm": 142.827,
+      "min_max_lift_mm": 143.594,
+      "max_max_lift_mm": 143.934,
+      "run_tag": "embodive_r32_physics_sweep_20261220_1017"
+    }
   },
   "claim_boundary": "framework and sensor-boundary evidence only; no Skydive performance, visual closed-loop task success, cloud latency guarantee or physical G1 result"
 }

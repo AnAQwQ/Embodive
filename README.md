@@ -148,6 +148,14 @@ held it before provider dispatch. The trace records **0 provider calls, 0 joint
 chunks and 0 physical robot commands**. It is a framework safety demonstration,
 not a Skydive performance or task-success result.
 
+As a separate physics regression, the official G1 fixture completed **5/5
+open-loop GPU runs** across the nominal object, two width/mass settings, a
+2 mm offset, a −3 mm offset and one repeat. Minimum held lift ranged from
+**142.501 to 142.827 mm**. [Regression data](results/r32_physics_sweep_summary.json)
+
+This regression checks the simulator and scripted grasp envelope. It does not
+measure visual policy, Skydive, cloud latency or a physical robot.
+
 See the [operator architecture](docs/OPERATOR_ARCHITECTURE.md), [framework architecture](docs/ARCHITECTURE.md), [R32 research note](research/R32.md) and [experiment registry](experiments/README.md).
 
 ## Quickstart
