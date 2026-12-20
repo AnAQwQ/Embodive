@@ -1,14 +1,24 @@
-import pytest
+import unittest
+
 from embodive.control_envelope import JointEnvelope
 
+
 def env():
-    return JointEnvelope(("j1","j2"),(-1.,-2.),(1.,2.),(.1,.2),.5,1.0)
+    return JointEnvelope(("j1", "j2"), (-1.0, -2.0), (1.0, 2.0),
+                         (0.1, 0.2), 0.5, 1.0)
 
-def test_targets_are_clipped_and_chunk_is_bounded():
-    e=env(); rows=e.interpolate({"j1":0.,"j2":0.},{"j1":2.,"j2":-3.},12)
-    assert len(rows)==12
-    assert rows[-1]["j1"] <= .1 and rows[-1]["j2"] >= -.2
 
-def test_joint_set_and_horizon_are_strict():
-    with pytest.raises(ValueError): env().interpolate({"j1":0.},{"j1":0.,"j2":0.})
-    with pytest.raises(ValueError): env().interpolate({"j1":0.,"j2":0.},{"j1":0.,"j2":0.},13)
+class ControlEnvelopeTests(unittest.TestCase):
+    def test_targets_are_clipped_and_chunk_is_bounded(self):
+        rows = env().interpolate({"j1": 0.0, "j2": 0.0},
+                                 {"j1": 2.0, "j2": -3.0}, 12)
+        self.assertEqual(len(rows), 12)
+        self.assertLessEqual(rows[-1]["j1"], 0.1)
+        self.assertGreaterEqual(rows[-1]["j2"], -0.2)
+
+    def test_joint_set_and_horizon_are_strict(self):
+        with self.assertRaises(ValueError):
+            env().interpolate({"j1": 0.0}, {"j1": 0.0, "j2": 0.0})
+        with self.assertRaises(ValueError):
+            env().interpolate({"j1": 0.0, "j2": 0.0},
+                              {"j1": 0.0, "j2": 0.0}, 13)
