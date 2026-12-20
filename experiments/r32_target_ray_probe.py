@@ -35,7 +35,7 @@ def main() -> dict:
     u, v = selected["centroid_px"]
     col, row = int(round(u)), int(round(v))
     raw_depth = float(rgbd_depth[row, col])
-    finite_depth = rgbd_depth[np.isfinite(rgbd_depth)]
+    finite_depth = rgbd_depth[np.isfinite(rgbd_depth) & (rgbd_depth > 1e-8)]
     if not finite_depth.size or raw_depth <= 0:
         raise RuntimeError("current RGB-D depth is invalid")
     lut = build_fisheye_ray_lut(

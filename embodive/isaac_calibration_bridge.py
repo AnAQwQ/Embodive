@@ -63,7 +63,9 @@ def build_local_render_calibration(*, camera_path: str, base_path: str,
     depth_array = np.asarray(depth)
     if image.ndim < 2 or depth_array.ndim != 2 or tuple(image.shape[:2]) != tuple(depth_array.shape):
         raise IsaacCalibrationError("RGB/depth dimensions differ or sensor missing")
-    finite_fraction = float(np.isfinite(depth_array).mean())
+    # Replicator distance annotators encode infinity as zero. Count only
+    # positive finite samples as usable depth.
+    finite_fraction = float((np.isfinite(depth_array) & (depth_array > 1e-8)).mean())
     if finite_fraction < float(min_depth_fraction):
         raise IsaacCalibrationError("depth contains too few finite samples")
     resolution = params.get("renderProductResolution")

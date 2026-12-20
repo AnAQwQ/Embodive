@@ -229,14 +229,15 @@ def main():
         pointcloud_data is not None and pointcloud_data.size > 0
         and pointcloud_data.ndim >= 2 and pointcloud_data.shape[-1] >= 3
     )
-    plane_fraction = float(np.isfinite(dep_plane).mean())
-    camera_fraction = float(np.isfinite(dep_camera).mean())
+    plane_fraction = float((np.isfinite(dep_plane) & (dep_plane > 1e-8)).mean())
+    camera_fraction = float((np.isfinite(dep_camera) & (dep_camera > 1e-8)).mean())
     if plane_fraction >= 0.01 or camera_fraction < plane_fraction:
         dep, depth_source = dep_plane, 'distance_to_image_plane'
     else:
         dep, depth_source = dep_camera, 'distance_to_camera'
     print('RENDER_SHAPES', list(image.shape), list(dep.shape), flush=True)
-    depth_finite_fraction = float(np.isfinite(dep).mean())
+    depth_finite_fraction = float((np.isfinite(dep) & (dep > 1e-8)).mean())
+    depth_zero_or_near_zero_fraction = float((np.isfinite(dep) & (dep <= 1e-8)).mean())
     rgb_visible_fraction = float(np.any(image[..., :3] > 0, axis=-1).mean())
     rgb_signal = image[..., :3].astype(np.float32)
     rgb_signal_min = float(rgb_signal.min())
@@ -252,6 +253,7 @@ def main():
              'depth_plane_finite_fraction':plane_fraction,
              'depth_camera_finite_fraction':camera_fraction,
              'depth_finite_fraction':depth_finite_fraction,
+             'depth_zero_or_near_zero_fraction': depth_zero_or_near_zero_fraction,
              'rgb_visible_fraction':rgb_visible_fraction,
              'rgb_signal_min':rgb_signal_min,'rgb_signal_max':rgb_signal_max,
              'rgb_signal_std':rgb_signal_std,'rgb_signal_range':rgb_signal_range,
@@ -313,6 +315,7 @@ def main():
              'depth_plane_finite_fraction':plane_fraction,
              'depth_camera_finite_fraction':camera_fraction,
              'depth_finite_fraction':depth_finite_fraction,
+             'depth_zero_or_near_zero_fraction': depth_zero_or_near_zero_fraction,
              'rgb_visible_fraction':rgb_visible_fraction,
              'rgb_signal_min':rgb_signal_min,'rgb_signal_max':rgb_signal_max,
              'rgb_signal_std':rgb_signal_std,'rgb_signal_range':rgb_signal_range,
@@ -349,6 +352,7 @@ def main():
          'rgb_sha256':hashlib.sha256(image.tobytes()).hexdigest(),
          'depth_sha256':hashlib.sha256(dep.tobytes()).hexdigest(),
          'depth_finite_fraction':depth_finite_fraction,
+         'depth_zero_or_near_zero_fraction': depth_zero_or_near_zero_fraction,
          'rgb_visible_fraction':rgb_visible_fraction,
          'depth_source': depth_source,
          'depth_plane_finite_fraction': plane_fraction,

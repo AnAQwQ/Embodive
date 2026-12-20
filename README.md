@@ -134,7 +134,7 @@ A separate [development retest](evidence/revision_a/results.json) passed 1/2. Th
 
 The visual model proposes intent. Embodive keeps the remote-control authority local. `ObservationAuthority` checks freshness, target quality and view validity before a provider request. `LeaseAuthority` repeats the checks after a response, then issues only a short semantic lease. The G1 adapter resolves state-bound camera kinematics, solves local IK and bounds an interruptible joint chunk. A provider never returns joints, torques or simulator truth.
 
-The current R32 record contains **96 test cases in the archived server mirror**. It includes request-bound RGB-D media, an isolated stdlib pixel provider, replay and truth-injection rejection, dynamic calibration seams, a history-free current-frame backend, and a target-quality gate. The current checkout passes **238/238 local tests**. The older server mirror's system Python lacked SciPy and OpenCV, so I created an isolated `.verifyenv` with the locked verification dependencies and reran its complete suite at **118/118**. That receipt is kept separate from the current checkout. An official wrist capture after a scripted approach still failed to show a task target, and the official head camera produced invalid depth. Those are retained as negative sensor evidence. The ten-hypothesis G1 plan gate therefore held before producing any joint chunk.
+The current R32 record contains **96 test cases in the archived server mirror**. It includes request-bound RGB-D media, an isolated stdlib pixel provider, replay and truth-injection rejection, dynamic calibration seams, a history-free current-frame backend, and a target-quality gate. The current checkout passes **239/239 local tests**. The older server mirror's system Python lacked SciPy and OpenCV, so I created an isolated `.verifyenv` with the locked verification dependencies and reran its complete suite at **118/118**. That receipt is kept separate from the current checkout. An official wrist capture after a scripted approach still failed to show a task target, and the official head camera produced invalid depth. Those are retained as negative sensor evidence. The ten-hypothesis G1 plan gate therefore held before producing any joint chunk.
 
 The latest Isaac check made the head-camera boundary reproducible. Two independent clean cold starts reached the official G1 render product, but their RGB buffers were near-uniform and both returned an all-invalid depth stream. Embodive stopped at the local sensor gate with **0 provider calls** and **0 robot commands**. See the [R32-I3 machine-readable pair](results/r32_head_camera_repro.json). This is a renderer and safety-boundary result, not a task-success or Skydive performance claim.
 
@@ -181,7 +181,7 @@ a 52.2 mm scorer-only base-point discrepancy.
 
 The archived server mirror's isolated dependency [verification receipt](evidence/server_full_suite_verify_2026-12-20.json)
 records **118/118** unit tests on xy. It is separate from the current checkout's
-238/238 local suite.
+239/239 local suite.
 
 A fixed four-marker [same-frame pilot](evidence/r32_quad_calibration_v2/manifest.json)
 now screens the residual shape at 640 x 480. Four anonymous red components were

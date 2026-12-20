@@ -72,6 +72,13 @@ class IsaacCalibrationBridgeTests(unittest.TestCase):
                 params=self.params, camera_world=np.eye(4), base_world=np.eye(4),
                 rgb=self.rgb, depth=np.full((4, 6), np.inf), snapshot_id="snap:1")
 
+    def test_zero_depth_is_infinity_and_holds(self):
+        with self.assertRaisesRegex(IsaacCalibrationError, "too few finite"):
+            build_local_render_calibration(
+                camera_path="cam", base_path="base", camera_prim_metadata=self.meta,
+                params=self.params, camera_world=np.eye(4), base_world=np.eye(4),
+                rgb=self.rgb, depth=np.zeros((4, 6), dtype=np.float32), snapshot_id="snap:1")
+
 
 if __name__ == "__main__":
     unittest.main()

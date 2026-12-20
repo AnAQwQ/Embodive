@@ -46,7 +46,8 @@ def main() -> dict:
     # Keep the whole current frame.  A fixed lower-image mask would delete the
     # visible target in the Top_Camera render and would turn a detector prior
     # into an undocumented scene intervention.
-    mask = (rgb3[..., 0] - np.maximum(rgb3[..., 1], rgb3[..., 2]) >= 20) & np.isfinite(depth)
+    mask = ((rgb3[..., 0] - np.maximum(rgb3[..., 1], rgb3[..., 2]) >= 20)
+            & np.isfinite(depth) & (depth > 1e-8))
     component = largest_component(mask)
     if len(component) < 5:
         raise RuntimeError("RGB-D probe found no sufficiently large component")
