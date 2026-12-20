@@ -138,6 +138,8 @@ The current R32 record contains **87 server tests**. It includes request-bound R
 
 The latest Isaac check made the head-camera boundary reproducible. Two independent clean cold starts reached the official G1 render product, but their RGB buffers were near-uniform and both returned an all-invalid depth stream. Embodive stopped at the local sensor gate with **0 provider calls** and **0 robot commands**. See the [R32-I3 machine-readable pair](results/r32_head_camera_repro.json). This is a renderer and safety-boundary result, not a task-success or Skydive performance claim.
 
+We then kept the investigation vertical on the official `Top_Camera`. It produced contentful RGB and finite depth, but the official calibration helper found a `pinhole` versus `fisheyePolynomial` metadata mismatch and stopped before IK. The [R32-I4 receipt](results/r32_top_camera_calibration_diag.json) records this as the next engineering gate.
+
 ### Latest framework artifact
 
 [![R32 observation gate demo](media/figures/r32_gate_demo.jpg)](media/r32_gate_demo.mp4)

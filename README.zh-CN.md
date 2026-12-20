@@ -138,6 +138,8 @@ G1 视频根据记录的仿真位姿重建。图 1 的分组决策使用外部�
 
 最新的 R32-I3 做了两次独立冷启动。两次都成功到达官方 G1 渲染产品，但 RGB 缓冲接近纯色，深度有限值比例均为 0。Embodive 在本地传感器门停止，**0 次后端调用、0 条机器人指令**。详见 [机器可读回执](results/r32_head_camera_repro.json)。这是渲染与安全边界结果，不是任务成功率或 Skydive 性能结论。
 
+随后我们只沿着官方 `Top_Camera` 纵向推进。它已经产出有内容的 RGB 和有限深度，但官方标定助手发现 `pinhole` 与 `fisheyePolynomial` 元数据不一致，因此在 IK 前停止。下一道工程门记录在 [R32-I4 回执](results/r32_top_camera_calibration_diag.json) 中。
+
 ### 最新框架成果
 
 [![R32 观测门演示](media/figures/r32_gate_demo.jpg)](media/r32_gate_demo.mp4)

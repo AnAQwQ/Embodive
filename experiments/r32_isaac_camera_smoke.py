@@ -128,6 +128,17 @@ def main():
     print('CAMERAS', cams, flush=True)
     requested_camera = os.environ.get('EMBODIVE_CAMERA_PATH')
     camera = requested_camera if requested_camera in cams else next((p for p in cams if p.endswith('/Head_Camera')), cams[0])
+    camera_prim = sim.stage.GetPrimAtPath(camera)
+    def _prim_attr(name, default=None):
+        attr = camera_prim.GetAttribute(name)
+        value = attr.Get() if attr else None
+        return default if value is None else value
+    camera_prim_metadata = {
+        'lens_model': _prim_attr('omni:lensdistortion:model', 'pinhole'),
+        'projection': _prim_attr('projection', 'perspective'),
+        'camera_projection_type': _prim_attr('cameraProjectionType', 'pinhole'),
+        'applied_schemas': [str(x) for x in camera_prim.GetAppliedSchemas()],
+    }
     p=Path('results')/_camera_tag
     p.mkdir(parents=True,exist_ok=True)
     product=rep.create.render_product(camera,(320,240))
@@ -169,7 +180,8 @@ def main():
              'depth_finite_fraction':depth_finite_fraction,
              'rgb_visible_fraction':rgb_visible_fraction,
              'rgb_signal_min':rgb_signal_min,'rgb_signal_max':rgb_signal_max,
-             'rgb_signal_std':rgb_signal_std,'rgb_signal_range':rgb_signal_range}
+             'rgb_signal_std':rgb_signal_std,'rgb_signal_range':rgb_signal_range,
+             'camera_prim_metadata':camera_prim_metadata}
         np.save(p/'rgb.npy', image); np.save(p/'depth.npy', dep)
         (p/'summary.json').write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(out,indent=2), flush=True)
@@ -200,7 +212,8 @@ def main():
              'depth_finite_fraction':depth_finite_fraction,
              'rgb_visible_fraction':rgb_visible_fraction,
              'rgb_signal_min':rgb_signal_min,'rgb_signal_max':rgb_signal_max,
-             'rgb_signal_std':rgb_signal_std,'rgb_signal_range':rgb_signal_range}
+             'rgb_signal_std':rgb_signal_std,'rgb_signal_range':rgb_signal_range,
+             'camera_prim_metadata':camera_prim_metadata}
         np.save(p/'rgb.npy', image); np.save(p/'depth.npy', dep)
         (p/'calibration.json').write_text(json.dumps(calibration,indent=2),encoding='utf-8')
         (p/'summary.json').write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
@@ -231,7 +244,8 @@ def main():
          'rgb_signal_min': rgb_signal_min,
          'rgb_signal_max': rgb_signal_max,
          'rgb_signal_std': rgb_signal_std,
-         'rgb_signal_range': rgb_signal_range}
+         'rgb_signal_range': rgb_signal_range,
+         'camera_prim_metadata': camera_prim_metadata}
     np.save(p/'rgb.npy', image)
     np.save(p/'depth.npy', dep)
     (p/'calibration.json').write_text(json.dumps(calibration,indent=2), encoding='utf-8')

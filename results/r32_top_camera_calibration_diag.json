@@ -1,0 +1,27 @@
+{
+  "experiment": "R32-I4",
+  "purpose": "official G1 Top_Camera render and calibration boundary diagnostic",
+  "asset": "official G1-GenieSim stage",
+  "camera_path": "/G1/head_link2/Top_Camera",
+  "resolution": {
+    "width": 320,
+    "height": 240
+  },
+  "depth_source": "distance_to_image_plane",
+  "depth_plane_finite_fraction": 0.1552734375,
+  "depth_camera_finite_fraction": 0.1552734375,
+  "depth_finite_fraction": 0.1552734375,
+  "rgb_visible_fraction": 0.9702473958333333,
+  "rgb_signal_min": 0.0,
+  "rgb_signal_max": 242.0,
+  "rgb_signal_std": 59.39419937133789,
+  "rgb_signal_range": 242.0,
+  "calibration_available": false,
+  "calibration_reason": "unsupported lens model: pinhole",
+  "calibration_snapshot_id": "3240ceaa432b4292833d942395dc2556",
+  "provider_calls": 0,
+  "physical_robot_commands": 0,
+  "outcome": "calibration_boundary_negative",
+  "summary_sha256": "c7847517c4afc94e22f6c265bf6b6629297dbc98e4e31d60a9484525475f353b",
+  "claim_boundary": "render and calibration diagnostic only; no IK, Skydive, visual closed-loop, or task-success claim"
+}
