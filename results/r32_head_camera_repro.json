@@ -62,6 +62,36 @@
     "provider_calls": 0,
     "physical_robot_commands": 0,
     "claim_boundary": "sensor boundary only; no visual closed-loop, IK, Skydive, or task-success claim",
-    "rgb_signal_note": "rgb_visible_fraction is 1.0 in both receipts, but raw RGB signal is near-uniform. Treat it as an invalid/insufficient visual observation until scene content and depth are valid."
+    "rgb_signal_note": "rgb_visible_fraction is 1.0 in both receipts, but raw RGB signal is near-uniform. Treat it as an invalid/insufficient visual observation until scene content and depth are valid.",
+    "head_approach_follow_up": "same invalid depth boundary after official scripted approach phase"
+  },
+  "follow_up": {
+    "tag": "embodive_r32_head_approach_bridge_20261220_1701",
+    "camera": "/G1/head_link2/Head_Camera",
+    "phase": "approach",
+    "resolution": {
+      "width": 320,
+      "height": 240
+    },
+    "depth_source": "distance_to_camera",
+    "depth_plane_finite_fraction": 0.0,
+    "depth_camera_finite_fraction": 0.0,
+    "depth_finite_fraction": 0.0,
+    "rgb_visible_fraction": 1.0,
+    "rgb_signal_min": 214.0,
+    "rgb_signal_max": 225.0,
+    "rgb_signal_std": 0.5593262314796448,
+    "rgb_signal_range": 11.0,
+    "calibration_available": false,
+    "outcome": "sensor_boundary_negative",
+    "provider_calls": 0,
+    "physical_robot_commands": 0,
+    "summary_sha256": "b9a672b9fd73f7b5a42d4dcf9160f2fb01348f307803d4c94b3bd8bca649812d",
+    "camera_prim_metadata": {
+      "lens_model": "pinhole",
+      "projection": "perspective",
+      "camera_projection_type": "pinhole",
+      "applied_schemas": []
+    }
   }
 }
