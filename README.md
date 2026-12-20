@@ -140,7 +140,7 @@ The current R32 record contains **87 server tests**. It includes request-bound R
 
 [![R32 observation gate demo](media/figures/r32_gate_demo.jpg)](media/r32_gate_demo.mp4)
 
-[Watch the 12-second R32 safety-boundary demo](media/r32_gate_demo.mp4) · [machine-readable summary](results/r32_gate_demo.json)
+[Watch the 12-second R32 safety-boundary demo](media/r32_gate_demo.mp4) · [machine-readable summary](results/r32_gate_demo.json) · [progress snapshot](results/r32_progress_snapshot.json)
 
 This clip uses the official Isaac RGB-D frame from the approach capture. The local
 candidate was only **14 pixels** at confidence **0.62**, so the observation gate

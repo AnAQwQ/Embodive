@@ -140,7 +140,7 @@ G1 视频根据记录的仿真位姿重建。图 1 的分组决策使用外部�
 
 [![R32 观测门演示](media/figures/r32_gate_demo.jpg)](media/r32_gate_demo.mp4)
 
-[观看 12 秒 R32 安全边界演示](media/r32_gate_demo.mp4) · [机器可读摘要](results/r32_gate_demo.json)
+[观看 12 秒 R32 安全边界演示](media/r32_gate_demo.mp4) · [机器可读摘要](results/r32_gate_demo.json) · [阶段性数据快照](results/r32_progress_snapshot.json)
 
 视频使用官方 Isaac RGB-D approach 采集的真实帧。局部候选只有 **14 像素**、置信度为 **0.62**，因此在发送给后端之前就被观测门置为 `HOLD`。追踪记录显示 **0 次后端调用、0 个关节块、0 条真机指令**。这是框架安全边界演示，不是 Skydive 性能或任务成功率结果。
 

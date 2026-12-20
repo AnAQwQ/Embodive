@@ -1,0 +1,39 @@
+{
+  "generated_at_utc": "2026-12-20T10:03:00Z",
+  "baseline": {
+    "commit": "f4ed3263c22fff0c009539fbc292b58fc1dd4f31",
+    "description": "initial simulation bridge, archived cloud decisions and G1 action scheduling"
+  },
+  "current_milestone": {
+    "framework": "ObservationAuthority -> provider-neutral mailbox -> LeaseAuthority -> local replan -> G1 IK safety gate",
+    "server_pytest_passed": 87,
+    "local_unittest_passed": 221,
+    "official_native_g1_smoke": {
+      "max_lift_mm": 143.833,
+      "minimum_held_lift_mm": 142.71,
+      "elapsed_s": 46.237,
+      "official_skydive": false,
+      "physical_robot_commands": 0
+    },
+    "r32_preflight_gate": {
+      "weak_component_area_px": 14,
+      "weak_confidence": 0.62,
+      "weak_provider_dispatches": 0,
+      "weak_status": "HOLD",
+      "nominal_provider_dispatches": 1,
+      "physical_robot_commands": 0
+    },
+    "r32_pixel_and_ik_gate": {
+      "rgb_bytes_consumed": 307200,
+      "depth_bytes_consumed": 307200,
+      "media_replay_rejected": true,
+      "forbidden_sim_pose_rejected": true,
+      "orientation_hypotheses_held": 10,
+      "joint_chunks": 0,
+      "physical_robot_commands": 0
+    },
+    "published_artifact": "media/r32_gate_demo.mp4",
+    "published_artifact_duration_s": 12.0
+  },
+  "claim_boundary": "framework and sensor-boundary evidence only; no Skydive performance, visual closed-loop task success, cloud latency guarantee or physical G1 result"
+}
