@@ -21,6 +21,7 @@ The rendered target is scorer-only. Its USD path and placement are excluded from
 - `plan_checker.py` binds frame, lease, target and calibration identities and fails closed when independent collision evidence is absent.
 - `plan_checker.py` now has a separate `check_kinematic` boundary that reports `KINEMATIC_PASS` with `collision_status=UNKNOWN` only after finite joint, position, per-step delta, velocity, acceleration and stop-predicate checks.
 - `current_input_backend.py` provides a history-free local test backend. It selects only from the current provider view, changes its proposal when the current track changes, and is explicitly labelled `local_deterministic`. It is a contract test double, never Skydive evidence.
+- `r32_current_input_backend_audit.py` drives that adapter through the production mailbox contract. A late response from the older frame is discarded, the latest confirmed target becomes the proposal, and a tentative target is held. The trace records `backend_kind=local_deterministic`, `history_replay=false`, and zero robot commands.
 - `g1_ik_adapter.py` rejects non-finite, out-of-envelope and negative-residual solver output before any envelope operation. Regression coverage now includes NaN, infinity, range and negative-residual cases.
 - The RGB-D smoke records pointcloud availability and target-probe reasons. It does not use simulator truth to create a track or lease.
 
@@ -31,3 +32,5 @@ Every future Skydive attempt is appended to `evidence/r32_skydive_call_log.jsonl
 ## Acceptance boundary
 
 This run demonstrates a reproducible sensor boundary and a correct fail-closed geometry gate. It does not demonstrate target localization, an IK plan, a physical lift, or Skydive task competence. The next valid promotion requires a same-frame fisheye ray LUT or renderer pointcloud with a verification digest, then a current-input provider proposal through `LeaseAuthority`, an independent kinematic checker, and a separate PhysX task score.
+
+The R32-U2 result is archived at `evidence/r32_current_input_backend_audit/result.json` and is intentionally excluded from the visual and Skydive result claims.

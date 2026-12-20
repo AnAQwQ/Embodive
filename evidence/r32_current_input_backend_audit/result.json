@@ -1,0 +1,23 @@
+{
+  "audit": "r32_current_input_backend",
+  "claim_boundary": "mailbox/current-input protocol audit",
+  "dispatch_mode": "synthetic_current_view_replacement",
+  "pass": true,
+  "backend_kind": "local_deterministic",
+  "model": "current-input-selector",
+  "old_response_discarded": true,
+  "old_response_terminal_reason": "superseded_response",
+  "current_proposal_track": "track:current-b",
+  "tentative_target_held": true,
+  "same_track_hypothesis_followed_current_view": true,
+  "provider_truth_inputs": false,
+  "truth_injection_rejected": true,
+  "history_replay": false,
+  "lease_issued": 0,
+  "ik_calls": 0,
+  "physical_robot_commands": 0,
+  "trace_events": 7,
+  "trace_sha256": "f9693e64a7a9de7318449d3d4a8c693fdb16413c5a485f1fffabba9df9241b02",
+  "skydive_called": false,
+  "warning": "Contract audit only. local_deterministic is not Skydive quality or remote-latency evidence."
+}
