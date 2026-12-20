@@ -20,6 +20,7 @@ The rendered target is scorer-only. Its USD path and placement are excluded from
 - `vision_projection.py` rejects fisheye projection without a verified ray LUT and never falls back to pinhole.
 - `plan_checker.py` binds frame, lease, target and calibration identities and fails closed when independent collision evidence is absent.
 - `plan_checker.py` now has a separate `check_kinematic` boundary that reports `KINEMATIC_PASS` with `collision_status=UNKNOWN` only after finite joint, position, per-step delta, velocity, acceleration and stop-predicate checks.
+- `current_input_backend.py` provides a history-free local test backend. It selects only from the current provider view, changes its proposal when the current track changes, and is explicitly labelled `local_deterministic`. It is a contract test double, never Skydive evidence.
 - `g1_ik_adapter.py` rejects non-finite, out-of-envelope and negative-residual solver output before any envelope operation. Regression coverage now includes NaN, infinity, range and negative-residual cases.
 - The RGB-D smoke records pointcloud availability and target-probe reasons. It does not use simulator truth to create a track or lease.
 
