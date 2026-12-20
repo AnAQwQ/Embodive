@@ -42,6 +42,12 @@ class IsaacCalibrationBridgeTests(unittest.TestCase):
         self.assertEqual(record["model"], "fisheye_polynomial")
         self.assertEqual(record["projection_model"], "fisheyePolynomial")
         self.assertEqual(record["depth_finite_fraction"], 1.0)
+        self.assertEqual(record["depth_scale_m"], 1.0)
+        self.assertEqual(record["meters_per_scene_unit"], 1.0)
+        self.assertEqual(record["depth_encoding"], "float32_scene_units")
+        self.assertEqual(record["depth_unit_source"], "isaac_annotator_scene_units")
+        self.assertEqual(record["depth_annotator"], "unknown")
+        self.assertEqual(record["depth_dtype"], "float32")
 
     def test_unknown_pairing_holds(self):
         params = dict(self.params, cameraModel="mystery")

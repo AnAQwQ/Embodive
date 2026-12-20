@@ -1,0 +1,76 @@
+{
+  "run_tag": "r32_top_target_640_unitfix_v4",
+  "claim_boundary": "unit-bound sensor/projection/diagnostic only",
+  "files": {
+    "embodive/isaac_calibration_bridge.py": {
+      "sha256": "8303ce28975ce857268157b20e09dd48cd8aaeb3eb526081f7d67acd59fabd19",
+      "bytes": 7840
+    },
+    "embodive/vision_projection.py": {
+      "sha256": "fb0838ccccd405dd76ed196f2f3c9dbf69290c427197b374df329fafed1aad8c",
+      "bytes": 10942
+    },
+    "experiments/r32_isaac_camera_smoke.py": {
+      "sha256": "31f56a13c48532ba8be09aad454a84e4f445dae2fc69ee8a7da9934ae7d845f8",
+      "bytes": 19946
+    },
+    "experiments/r32_fisheye_projection_audit.py": {
+      "sha256": "468bacaddf2ff78df7759383b75ce12659366907549fa67c92b3f396b0e0409d",
+      "bytes": 7839
+    },
+    "experiments/r32_target_ray_probe.py": {
+      "sha256": "1ecf116256eef9f3271cdccdbb7b8c9f6a9374a0b95968a8481a6ed3cab8e58b",
+      "bytes": 4287
+    },
+    "experiments/r32_rgbd_target_probe.py": {
+      "sha256": "d17b6e45fe6a17bd8957941accf396c29700d39ad2fc97eea37c609d4c9cda5a",
+      "bytes": 3109
+    },
+    "tests/test_isaac_calibration_bridge.py": {
+      "sha256": "d0225745ec58a35528c3966eec0d47a8771328c8b308b2e697fd8aad28fbf9ee",
+      "bytes": 3576
+    },
+    "evidence/r32_top_target_640_unitfix_v4/calibration.json": {
+      "sha256": "92c468b95fb59c84da0b9f9a7588ac486478ff2b5463dc7b90e7b15819edf016",
+      "bytes": 2105
+    },
+    "evidence/r32_top_target_640_unitfix_v4/summary.json": {
+      "sha256": "329a9442d42b2d9c46668de9091ec7e79e625c49a9c4f44cc0696e8f6a8b7e0e",
+      "bytes": 1727
+    },
+    "evidence/r32_top_target_640_unitfix_v4/target_probe.json": {
+      "sha256": "b98ca705a3294232436b1ab87ad401936a3219ac87372c9154184e33055ea8ed",
+      "bytes": 822
+    },
+    "evidence/r32_fisheye_projection_unitfix_v4/result.json": {
+      "sha256": "fde8cf60cec4255292cb7bb282b613911ed486d331b9692670fda0bdee3c1625",
+      "bytes": 1747
+    },
+    "evidence/r32_target_ray_probe_unitfix_v4/result.json": {
+      "sha256": "72c92493870c50688ff9ce3f0881336c54d8381e209237d6e68422852e69d41b",
+      "bytes": 1631
+    }
+  },
+  "server": {
+    "host": "100.80.146.59",
+    "user": "xy",
+    "scene": "official G1 GenieSim grasp",
+    "camera": "/G1/head_link2/Top_Camera",
+    "resolution": [
+      640,
+      480
+    ],
+    "depth_annotator": "distance_to_image_plane",
+    "provider_calls": 0,
+    "lease_issued": 0,
+    "ik_calls": 0,
+    "physical_robot_commands": 0
+  },
+  "notes": [
+    "Isaac camera AOV depth is float32 scene-unit data and this same-render receipt records meters_per_scene_unit=1.0 and depth_scale_m=1.0.",
+    "Prior 0.001 calibration receipts are retained as superseded known-unit-bug evidence.",
+    "Pointcloud transport was created but payload was empty and is not independent geometry evidence.",
+    "The ray probe is diagnostic only and task_geometry_verified=false."
+  ],
+  "git_parent": "2786186a62937eb0cb962724ef9215c74eb6a5c1"
+}

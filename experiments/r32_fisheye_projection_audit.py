@@ -126,7 +126,7 @@ def main() -> dict:
         "official_helper_sha256": source_digest,
         "source_parameter_convention": "replicator_backward_observed_radius_to_angle",
         "metadata_fov_deg": float(calibration["fisheye_max_fov"]),
-        "effective_forward_fov_deg": 180.0,
+        "local_positive_z_mask_fov_deg": 180.0,
         "lut_sampling_mode": "nearest_integer_pixel",
         "lens_p_nonzero": bool(lens_p.size and np.any(np.abs(lens_p) > 1e-12)),
         "lens_s_nonzero": bool(lens_s.size and np.any(np.abs(lens_s) > 1e-12)),

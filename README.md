@@ -134,7 +134,7 @@ A separate [development retest](evidence/revision_a/results.json) passed 1/2. Th
 
 The visual model proposes intent. Embodive keeps the remote-control authority local. `ObservationAuthority` checks freshness, target quality and view validity before a provider request. `LeaseAuthority` repeats the checks after a response, then issues only a short semantic lease. The G1 adapter resolves state-bound camera kinematics, solves local IK and bounds an interruptible joint chunk. A provider never returns joints, torques or simulator truth.
 
-The current R32 record contains **87 server tests**. It includes request-bound RGB-D media, an isolated stdlib pixel provider, replay and truth-injection rejection, dynamic calibration seams and a target-quality gate. An official wrist capture after a scripted approach still failed to show a task target, and the official head camera produced invalid depth. Those are retained as negative sensor evidence. The ten-hypothesis G1 plan gate therefore held before producing any joint chunk.
+The current R32 record contains **96 server tests**. It includes request-bound RGB-D media, an isolated stdlib pixel provider, replay and truth-injection rejection, dynamic calibration seams, a history-free current-frame backend, and a target-quality gate. An official wrist capture after a scripted approach still failed to show a task target, and the official head camera produced invalid depth. Those are retained as negative sensor evidence. The ten-hypothesis G1 plan gate therefore held before producing any joint chunk.
 
 The latest Isaac check made the head-camera boundary reproducible. Two independent clean cold starts reached the official G1 render product, but their RGB buffers were near-uniform and both returned an all-invalid depth stream. Embodive stopped at the local sensor gate with **0 provider calls** and **0 robot commands**. See the [R32-I3 machine-readable pair](results/r32_head_camera_repro.json). This is a renderer and safety-boundary result, not a task-success or Skydive performance claim.
 
@@ -163,6 +163,19 @@ open-loop GPU runs** across the nominal object, two width/mass settings, a
 
 This regression checks the simulator and scripted grasp envelope. It does not
 measure visual policy, Skydive, cloud latency or a physical robot.
+
+The latest camera boundary is separated into two receipts. The [current-input
+mailbox audit](evidence/r32_current_input_backend_audit/result.json) discards a
+late answer from an older frame and holds an unconfirmed target. The [fisheye
+projection audit](evidence/r32_fisheye_projection_audit/result.json) verifies
+the official polynomial layer against the installed NVIDIA forward helper, but
+keeps task geometry on HOLD because continuous-pixel and legacy lens metadata
+residuals are unresolved. Neither receipt is a Skydive quality result.
+
+The corrected same-scene [unit-bound manifest](evidence/r32_unitfix_manifest.json)
+binds the official Top_Camera render, float32 depth units, source hashes and
+zero provider or robot commands. Its diagnostic ray probe remains on HOLD with
+a 52.2 mm scorer-only base-point discrepancy.
 
 See the [operator architecture](docs/OPERATOR_ARCHITECTURE.md), [framework architecture](docs/ARCHITECTURE.md), [R32 research note](research/R32.md) and [experiment registry](experiments/README.md).
 

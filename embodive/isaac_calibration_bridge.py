@@ -47,7 +47,8 @@ def build_local_render_calibration(*, camera_path: str, base_path: str,
                                    params: Mapping[str, Any],
                                    camera_world: Any, base_world: Any,
                                    rgb: Any, depth: Any, snapshot_id: str,
-                                   min_depth_fraction: float = 0.01) -> dict[str, Any]:
+                                   min_depth_fraction: float = 0.01,
+                                   depth_annotator: str = "unknown") -> dict[str, Any]:
     """Build a local calibration record from one same-render RGB-D bundle.
 
     The bridge has one intentional exception to the official helper's legacy
@@ -107,7 +108,16 @@ def build_local_render_calibration(*, camera_path: str, base_path: str,
         "units": "m",
         "optical_to_frame": [list(row) for row in transform],
         "depth_kind": "distance_to_image_plane",
-        "depth_scale_m": 0.001,
+        # Replicator camera AOVs are float32 values in stage scene units.  Bind
+        # their conversion to the same-render metersPerSceneUnit metadata. The
+        # millimetre scale used by some hardware RGB-D drivers must not leak
+        # into Isaac renders.
+        "depth_scale_m": meters,
+        "meters_per_scene_unit": meters,
+        "depth_encoding": "float32_scene_units",
+        "depth_unit_source": "isaac_annotator_scene_units",
+        "depth_annotator": str(depth_annotator),
+        "depth_dtype": str(depth_array.dtype),
         "rgb_depth_aligned": True,
         "pose_checked_against_render": True,
         "depth_finite_fraction": finite_fraction,

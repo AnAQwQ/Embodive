@@ -1,0 +1,56 @@
+{
+  "audit": "r32_target_ray_probe",
+  "claim_boundary": "diagnostic_current_rgbd_ray / task_geometry_hold",
+  "calibration_snapshot_id": "c639466b7d5b4573a0a444799a82de1f",
+  "pixel_centroid": [
+    320.5,
+    274.8082191780822
+  ],
+  "lookup_pixel_nearest": [
+    320,
+    275
+  ],
+  "raw_depth_annotator_units": 0.6668537259101868,
+  "raw_depth_finite_min": 3.935612724603743e-09,
+  "raw_depth_finite_median": 0.0017081453115679324,
+  "raw_depth_finite_max": 0.7100052237510681,
+  "scaled_depth_m": 0.6668537259101868,
+  "depth_scale_m": 1.0,
+  "meters_per_scene_unit": 1.0,
+  "depth_encoding": "float32_scene_units",
+  "depth_kind": "distance_to_image_plane",
+  "optical_point_m": [
+    -0.004888920073089342,
+    0.15999053222404697,
+    0.6668537259101868
+  ],
+  "base_point_m": [
+    0.8240541704838789,
+    0.004883788159677608,
+    0.8169692332922687
+  ],
+  "lut_verification_digest": "872af51647f2296bb94e1567377faf44b72904c1b00dc1503c6af6edcf7b0a3e",
+  "scorer_only_crosscheck": {
+    "available": true,
+    "used_for_provider": false,
+    "fixture_base_m": [
+      0.8389325388073501,
+      -5.138069620828593e-06,
+      0.7671890649958774
+    ],
+    "probe_base_m": [
+      0.8240541704838789,
+      0.004883788159677608,
+      0.8169692332922687
+    ],
+    "base_error_m": 0.052185559298156776
+  },
+  "task_geometry_verified": false,
+  "provider_truth_inputs": false,
+  "provider_calls": 0,
+  "lease_issued": 0,
+  "ik_calls": 0,
+  "physical_robot_commands": 0,
+  "skydive_called": false,
+  "warning": "Diagnostic point only. Nearest-pixel sampling and unresolved continuous/lens residuals keep task geometry HOLD."
+}

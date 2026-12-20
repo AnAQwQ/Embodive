@@ -208,6 +208,10 @@ def main():
             pointcloud_data = np.asarray(pointcloud.get_data())
         except Exception as exc:
             pointcloud_error = repr(exc)
+    pointcloud_usable = bool(
+        pointcloud_data is not None and pointcloud_data.size > 0
+        and pointcloud_data.ndim >= 2 and pointcloud_data.shape[-1] >= 3
+    )
     plane_fraction = float(np.isfinite(dep_plane).mean())
     camera_fraction = float(np.isfinite(dep_camera).mean())
     if plane_fraction >= 0.01 or camera_fraction < plane_fraction:
@@ -236,7 +240,8 @@ def main():
              'rgb_signal_std':rgb_signal_std,'rgb_signal_range':rgb_signal_range,
              'camera_prim_metadata':camera_prim_metadata,
              'visible_target_fixture':visible_target_fixture,
-             'pointcloud_available':pointcloud_data is not None,
+             'pointcloud_transport_created':pointcloud is not None,
+             'pointcloud_usable':pointcloud_usable,
              'pointcloud_shape':list(pointcloud_data.shape) if pointcloud_data is not None else None,
              'pointcloud_finite_fraction':float(np.isfinite(pointcloud_data).all(axis=-1).mean()) if pointcloud_data is not None and pointcloud_data.ndim >= 2 and pointcloud_data.shape[-1] >= 3 else None,
              'pointcloud_error':pointcloud_error}
@@ -274,6 +279,7 @@ def main():
                 camera_world=camera_world, base_world=base_world,
                 rgb=image, depth=dep,
                 snapshot_id=str(calibration.get('cam',{}).get('snapshot_id','')),
+                depth_annotator=depth_source,
             )
             calibration = {'cam': local_record}
             calibration_bridge_used = True
@@ -304,8 +310,11 @@ def main():
         sim.close(p)
         raise RuntimeError(out)
     calibration['cam']['depth_kind'] = depth_source
-    if depth_source == 'distance_to_camera':
-        calibration['cam']['depth_scale_m'] = 1.0
+    # The bridge binds scene-unit conversion to metersPerSceneUnit. Do not
+    # replace it with the millimetre scale used by physical RGB-D drivers.
+    calibration['cam'].setdefault('depth_unit_source', 'isaac_annotator_scene_units')
+    calibration['cam'].setdefault('depth_annotator', depth_source)
+    calibration['cam'].setdefault('depth_dtype', str(dep.dtype))
     frame=sensor_frame_from_render_bundle(
         {'images':{'cam':image},'depth':{'cam':dep},'calibration':calibration},
         epoch='r32-camera-1',seq=0,capture_time_ns=0,arrival_time_ns=1,
@@ -332,7 +341,8 @@ def main():
          'visible_target_fixture': visible_target_fixture,
          'calibration_bridge_used': calibration_bridge_used,
          'calibration_bridge_error': calibration_bridge_error,
-         'pointcloud_available': pointcloud_data is not None,
+         'pointcloud_transport_created': pointcloud is not None,
+         'pointcloud_usable': pointcloud_usable,
          'pointcloud_shape': list(pointcloud_data.shape) if pointcloud_data is not None else None,
          'pointcloud_finite_fraction': float(np.isfinite(pointcloud_data).all(axis=-1).mean()) if pointcloud_data is not None and pointcloud_data.ndim >= 2 and pointcloud_data.shape[-1] >= 3 else None,
          'pointcloud_error': pointcloud_error}
