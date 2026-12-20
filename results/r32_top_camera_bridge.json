@@ -1,0 +1,32 @@
+{
+  "experiment": "R32-I5",
+  "purpose": "single official Top_Camera render through explicit local calibration bridge",
+  "asset": "official G1-GenieSim stage",
+  "camera_path": "/G1/head_link2/Top_Camera",
+  "resolution": {
+    "width": 320,
+    "height": 240
+  },
+  "depth_source": "distance_to_image_plane",
+  "depth_finite_fraction": 0.1552734375,
+  "rgb_visible_fraction": 0.9700520833333334,
+  "rgb_signal_std": 59.18126678466797,
+  "rgb_signal_range": 241.0,
+  "calibration_available": true,
+  "calibration_bridge_used": true,
+  "calibration_model": "fisheye_polynomial",
+  "camera_prim_metadata": {
+    "lens_model": "pinhole",
+    "projection": "perspective",
+    "camera_projection_type": "fisheyePolynomial",
+    "applied_schemas": []
+  },
+  "frame_digest": "c9498cd092b7caa9c58b29e0673c5f07007be9fe2ffd3821c695675a4456020e",
+  "rgb_sha256": "ebd5454d92abff9da8d3aef79fb7a47d81b69a6ae23e178977b5cd993cadf343",
+  "depth_sha256": "cb9c0d2ad6125d2e450848abb287a2e484b62487226542916c2f3079e5dc8eba",
+  "provider_calls": 0,
+  "physical_robot_commands": 0,
+  "outcome": "sensor_frame_created",
+  "summary_sha256": "7c7c047c9dbe78dd52751db99480b7f41c095b5fcb406e17602cb21ea3648bd6",
+  "claim_boundary": "sensor-frame and calibration bridge only; no target, IK, Skydive, or task-success claim"
+}

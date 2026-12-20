@@ -62,6 +62,7 @@ import run_isaac as ri
 from pxr import UsdGeom, UsdLux, Gf
 import numpy as np
 from geniesim_benchmark.camera_calibration import capture_calibrations
+from embodive.isaac_calibration_bridge import build_local_render_calibration
 from embodive.isaac_rgbd_adapter import sensor_frame_from_render_bundle
 
 def main():
@@ -200,6 +201,26 @@ def main():
     print('CAMERA_PARAMS', json.dumps(_param_summary, default=str), flush=True)
     calibration=capture_calibrations(sim.stage,{'cam':image},{'cam':dep},
                                     {'cam':camera},{'cam':params},'/G1/base_link')
+    calibration_bridge_used = False
+    calibration_bridge_error = None
+    if (not calibration.get('cam',{}).get('available',False)
+            and os.environ.get('EMBODIVE_ALLOW_EXPLICIT_MODEL_BRIDGE', '0') == '1'):
+        try:
+            cache = UsdGeom.XformCache(0.0)
+            camera_world = np.asarray(cache.GetLocalToWorldTransform(camera_prim), dtype=float).T
+            base_world = np.asarray(cache.GetLocalToWorldTransform(
+                sim.stage.GetPrimAtPath('/G1/base_link')), dtype=float).T
+            local_record = build_local_render_calibration(
+                camera_path=camera, base_path='/G1/base_link',
+                camera_prim_metadata=camera_prim_metadata, params=_param_probe,
+                camera_world=camera_world, base_world=base_world,
+                rgb=image, depth=dep,
+                snapshot_id=str(calibration.get('cam',{}).get('snapshot_id','')),
+            )
+            calibration = {'cam': local_record}
+            calibration_bridge_used = True
+        except Exception as exc:
+            calibration_bridge_error = repr(exc)
     if not calibration.get('cam',{}).get('available',False):
         out={'camera':camera,'rgb_shape':list(image.shape),'depth_shape':list(dep.shape),
              'calibration_available':False,'calibration':calibration,
@@ -213,7 +234,9 @@ def main():
              'rgb_visible_fraction':rgb_visible_fraction,
              'rgb_signal_min':rgb_signal_min,'rgb_signal_max':rgb_signal_max,
              'rgb_signal_std':rgb_signal_std,'rgb_signal_range':rgb_signal_range,
-             'camera_prim_metadata':camera_prim_metadata}
+             'camera_prim_metadata':camera_prim_metadata,
+             'calibration_bridge_used':calibration_bridge_used,
+             'calibration_bridge_error':calibration_bridge_error}
         np.save(p/'rgb.npy', image); np.save(p/'depth.npy', dep)
         (p/'calibration.json').write_text(json.dumps(calibration,indent=2),encoding='utf-8')
         (p/'summary.json').write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
@@ -245,7 +268,9 @@ def main():
          'rgb_signal_max': rgb_signal_max,
          'rgb_signal_std': rgb_signal_std,
          'rgb_signal_range': rgb_signal_range,
-         'camera_prim_metadata': camera_prim_metadata}
+         'camera_prim_metadata': camera_prim_metadata,
+         'calibration_bridge_used': calibration_bridge_used,
+         'calibration_bridge_error': calibration_bridge_error}
     np.save(p/'rgb.npy', image)
     np.save(p/'depth.npy', dep)
     (p/'calibration.json').write_text(json.dumps(calibration,indent=2), encoding='utf-8')

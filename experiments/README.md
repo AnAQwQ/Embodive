@@ -19,6 +19,7 @@ keeps its script, JSON result and research note separate.
 | R32-I2 | `r32_isaac_camera_smoke.py` (`EMBODIVE_CAMERA_PHASE=approach`) | official right-wrist RGB-D after scripted approach phase | render valid, target still outside useful wrist-camera view; no task claim |
 | R32-I3 | `r32_isaac_camera_smoke.py` (`Head_Camera`, two cold starts) | renderer startup and official head RGB-D reproducibility | 2/2 clean renderer starts; RGB visible, depth all-invalid; stopped at sensor gate |
 | R32-I4 | `r32_isaac_camera_smoke.py` (`Top_Camera`) | focused vertical calibration diagnostic on the only contentful head view | RGB-D render valid enough to inspect; official calibration rejected a pinhole/fisheye metadata mismatch; no IK |
+| R32-I5 | `embodive/isaac_calibration_bridge.py` + `r32_isaac_camera_smoke.py` | explicit same-render fisheye calibration bridge on the Top_Camera path | calibration accepted, SensorFrame created; target/IK still intentionally pending |
 | R32-B | `r32_real_rgbd_mailbox_loop.py` | archived RGB-D → anonymous tracker → allowlist view → replay proposal → local replan | sensor-model bridge passed, no Skydive or robot command |
 | R32-P | `r32_isolated_provider_audit.py` | stdlib-only provider process → semantic mailbox → local lease/replan, with forbidden-truth injection | isolation and authority audit passed, no Skydive or robot command |
 | R32-M | `r32_media_channel_audit.py` | request-bound RGB-D capability grant → atomic bundle fetch → expiry/replay rejection | media-boundary audit passed, no Skydive or robot command |

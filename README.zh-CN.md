@@ -140,6 +140,8 @@ G1 视频根据记录的仿真位姿重建。图 1 的分组决策使用外部�
 
 随后我们只沿着官方 `Top_Camera` 纵向推进。它已经产出有内容的 RGB 和有限深度，但官方标定助手发现 `pinhole` 与 `fisheyePolynomial` 元数据不一致，因此在 IK 前停止。下一道工程门记录在 [R32-I4 回执](results/r32_top_camera_calibration_diag.json) 中。
 
+这道门现在已经在传感器层打通。新的本地桥保留 fisheye 模型，核对同一渲染产品的相机位姿，并成功创建 `SensorFrame`。[R32-I5 回执](results/r32_top_camera_bridge.json) 记录了 **0 次后端调用、0 条机器人指令**。当前画面仍没有经过验证的任务目标，因此 IK 继续保持阻断。
+
 ### 最新框架成果
 
 [![R32 观测门演示](media/figures/r32_gate_demo.jpg)](media/r32_gate_demo.mp4)

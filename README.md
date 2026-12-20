@@ -140,6 +140,8 @@ The latest Isaac check made the head-camera boundary reproducible. Two independe
 
 We then kept the investigation vertical on the official `Top_Camera`. It produced contentful RGB and finite depth, but the official calibration helper found a `pinhole` versus `fisheyePolynomial` metadata mismatch and stopped before IK. The [R32-I4 receipt](results/r32_top_camera_calibration_diag.json) records this as the next engineering gate.
 
+That gate is now closed at the sensor layer. An explicit local bridge preserved the fisheye model, checked the same-render pose, and created a valid `SensorFrame` from the official Top_Camera. The [R32-I5 receipt](results/r32_top_camera_bridge.json) records **0 provider calls** and **0 robot commands**. The frame still lacks a verified task target, so IK remains blocked.
+
 ### Latest framework artifact
 
 [![R32 observation gate demo](media/figures/r32_gate_demo.jpg)](media/r32_gate_demo.mp4)
