@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Visual reasoning">
+  <circle cx="32" cy="32" r="32" fill="#d9f3ec"/>
+  <g fill="none" stroke="#102e32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 24v-8h8m18 0h8v8m0 16v8h-8m-18 0h-8v-8"/>
+    <path d="M16 32Q32 13 48 32Q32 51 16 32Z"/>
+    <circle cx="32" cy="32" r="5.5" fill="#007366"/>
+  </g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1120" height="344" viewBox="0 0 1120 344" role="img" aria-labelledby="title desc">
+  <title id="title">Local recovery after a missed grasp</title>
+  <desc id="desc">The hand returns home, a new RGB view localizes the block and the planner checks a new path. The right arm placed the orange block. The left arm found no feasible path to the teal block. Repeating the original grasp completed zero of two scenes. Replanning completed one of two.</desc>
+  <defs>
+    <g id="arrow" fill="none" stroke="#71938B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0h48m-9-9 9 9-9 9"/>
+    </g>
+    <g id="block" stroke-linejoin="round">
+      <path d="M0-24 24-12V14L0 26-24 14V-12Z"/>
+      <path d="M0-24 24-12 0 0-24-12Z" fill="white" opacity=".32"/>
+      <path d="M0 0 24-12V14L0 26Z" fill="#102E32" opacity=".24"/>
+    </g>
+  </defs>
+  <rect width="1120" height="344" rx="18" fill="#F6F9F7"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Contact fails, so the gripper opens and returns home. -->
+    <g transform="translate(103 97)" stroke="#102E32" stroke-width="4">
+      <path d="M-14-56V-36H14V-56" fill="#BDD1CC"/>
+      <rect x="-32" y="-38" width="64" height="21" rx="5" fill="#102E32"/>
+      <path d="M-17-17-31 7V27H-20V10L-5-17M17-17 31 7V27H20V10L5-17" fill="#91E5CF"/>
+      <path d="M-51 43H66" stroke="#9CB8AF" stroke-width="3"/>
+      <path d="M-6 7 6 19M-6 19 6 7" stroke="#B94917"/>
+      <rect x="39" y="17" width="24" height="24" rx="2" fill="#476560" stroke="none"/>
+    </g>
+    <use xlink:href="#arrow" x="185" y="96"/>
+    <!-- A fresh external view provides a new center estimate. -->
+    <g transform="translate(310 96)" fill="none">
+      <rect x="-56" y="-41" width="112" height="82" rx="8" fill="#DCEEE9"/>
+      <path d="M-56-20V-41H-35M35-41H56V-20M56 20V41H35M-35 41H-56V20" stroke="#102E32" stroke-width="4"/>
+      <circle r="27" stroke="#007366" stroke-width="3"/>
+      <path d="M-38 0h18M20 0h18M0-36v16M0 20v16" stroke="#007366" stroke-width="3"/>
+      <rect x="-12" y="-12" width="24" height="24" rx="2" fill="#476560"/>
+    </g>
+    <use xlink:href="#arrow" x="386" y="96"/>
+    <!-- Local trajectory search stays on the original arm. -->
+    <g transform="translate(510 96)">
+      <path d="M-50 43H54" stroke="#9CB8AF" stroke-width="3"/>
+      <path d="M-42 31C-38-54 34-69 36-4" fill="none" stroke="#007366" stroke-width="4" stroke-dasharray="6 9"/>
+      <path d="M26-11 36 0 46-11" stroke="#007366" stroke-width="4" fill="none"/>
+      <circle cx="-42" cy="31" r="9" fill="#91E5CF" stroke="#102E32" stroke-width="4"/>
+      <rect x="24" y="17" width="24" height="24" rx="2" fill="#476560"/>
+    </g>
+    <path d="M575 96H605V72Q605 66 611 66H642M605 96V177Q605 183 611 183H642M634 58 642 66 634 74M634 175 642 183 634 191" fill="none" stroke="#71938B" stroke-width="3"/>
+    <use xlink:href="#block" x="692" y="66" fill="#FF804A"/>
+    <use xlink:href="#block" x="692" y="183" fill="#26AFC5"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#102E32">
+    <g text-anchor="middle">
+      <g font-size="25" font-weight="bold">
+        <text x="103" y="186">Missed grasp</text>
+        <text x="310" y="186">Fresh RGB</text>
+        <text x="510" y="186">Replan</text>
+      </g>
+      <g font-size="20" fill="#476560">
+        <text x="103" y="217">Return home</text>
+        <text x="310" y="217">Locate block</text>
+        <text x="510" y="217">Check path</text>
+      </g>
+    </g>
+    <text x="744" y="60" font-size="26" font-weight="bold" fill="#007366">Right arm · Recovered</text>
+    <text x="744" y="94" font-size="22" fill="#355750">121 mm lift · 4/4 placed</text>
+    <path d="M666 125H1080" stroke="#C9DAD4" stroke-width="1.5"/>
+    <text x="744" y="177" font-size="26" font-weight="bold">Left arm · No valid path</text>
+    <text x="744" y="211" font-size="22" fill="#355750">Retry skipped · 3/4 placed</text>
+    <path d="M0 254H1120V326Q1120 344 1102 344H18Q0 344 0 326Z" fill="#102E32"/>
+    <g fill="#F6F9F7">
+      <text x="42" y="308" font-size="26" font-weight="bold">Tasks completed</text>
+      <path d="M310 277V321M714 277V321" stroke="#486763" stroke-width="2"/>
+      <text x="354" y="308" font-size="24">Repeat original grasp</text>
+      <text x="668" y="310" font-size="33" font-weight="bold" text-anchor="end">0/2</text>
+      <text x="762" y="308" font-size="24">Replan with RGB</text>
+      <text x="1078" y="310" font-size="33" font-weight="bold" text-anchor="end" fill="#91E5CF">1/2</text>
+    </g>
+  </g>
+</svg>

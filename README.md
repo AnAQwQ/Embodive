@@ -1,181 +1,158 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/Embodive-dark.svg">
-    <img src="brand/Embodive-bod.svg" alt="Embodive" width="400">
-  </picture>
-</h1>
+<p align="center">
+  <img src="brand/banner.png" width="100%" alt="Embodive — From language to dual-arm manipulation. Concept illustration of a robot sorting blocks.">
+</p>
+
+<p align="center">
+  <strong>OpenAI Skydive groups blocks by instruction. Embodive sorts them in Isaac Sim.</strong><br>
+  An independent framework for visual reasoning and dual-arm manipulation with the AgiBot G1.
+</p>
 
 <p align="center">
   <a href="https://github.com/AnAQwQ/Embodive/actions/workflows/verify.yml"><img src="https://github.com/AnAQwQ/Embodive/actions/workflows/verify.yml/badge.svg?branch=main" alt="Repository checks"></a>
-  <a href="docs/PROTOCOL.md#g1-physics"><img src="brand/linux.svg" alt="Linux · Simulation"></a>
-  <a href="docs/PROTOCOL.md#portable-evidence"><img src="brand/windows.svg" alt="Windows · Replay"></a>
-  <a href="requirements-verify.txt"><img src="brand/python.svg" alt="Python 3.11+"></a>
-  <a href="docs/PROTOCOL.md"><img src="brand/isaac.svg" alt="Isaac Sim 6.2"></a>
+  <a href="docs/PROTOCOL.md"><img src="brand/isaac.svg" alt="Isaac Sim 6.2 and 5.1"></a>
+  <a href="#quickstart"><img src="brand/python.svg" alt="Python 3.11+"></a>
+  &nbsp; <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
-  <strong>A local control framework for Skydive-compatible robot operators.</strong><br>
-  A fast model proposes intent. Embodive keeps identity, timing, geometry, actuation and recovery local.
+  <a href="#same-scene-different-instructions">Overview</a> &nbsp;·&nbsp;
+  <a href="#method">Method</a> &nbsp;·&nbsp;
+  <a href="#demos">Demos</a> &nbsp;·&nbsp;
+  <a href="#experiments">Experiments</a> &nbsp;·&nbsp;
+  <a href="#quickstart">Quickstart</a> &nbsp;·&nbsp;
+  <a href="docs/PROTOCOL.md">Reproduction</a>
 </p>
 
 <p align="center">
-  <a href="#demos">Demos</a> ·
-  <a href="#how-it-works">Architecture</a> ·
-  <a href="#results-and-scope">Results</a> ·
-  <a href="#quick-start">Quick start</a> ·
-  <a href="README.zh-CN.md">简体中文</a>
+  <a href="media/g1_sort.mp4"><img src="media/g1-preview.gif" width="100%" alt="AgiBot G1 sorting four blocks into three bins, seen from the side and above"></a>
+  <br><sub>G1-OmniPicker &nbsp; · &nbsp; Isaac Sim 6.2 &nbsp; · &nbsp; 240 Hz PhysX &nbsp; · &nbsp; <a href="media/g1_sort.mp4">2×&nbsp;overview</a> &nbsp; · &nbsp; <a href="media/g1_head.mp4">1× head and wrist replay</a></sub>
 </p>
 
-## Framework overview
+<table>
+  <tr>
+    <td width="300" align="center" valign="top"><img src="brand/icons/vision.svg" width="42" alt=""><br><strong>Visual reasoning</strong><br>One frame, two sorting rules</td>
+    <td width="300" align="center" valign="top"><img src="brand/icons/manipulation.svg" width="42" alt=""><br><strong>Dual-arm control</strong><br>Plan and check contact</td>
+    <td width="300" align="center" valign="top"><img src="brand/icons/recovery.svg" width="42" alt=""><br><strong>Grasp recovery</strong><br>Replan after a miss</td>
+  </tr>
+</table>
 
-Embodive is the robot-side stage between a visual agent and a physical controller.
-Skydive, a hosted VLA, a local model or a replay backend can act as the
-replaceable semantic provider. The provider may select a registered skill and
-an anonymous local target. It cannot write joints, torques, permits, calibration,
-epochs, simulator truth or emergency-stop policy.
+## Same scene, different instructions
 
-```text
-RGB-D + proprioception ──► local perception and identity history
-                                  │
-Task text ──► Skydive or another backend ──► bounded semantic proposal
-                                  │                    (no actuation authority)
-                                  └──► local lease, geometry guards and deadlines
-                                                       │
-                                           short interruptible action chunk
-                                                       │
-                                     contact, placement and recovery audit
-```
+**Which block goes with yellow?** We sent Skydive the same [unnumbered image](media/g1_input.jpg) twice. Rule A paired yellow with teal. Rule B paired it with purple. In each run, orange went right and the remaining block went left.
 
-The current backend boundary is implemented in
-[`embodive/backend_mailbox.py`](embodive/backend_mailbox.py). Each scene epoch
-allows one active request and one latest pending request. Old, duplicate,
-expired or cross-epoch answers are recorded and discarded. The local planner
-can replan from each fresh observation while preserving the same target
-hypothesis. `ReplayBackend` provides deterministic delay, drop, duplicate and
-cancellation faults without contacting a hosted service.
+[![One external RGB image and two final views. The center bin holds teal and yellow in A, purple and yellow in B.](media/figures/instruction-comparison.png)](media/cloud_g1.mp4)
 
-This repository does not claim an official public Skydive API. Archived
-Skydive-compatible recordings use the non-official Freefall client, while all
-robot commands remain local. No credentials, model weights or licensed Isaac
-assets are included.
+**Figure 1.** Skydive changed its first reply from `13|2|4` to `23|1|4`. Embodive ran each assignment in a fresh simulation. **All four blocks landed correctly in each run**, and both arms returned home.
+
+[Watch both runs at 3×](media/cloud_g1.mp4) · [Reply A](evidence/live_g1_color_a/summary.json) · [Outcome A](evidence/exec_g1_color_a/summary.json) · [Reply B](evidence/live_g1_color_b/summary.json) · [Outcome B](evidence/exec_g1_color_b/summary.json)
+
+## Method
+
+![Observation, one Skydive request, local dual-arm planning and physics verification. An optional retry uses a fresh local view.](media/figures/system-overview.svg)
+
+**Figure 2.** Skydive returns a grouping. Embodive generates every joint command locally.
+
+1. **Read the reply.** Number the blocks from left to right. The three groups correspond to **center, left and right**. In `13|2|4`, blocks 1 and 3 share the center bin.
+2. **Plan the grasps.** Check that every block appears exactly once. Map visual positions to object IDs (`24|3|1` for A), then solve for both arms using the calibrated scene.
+3. **Execute and score.** Check both fingers for contact before moving the block to its bin. The simulator scores lift, contact above the bin, stable placement and the return of both arms.
+
+[Agent interface](embodive/agent_api.py) · [Motion planner](experiments/g1/g1_bins.py) · [Recovery controller](experiments/g1/g1_recover.py) · [Physics checks](experiments/g1/g1_bins_sim.py)
 
 ## Demos
 
-<p align="center">
-  <a href="media/g1_sort.mp4"><img src="media/g1-preview.gif" width="100%" alt="AgiBot G1 sorting four objects in Isaac Sim"></a>
-  <br><sub>AgiBot G1-OmniPicker · Isaac Sim 6.2 · PhysX 240 Hz · <a href="media/g1_sort.mp4">full scene</a> · <a href="media/g1_head.mp4">head and wrist views</a></sub>
-</p>
+<table>
+  <tr>
+    <td width="33.33%" valign="top">
+      <a href="media/g1_head.mp4"><img src="media/figures/g1_head.jpg" width="100%" alt="G1 carrying the purple block"><br><strong>G1 · Four picks</strong></a><br>
+      Follow the active wrist at 1× speed.
+    </td>
+    <td width="33.33%" valign="top">
+      <a href="media/g1_offset.mp4"><img src="media/figures/g1_offset.jpg" width="100%" alt="The yellow block stacked on teal versus resting on the bin floor"><br><strong>G1 · A 16 mm shift</strong></a><br>
+      Watch where the yellow block lands.
+    </td>
+    <td width="33.33%" valign="top">
+      <a href="media/x5_pickup.mp4"><img src="media/figures/x5_pickup.jpg" width="100%" alt="X5 tabletop with a power bank"><br><strong>X5 · Power bank</strong></a><br>
+      Four snapshots and 25 Hz arm feedback.
+    </td>
+  </tr>
+</table>
 
-| G1 sorting | Offset comparison | X5 tabletop task |
+The G1 videos reconstruct recorded poses. The decisions in Figure 1 used an external view. The X5 clip shows a separate development trial.
+
+## Experiments
+
+### Both plans lifted every block. Where did they land?
+
+In [scene 00](media/g1_offset.mp4), the fixed grasp left yellow stacked on teal. With a single RGB correction, yellow rested on the bin floor. Only the second placement passed.
+
+![Fixed grasps completed scenes 01 and 04. Single-frame correction completed all eight. Both methods lifted all 32 blocks.](media/figures/grasp-correction.svg)
+
+**Figure 3.** In eight paired layouts, both methods lifted **32/32 blocks**. Correcting the grasp position raised the number of complete tasks from **2/8 to 8/8**. [Per-scene records](evidence/offset_eval01/results.json)
+
+### Can a fresh view rescue a missed grasp?
+
+![After a miss the arm returns home. A fresh view leads to a successful right-arm retry and a rejected left-arm path.](media/figures/recovery.svg)
+
+**Figure 4.** Repeating the original motion completed **0/2 tasks**. One local replan completed **1/2** without another cloud request. The right arm lifted orange **121 mm**. On the left, no tested path met the joint constraints.
+
+[Right arm · recovery](evidence/recovery_eval1/retry1.mp4) · [Left arm · rejected path](evidence/recovery_eval1/retry0.mp4) · [Paired trials](docs/RECOVERY.md)
+
+### Native G1 head camera
+
+In a separate test, Skydive received the same [native RTX frame](evidence/g1_head01/run03/head.png) with two rules. **Both first replies were correct**. Across two fresh physics scenes, **8/8 blocks** landed correctly. [Camera setup and evidence](experiments/head_camera/)
+
+<details>
+<summary><strong>Timing · Skydive replies, local execution and simulation time</strong></summary>
+
+| Clock | What it measures | Result |
 | :--- | :--- | :--- |
-| [![G1 head, wrist and scene views](media/g1_head.jpg)](media/g1_head.mp4) | [![Fixed and corrected grasp placement](media/g1_offset.jpg)](media/g1_offset.mp4) | [![X5 head camera and gripper feedback](media/x5_pickup.jpg)](media/x5_pickup.mp4) |
-| [Four-object bin sorting](media/g1_head.mp4) · 57 s | [16 mm grasp offset](media/g1_offset.mp4) · 18 s | [Power-bank pickup](media/x5_pickup.mp4) · 14 s |
+| Skydive · Figure 1 | First RGB write to complete reply, including transport | A **2.340 s** · B **3.596 s** |
+| Local host · four repeats | Saved decision through planning, simulation, scoring, replay export and exit | Median **33.544 s** · range 31.666–42.994 s |
+| Simulation · each repeat | 13,758 steps at 240 Hz, with poses logged at 30 Hz | **57.325 s** |
 
-The archived G1 clips reconstruct recorded simulator poses. They are historical
-media and do not establish an online Skydive API or hardware-transfer result.
+All 16 placements passed and both arms returned home each time. We collected the two replies before execution. These clocks do not measure continuous camera-to-completion latency.
 
-## How it works
+[Timing protocol](docs/TIMING.md) · [Four saved runs](evidence/g1_timed01/results.json)
 
-For a four-object sorting instruction, a semantic provider returns a compact
-partition such as `13|2|4`. Embodive then performs the safety-critical work.
+</details>
 
-| Stage | Local responsibility |
-| :--- | :--- |
-| Interpretation | The provider names a registered skill and anonymous target tracks. |
-| Identity | The tracker maintains opaque IDs and rejects ambiguous associations. |
-| Authorization | A local lease binds epoch, calibration, target hypothesis, confidence and expiry. |
-| Planning | A fresh RGB-D frame produces a bounded local plan. |
-| Execution | The controller enforces limits, contact guards, interruption and HOLD. |
-| Verification | The simulator or robot-side auditor scores lift, placement, contact and recovery. |
+<details>
+<summary><strong>ARX X5 · RoboDojo General Pickup</strong></summary>
 
-See the [operator architecture](docs/OPERATOR_ARCHITECTURE.md),
-[framework architecture](docs/ARCHITECTURE.md) and
-[experiment registry](experiments/README.md).
+X5 uses a different robot and a lift threshold. These trials do not measure G1 sorting performance.
 
-## Results and scope
+| Configuration | Lifts passed | Conditions |
+| :--- | ---: | :--- |
+| [Local CPU detector](evidence/x5_reference01/results.json) | **4/6** | Head camera, six trials |
+| [Concurrent GPU inference](evidence/validation_a/results.json) | **0/3** | Three different layouts |
 
-The control plane now has two local gates. `ObservationAuthority` blocks weak or stale candidates before a provider request, and `LeaseAuthority` repeats the checks before a short semantic lease. IK and action limits remain a separate third boundary.
+A separate [development retest](evidence/revision_a/results.json) passed 1/2. The [protocol audit](docs/MATCHING.md) explains why these results cannot be paired with the published Skydive-RUA scores.
 
-The R32 contract and mailbox audits are CPU protocol evidence. The current
-server record contains 87 tests, ten official layout digests split 6/4 by layout
-hash, zero provider truth leaks in the contract audit and 10/10 stale and wrong-
-epoch HOLD decisions. The local mailbox audit passes 102 offered frames while
-keeping one active and one latest pending request, rejecting late and duplicate
-answers and producing a monotonic trace with separate queue and provider timing.
-The semantic-loop audit then produced four fresh-frame local replans and held
-on stale, wrong-epoch and late-old responses.
+</details>
 
-An official G1-OmniPicker Isaac Sim 6.2 GPU smoke also passed the existing
-scripted grasp check with `max_lift_mm=143.833`,
-`minimum_held_lift_mm=142.710` and `elapsed_s=46.237`. That run is open-loop,
-uses no Skydive call and sends no physical robot command.
+## Embodive control plane
 
-The corrected official wrist-camera capture reaches the provider allowlist and
-the replay semantic bridge. The bridge produces two current-frame local plans
-and HOLD decisions for stale or changed hypotheses while sending no robot
-command. This is sensor-model evidence with a replay backend. It is not a
-visual task success rate, Skydive measurement or hardware result.
-Read [`research/R32.md`](research/R32.md) for the dated evidence boundary.
-The isolated provider audit adds a stdlib-only process boundary. Its input
-contains no simulator path or truth field, and a `sim_pose` injection is
-rejected before local execution. The media-channel audit binds one RGB-D bundle
-to request, audience and frame, then rejects expiry and replay. These audits
-verify authority and transport contracts only, with `physical_robot_commands=0`.
-The pixel-provider audit then consumed the same RGB-D bytes inside an
-isolated stdlib worker, verified both byte digests, and returned a semantic
-proposal that reached local replanning. It remains a sensor-model contract
-result, with no Skydive call, task-success claim or physical robot command.
-The local G1 IK adapter is now a guarded seam after the lease. It requires
-calibration, current seven-joint state and task-owned approach context before
-calling an injected solver, then bounds the resulting joint chunk. Its tests
-show target perturbations change the chunk and missing calibration yields HOLD.
-It also exposes a local state-bound calibration resolver so a wrist-camera
-transform can be recomputed from the current seven-joint state before IK.
-The official wrist-camera capture is still awaiting dynamic camera-to-base
-kinematics, so this is an adapter contract result rather than an executable G1
-policy.
-A second official capture rendered after the scripted approach phase. Its RGB-D
-packet was valid, but the wrist view still contained the robot body and gripper
-without a usable task target. The detector selected a 14-pixel gripper patch,
-so this is a negative target-perception finding and is deliberately excluded
-from task success or IK claims.
-The same gate is exercised in the isolated pixel-provider audit. The approach
-packet is consumed and authenticated, but local execution ends in `HOLD` before
-replanning because its measured component area is only 14 pixels; media replay and simulator-truth
-injection remain rejected.
-The target-quality gate now rejects weak image candidates before IK. On the
-approach capture, all ten official solver hypotheses held at confidence `0.62`,
-with no joint chunk or robot command.
-A plan-only run with the official `UsdIKFKSolver` is now a hard gate. The
-archived 11-pixel heuristic track returned `HOLD/target_component_too_small` for all ten
-orientation hypotheses, so no joint chunk or robot command was accepted. The
-paired task loop stays blocked until perception and wrist-camera kinematics are
-fixed.
+The visual model proposes intent. Embodive keeps the remote-control authority local. `ObservationAuthority` checks freshness, target quality and view validity before a provider request. `LeaseAuthority` repeats the checks after a response, then issues only a short semantic lease. The G1 adapter resolves state-bound camera kinematics, solves local IK and bounds an interruptible joint chunk. A provider never returns joints, torques or simulator truth.
 
-The camera smoke now probes both official depth annotators and records which finite metric stream was selected.
+The current R32 record contains **87 server tests**. It includes request-bound RGB-D media, an isolated stdlib pixel provider, replay and truth-injection rejection, dynamic calibration seams and a target-quality gate. An official wrist capture after a scripted approach still failed to show a task target, and the official head camera produced invalid depth. Those are retained as negative sensor evidence. The ten-hypothesis G1 plan gate therefore held before producing any joint chunk.
 
-A fresh official head-camera attempt was also rejected at the sensor boundary: RGB was present, but the depth buffer was entirely invalid (`depth_finite_fraction=0.0`). The run is archived under `results/isaac/embodive_r32_head_capture_20261220_0815/` and made no provider or robot call.
+See the [operator architecture](docs/OPERATOR_ARCHITECTURE.md), [framework architecture](docs/ARCHITECTURE.md), [R32 research note](research/R32.md) and [experiment registry](experiments/README.md).
 
-## Timing
+## Quickstart
 
-Archived four-object G1 runs took a median of 33.544 s from stored decision
-launch through simulator exit. That timing includes Kit startup, planning,
-physics, verification and export. It is not a current cloud latency guarantee.
-The mailbox trace separates queue wait, provider time, frame age, cancellation
-and local handoff so future online runs can report p50, p95 and p99 without
-merging these phases.
-
-## Quick start
-
-Replay the archived decision path with Python 3.11 or newer. This does not
-require a login, GPU, robot or Isaac Sim installation.
+Replay the recorded decisions from the repository root with Python 3.11+. No account, GPU or simulator is required.
 
 ```sh
 python -m pip install Pillow
 python -m embodive replay
 ```
 
-To run the archived verification suite, use an isolated environment.
+Look for `g1_color_a` → `24|3|1` and `g1_color_b` → `34|2|1` under `recorded_handoffs`. To try sorting by hand, run `python -m embodive serve --port 18775` and open [the local demo](http://127.0.0.1:18775/).
+
+<details>
+<summary><strong>Verify the archive or run new physics trials</strong></summary>
+
+For the archived records, use a separate Python 3.13 environment with the [pinned dependencies](requirements-verify.txt).
 
 ```sh
 python -m pip install -r requirements-verify.txt
@@ -184,26 +161,20 @@ python -m embodive verify
 python -m embodive timing
 ```
 
-The repository does not ship licensed simulation assets, model weights or
-account credentials. See [the protocol](docs/PROTOCOL.md) for the official G1
-asset path and the separate Linux simulation environment.
+These commands check saved records. For new physics runs, follow the [Linux simulator setup](docs/PROTOCOL.md#g1-physics). Licensed simulator assets, model weights and credentials are excluded.
 
-## Repository map
+</details>
 
-- [`embodive/`](embodive/) — local contracts, mailbox, authorization and control
-- [`experiments/g1/`](experiments/g1/) — AgiBot G1 task adapters and scoring
-- [`experiments/x5/`](experiments/x5/) — RoboDojo-style tabletop fixtures
-- [`experiments/cloud/`](experiments/cloud/) — provider-facing archived adapters
-- [`experiments/README.md`](experiments/README.md) — experiment registry
-- [`tests/`](tests/) — protocol and evidence checks
-- [`research/`](research/) — dated research notes and evidence boundaries
+## Limitations
 
-Start with [`embodive/backend_mailbox.py`](embodive/backend_mailbox.py) for the
-replaceable-provider boundary and [`embodive/operator.py`](embodive/operator.py)
-for the original operator contract.
+All trials ran in simulation. The G1 task uses four blocks on a calibrated table. The two rules share one layout and reuse known motion patterns, so they cannot establish performance on unfamiliar scenes. No physical robot received commands.
 
-## License
+## Repository guide
 
-This repository currently has no explicit license file. Treat the code and
-archived media as research material until a license is added by the project
-owner.
+[**Framework**](embodive/) · [**G1**](experiments/g1/) · [**RoboDojo**](experiments/x5/) · [**Skydive**](experiments/cloud/) · [**Tests**](tests/) · [**Tools**](tools/)
+
+[Experiment map](experiments/README.md) · [Recorded data](evidence/) · [Experiment log in Chinese](docs/EXPERIMENTS.zh-CN.md) · [Contributing](docs/CONTRIBUTING.md) · `python -m embodive --help`
+
+### Acknowledgements
+
+The archived Skydive sessions used [Freefall](https://github.com/colonelpanic8/freefall), an unofficial client. See the [integration notes](docs/PROTOCOL.md#model-and-action-boundaries) for details. The [cover illustration](brand/social-preview.png) is AI-generated concept art.
