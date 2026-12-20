@@ -1,0 +1,22 @@
+{
+  "artifact": "media/r32_gate_demo.mp4",
+  "source_capture": "results/isaac/embodive_r32_right_approach_20261220_0742",
+  "duration_s": 12.0,
+  "fps": 30,
+  "resolution": [
+    1280,
+    720
+  ],
+  "purpose": "visualize the real RGB-D observation gate and its HOLD boundary",
+  "claim_boundary": "framework safety demonstration; not Skydive performance, task success, or physical-robot evidence",
+  "observed": {
+    "component_area_px": 14,
+    "confidence": 0.62,
+    "provider_dispatches": 0,
+    "lease_issued": false,
+    "joint_chunks": 0,
+    "physical_robot_commands": 0
+  },
+  "sha256": "f1280bd31f13ecfde64d8ff16ab76b23272bc549a458fc4edff662c72a2d5381",
+  "generated_from": "tools/media/r32_gate_movie.py"
+}

@@ -26,6 +26,7 @@ keeps its script, JSON result and research note separate.
 | R32-Q | `embodive/target_gate.py` + `tests/test_target_gate.py` | local image-candidate quality gate before lease/IK | weak approach candidate held at confidence 0.62; no solver or robot command |
 | R32-A | `embodive/lease_authority.py` + `tests/test_lease_authority.py` | pre-request observation gate plus post-response lease gate | weak candidate blocked before provider lease; nominal short lease and stale/hypothesis holds audited |
 | R32-A2 | `r32_preflight_gate_audit.py` | official RGB-D → pre-request observation gate | weak candidate dispatches zero provider calls; nominal candidate is permitted |
+| R32-D | `tools/media/r32_gate_movie.py` | official RGB-D candidate → observation gate → HOLD visualization | 12-second reproducible safety-boundary demo; no provider, IK or robot command |
 
 Isaac runs belong under `G1-GenieSim/results/<run-tag>`. Contract-only JSON
 belongs under `g1_v24/next/results`. A result is not a visual closed-loop claim

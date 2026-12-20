@@ -136,6 +136,18 @@ The visual model proposes intent. Embodive keeps the remote-control authority lo
 
 The current R32 record contains **87 server tests**. It includes request-bound RGB-D media, an isolated stdlib pixel provider, replay and truth-injection rejection, dynamic calibration seams and a target-quality gate. An official wrist capture after a scripted approach still failed to show a task target, and the official head camera produced invalid depth. Those are retained as negative sensor evidence. The ten-hypothesis G1 plan gate therefore held before producing any joint chunk.
 
+### Latest framework artifact
+
+[![R32 observation gate demo](media/figures/r32_gate_demo.jpg)](media/r32_gate_demo.mp4)
+
+[Watch the 12-second R32 safety-boundary demo](media/r32_gate_demo.mp4) · [machine-readable summary](results/r32_gate_demo.json)
+
+This clip uses the official Isaac RGB-D frame from the approach capture. The local
+candidate was only **14 pixels** at confidence **0.62**, so the observation gate
+held it before provider dispatch. The trace records **0 provider calls, 0 joint
+chunks and 0 physical robot commands**. It is a framework safety demonstration,
+not a Skydive performance or task-success result.
+
 See the [operator architecture](docs/OPERATOR_ARCHITECTURE.md), [framework architecture](docs/ARCHITECTURE.md), [R32 research note](research/R32.md) and [experiment registry](experiments/README.md).
 
 ## Quickstart

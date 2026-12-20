@@ -136,6 +136,14 @@ G1 视频根据记录的仿真位姿重建。图 1 的分组决策使用外部�
 
 当前 R32 记录包含 **87 个服务器测试**，覆盖请求绑定的 RGB-D 媒体、隔离的标准库像素提供方、回放和真值注入拒绝、动态标定接口以及目标质量门。官方 approach 腕部采集仍未拍到任务目标，官方头部相机的深度也无效，这些结果作为负向传感器证据保留。十个 G1 姿态假设因此在产生关节块前全部 `HOLD`。
 
+### 最新框架成果
+
+[![R32 观测门演示](media/figures/r32_gate_demo.jpg)](media/r32_gate_demo.mp4)
+
+[观看 12 秒 R32 安全边界演示](media/r32_gate_demo.mp4) · [机器可读摘要](results/r32_gate_demo.json)
+
+视频使用官方 Isaac RGB-D approach 采集的真实帧。局部候选只有 **14 像素**、置信度为 **0.62**，因此在发送给后端之前就被观测门置为 `HOLD`。追踪记录显示 **0 次后端调用、0 个关节块、0 条真机指令**。这是框架安全边界演示，不是 Skydive 性能或任务成功率结果。
+
 参见[操作者架构](docs/OPERATOR_ARCHITECTURE.zh-CN.md)、[框架架构](docs/ARCHITECTURE.zh-CN.md)、[R32 研究记录](research/R32.md)和[实验目录](experiments/README.md)。
 
 ## 快速上手
