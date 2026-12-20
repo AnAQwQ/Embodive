@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw, ImageFont
 import subprocess, json, hashlib, math, os, textwrap
 
 ROOT=Path(__file__).resolve().parents[2]
-frame_path=ROOT/'results/isaac/rgb_preview.png'
+frame_path=ROOT/'media/figures/r32_approach_rgb.png'
 out_dir=ROOT/'media/r32_gate_frames'
 out_video=ROOT/'media/r32_gate_demo.mp4'
 out_thumb=ROOT/'media/figures/r32_gate_demo.jpg'
@@ -86,6 +86,7 @@ sha=hashlib.sha256(out_video.read_bytes()).hexdigest()
 summary={
   'artifact':'media/r32_gate_demo.mp4',
   'source_capture':'results/isaac/embodive_r32_right_approach_20261220_0742',
+    'source_frame_artifact':'media/figures/r32_approach_rgb.png',
   'duration_s':12.0,'fps':fps,'resolution':[W,H],
   'purpose':'visualize the real RGB-D observation gate and its HOLD boundary',
   'claim_boundary':'framework safety demonstration; not Skydive performance, task success, or physical-robot evidence',

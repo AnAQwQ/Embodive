@@ -1,6 +1,7 @@
 {
   "artifact": "media/r32_gate_demo.mp4",
   "source_capture": "results/isaac/embodive_r32_right_approach_20261220_0742",
+  "source_frame_artifact": "media/figures/r32_approach_rgb.png",
   "duration_s": 12.0,
   "fps": 30,
   "resolution": [
@@ -17,6 +18,6 @@
     "joint_chunks": 0,
     "physical_robot_commands": 0
   },
-  "sha256": "f1280bd31f13ecfde64d8ff16ab76b23272bc549a458fc4edff662c72a2d5381",
+  "sha256": "c33962bdd5cf35067c3cf16bc2d9b9a578381d70cfed1d01a5ec46238fd6d24d",
   "generated_from": "tools/media/r32_gate_movie.py"
 }
