@@ -43,5 +43,7 @@
     "The installed NVIDIA forward helper is used for offline assignment and projection cross-check, so this is same-render diagnostic evidence, not independent lens validation.",
     "One extra red component was detected and rejected by the frozen 12 px assignment gate. Positive finite depth (>1e-8) was required.",
     "No fitting, provider request, lease, IK call, or robot command was performed."
-  ]
+  ],
+  "status": "superseded_for_depth_unit_semantics",
+  "superseded_by": "evidence/r32_quad_calibration_v2/manifest.json"
 }
