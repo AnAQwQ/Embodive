@@ -50,5 +50,6 @@
     "One extra red component was detected and rejected by the frozen 12 px assignment gate. Positive finite depth (>1e-8) was required.",
     "Replicator distance_to_image_plane is recorded as float32 metres. meters_per_scene_unit=1.0 is retained as scene metadata, not multiplied into the AOV.",
     "No fitting, provider request, lease, IK call, or robot command was performed."
-  ]
+  ],
+  "git_parent": "f25a191"
 }
