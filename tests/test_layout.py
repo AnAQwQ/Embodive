@@ -56,6 +56,13 @@ class Layout(unittest.TestCase):
                             "embodive.bridge, trace_chunks; real_batch.prepare('g1_color_a')"],
                            cwd=dest, check=True)
             self.assertFalse((dest / "experiment").exists())
+            demo = json.loads(subprocess.check_output(
+                [sys.executable, "-B", "-S", "-m", "embodive.temporal"], cwd=dest))
+            self.assertEqual(demo["visible_swap"]["KEEP"]["decision"], "middle")
+            self.assertEqual(demo["covered_swap"]["KEEP"]["decision"], "hold")
+            self.assertEqual(demo["covered_swap"]["RETRY"]["decision"], "left")
+            self.assertEqual(demo["covered_swap"]["OTHER"]["allowed"], ["right"])
+            self.assertFalse(demo["covered_swap"]["FIRST_OTHER"]["allowed"])
             for task in ("g1_color_a", "g1_color_b"):
                 run = dest / "head_camera" / task
                 episode = run / "results/episode"

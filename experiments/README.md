@@ -1,26 +1,32 @@
-# Experiments
+# Experiment registry
 
-[Framework](../embodive/) · [Results](../README.md#experiments) · [Reproduction guide](../docs/PROTOCOL.md) · [中文实验手册](../docs/EXPERIMENTS.zh-CN.md)
+The server copy is the execution source for Embodive experiments. Each run
+keeps its script, JSON result and research note separate.
 
-| Question | Start here | Evidence |
-| :--- | :--- | :--- |
-| How does a reply become a sorting plan? | [First reply](cloud/real_batch.py) → [handoff](cloud/cloud_campaign.py) → [G1 planning](g1/g1_bins.py) | [A](../evidence/live_g1_color_a/) · [B](../evidence/live_g1_color_b/) |
-| What did the native G1 camera see? | [RTX capture, cloud answers and resets](head_camera/) | [RGB frame](../evidence/g1_head01/run03/head.png) · [Runs](../evidence/g1_head01/) |
-| Did the robot actually carry each block? | [Contact and placement checks](g1/g1_bins_sim.py) | [Open-gripper control](../evidence/bins_audit.json) |
-| Can a new grasp rescue a miss? | [Recovery](g1/g1_recover.py) · [RGB localization](g1/g1_relocate.py) | [Paired trials](../docs/RECOVERY.md) |
-| How long does a local run take? | [G1 timer](g1/g1_timed.py) | [Four repeats](../docs/TIMING.md) |
-| How does X5 perform in RoboDojo? | [Policy](x5/x5_policy.py) · [Environment](x5/x5_env.py) · [Suite](x5/x5_suite.py) | [Six layouts](../evidence/x5_reference01/results.json) |
-| Can we compare X5 to Skydive-RUA? | [Archive checker](../tools/check_robodojo.py) | [Protocol differences](../docs/MATCHING.md) |
-| What happens when requests are slow? | [Action queue](scheduling/trace_chunks.py) · [Scripted cup test](scheduling/isaac_chunks.py) | [Injected delays](../evidence/cup.json) |
+| ID | Entry point | Scope | Evidence status |
+| --- | --- | --- | --- |
+| R27 | `operator_boundary_audit.py` | operator boundary and identity fixtures | passed local/server unit audit |
+| R28 | `live_intent_stream_audit.py` | latest-wins mailbox and epoch gates | passed CPU protocol audit |
+| R29 | `nonce_adapter_audit.py` | request nonce and stale response binding | passed CPU protocol audit |
+| R30 | `live_intent_isaac.py` | official G1 asset smoke run | native grasp passed, open-loop |
+| R31 | `live_intent_r31_fair.py` | paired stale-intent fault schedule | protocol safety smoke only |
+| R32 | `r32_contract_audit.py` | semantic lease and local replan contract | 10/10 CPU audit passed |
+| R32 | `r32_official_manifest_audit.py` | official ten-layout hash split | 10 unique layout digests |
+| R32 | `r32_matrix_dryrun.py` | episode-level reporting harness | toy dry-run only |
+| R32-M | `r32_backend_mailbox_audit.py` | one-active plus one-latest-pending mailbox, stale-response rejection and trace integrity | CPU-only protocol audit, no provider or robot contacted |
+| R32-S | `r32_semantic_loop_audit.py` | redacted frame → semantic proposal → local lease → replanning → HOLD | CPU-only end-to-end protocol audit, no visual or robot claim |
+| R32-I | `r32_isaac_camera_smoke.py` | official G1 RGB-D render, calibration and raw capture archive | right-wrist RGB-D valid, head-camera all-invalid capture rejected |
+| R32-I2 | `r32_isaac_camera_smoke.py` (`EMBODIVE_CAMERA_PHASE=approach`) | official right-wrist RGB-D after scripted approach phase | render valid, target still outside useful wrist-camera view; no task claim |
+| R32-B | `r32_real_rgbd_mailbox_loop.py` | archived RGB-D → anonymous tracker → allowlist view → replay proposal → local replan | sensor-model bridge passed, no Skydive or robot command |
+| R32-P | `r32_isolated_provider_audit.py` | stdlib-only provider process → semantic mailbox → local lease/replan, with forbidden-truth injection | isolation and authority audit passed, no Skydive or robot command |
+| R32-M | `r32_media_channel_audit.py` | request-bound RGB-D capability grant → atomic bundle fetch → expiry/replay rejection | media-boundary audit passed, no Skydive or robot command |
+| R32-V | `r32_pixel_provider_audit.py` | adapter-consumed RGB-D bytes → isolated stdlib pixel provider → mailbox → local replan | pixel audit passed; approach candidate held by target gate, no Skydive or robot command |
+| R32-K | `r32_g1_ik_plan_gate.py` + `tests/test_g1_ik_adapter.py` | semantic lease → local calibration → official seven-DoF solver candidate → bounded joint chunk | safety gate held on all ten orientation hypotheses, no executable plan |
+| R32-K2 | `JointStateCalibration` in `embodive/g1_ik_adapter.py` + `tests/test_g1_ik_adapter.py` | complete current joint state → local camera-to-base resolver → IK seam | state-bound resolver unit audit passed; no simulator truth or robot command |
+| R32-Q | `embodive/target_gate.py` + `tests/test_target_gate.py` | local image-candidate quality gate before lease/IK | weak approach candidate held at confidence 0.62; no solver or robot command |
+| R32-A | `embodive/lease_authority.py` + `tests/test_lease_authority.py` | pre-request observation gate plus post-response lease gate | weak candidate blocked before provider lease; nominal short lease and stale/hypothesis holds audited |
 
-## Running the scripts
-
-For offline playback and verification, work in the source checkout. The [three camera views](../tools/media/g1_views.py) and other media tools use recorded data.
-
-```sh
-python -m embodive replay
-python -m embodive timing
-python -m embodive verify
-```
-
-Some scripts have exact byte hashes in the original protocols. They also import sibling files and locate simulator assets relative to the working directory. For fresh simulation trials, [prepare a separate workspace](../docs/PROTOCOL.md#lab-workspace). Its layout reproduces those paths without moving the source files. The [fixture helpers](fixture/) still require a separate Isaac Sim installation and robot assets.
+Isaac runs belong under `G1-GenieSim/results/<run-tag>`. Contract-only JSON
+belongs under `g1_v24/next/results`. A result is not a visual closed-loop claim
+until its report names the official RGB-D render source, calibration digest,
+provider-input redaction scan and independent layout split.

@@ -62,6 +62,9 @@ def prepare(directory):
                 copy_verified(script, work / script.name)
     for name in ("__init__.py", "bridge.py", "motion.py", "draw.py", "table.py"):
         copy_verified(ROOT / "embodive" / name, work / "embodive" / name)
+    for name in ("__init__.py", "__main__.py", "association.py", "session.py"):
+        path = Path("embodive", "temporal", name)
+        copy_verified(ROOT / path, work / path)
     for name in ("g1_input.jpg", "end_a.jpg", "end_b.jpg", "end_open.jpg"):
         copy_verified(ROOT / "media" / name, work / "media" / name)
     for file in (ROOT / "evidence").rglob("*"):

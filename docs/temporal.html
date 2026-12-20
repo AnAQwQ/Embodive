@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Embodive · Following a moving target</title>
+<style>
+:root {--ink:#102c31;--muted:#496065;--bg:#f6f7f4;--sea:#02695c;--line:#d8dfd9;--dim:#e7ede8;--warm:#a34925;--mint:#aff0c9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+main,header,footer{max-width:1224px;margin:auto;padding:0 42px}button,a{font:inherit;color:inherit}button{border:0;cursor:pointer;background:none;padding:0;text-align:left}a{text-underline-offset:4px}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #0570d2;outline-offset:4px}
+header>div,.between{display:flex;align-items:center;justify-content:space-between;gap:18px}header>div{height:78px;border-bottom:1px solid var(--line)}header img{width:151px;display:block}
+.pill{font-size:14px;font-weight:600;border:1px solid #a2b8b1;border-radius:30px;padding:6px 16px;background:#fcfdfb}button:hover{color:var(--sea)}
+.eyebrow,.tag,.digit{font:600 12px/1.4 "Cascadia Mono",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
+.eyebrow{color:var(--sea);margin:0 0 12px;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sea)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,4.3vw,61px);letter-spacing:-.049em;line-height:1.13;max-width:1120px;font-weight:700}
+:lang(zh) h1{letter-spacing:-.028em;font-size:clamp(32px,4.3vw,55px);line-height:1.28}h2{font-size:clamp(25px,3vw,37px);line-height:1.2;margin:9px 0 16px;letter-spacing:-.026em}p{color:var(--muted)}
+.hero{padding:46px 0 29px}.hero p{font-size:clamp(16px,1.4vw,20px);max-width:900px;line-height:1.6;margin-top:16px}
+.movie{display:grid;grid-template-columns:2.06fr 1fr;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:white}
+video{width:100%;aspect-ratio:1080/672;display:block;background:#f1f3f1;margin:auto;object-fit:contain}
+aside{padding:20px 24px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.tag{color:var(--muted);font-size:12px}.chap{display:grid;grid-template-columns:48px auto;gap:8px;align-items:start;flex:1;padding:15px 5px;border-bottom:1px solid var(--line);width:100%}
+.chap:last-child{border:0}.chap small{font-size:13px;color:var(--muted);line-height:1.45;margin-top:6px;display:block}.chap strong{font-size:17px;line-height:1.35;display:block}.digit{letter-spacing:0;color:var(--muted);margin-top:3px}
+.chap[aria-current=true] .digit,.chap[aria-current=true] strong{color:var(--sea)}.chap[aria-current=true] .digit{background:#daf2e5;border-radius:5px;text-align:center;padding:2px;margin-top:1px}
+.legend{color:var(--muted);font-size:14px;margin-top:14px}.block{padding:54px 0;border-bottom:1px solid var(--line)}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);color:white;border-radius:17px;margin-top:26px;padding:27px 14px}
+.stage{padding:0 21px;border-right:1px solid #456265}.stage:last-child{border:0}.stage .tag{color:var(--mint)}.stage b{display:block;margin:12px 0 6px;font-size:20px;line-height:1.3}.stage p{font-size:15px;color:#c5d9d8}
+.explore{display:grid;grid-template-columns:1fr 1.22fr;gap:34px;margin-top:28px}.list{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.controls>.tag:nth-of-type(2){display:block;margin-top:24px}
+.options{border-radius:9px;padding:9px 13px;background:white;border:1px solid var(--line);font-size:15px;line-height:1.4}.options[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}
+#slots{padding:23px;border:1px solid var(--line);border-radius:16px;background:white}.slots{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);margin:19px 0 20px}
+.slot{text-align:center;padding:17px 6px;background:var(--bg);border:1px solid var(--line);border-radius:11px;font-size:13px;color:var(--muted)}.slot strong{font-size:28px;display:block;line-height:1.25;color:var(--ink);margin:2px}
+.yes{background:#d2f6df;border-color:var(--sea);color:var(--sea)}.yes strong{color:var(--sea)}#why{font-size:15px;min-height:51px}#judgment{font-size:19px;font-weight:700}
+.bars{margin:25px 0}.series{display:grid;grid-template-columns:230px 1fr 103px;gap:18px;margin:18px 0;align-items:center;font-size:15px}
+.rail{height:18px;border-radius:4px;background:#e6ebe7}.rail div{height:100%;background:#78918a;border-radius:4px}.series:last-child .rail div{background:var(--sea)}.series b{font-variant-numeric:tabular-nums;text-align:right}
+footer{padding:30px 42px 60px;font-size:14px;color:var(--muted)}footer>div{display:flex;flex-wrap:wrap;gap:22px}footer a{font-weight:600}
+#lang{white-space:nowrap}.topmeta{display:flex;gap:20px;align-items:center}
+@media(max-width:890px){.movie,.explore{grid-template-columns:1fr}aside{border:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;column-gap:16px}aside>.tag{grid-column:1/-1}.chap:nth-last-child(2){border:0}.stages{grid-template-columns:1fr 1fr;row-gap:24px}.stage:nth-child(even){border-right:0}.series{grid-template-columns:170px 1fr 95px;gap:9px}}
+@media(max-width:580px){main,footer,header{padding-right:19px;padding-left:19px}header img{width:126px}header>div{height:65px}.topmeta>.tag{display:none}.hero{padding:31px 0 22px}.block{padding:36px 0}aside{padding:18px;display:block}.chap:nth-last-child(2){border-bottom:1px solid var(--line)}.chap{padding:13px 0}.stages{grid-template-columns:1fr;padding:22px 2px}.stage{border:0}.stage b{margin:6px 0}.series{grid-template-columns:1fr 83px;gap:6px}.rail{grid-row:2;grid-column:1/-1}.slots{gap:6px}.slot strong{font-size:22px}#slots{padding:17px}.legend{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div><img alt="Embodive" src="../brand/Embodive-bod.svg"><div class="topmeta"><span class="tag">G1_120s &nbsp; / &nbsp; SIMULATION</span><button id="lang" class="pill">简体中文</button></div></div></header>
+<main>
+<section class="hero"><div class="eyebrow">Embodive &nbsp; / &nbsp; Temporal control</div>
+<h1 data-copy="title"></h1><p data-copy="intro"></p></section>
+<section class="movie"><video id="clip" controls playsinline preload="metadata" poster="../media/temporal/first.jpg" src="../media/temporal/object-identity.mp4"></video>
+<aside id="chapters"><div class="tag" data-copy="chapters"></div></aside></section>
+<p class="legend" data-copy="camera"></p>
+<section class="block"><div class="eyebrow" data-copy="framework"></div><h2 data-copy="who"></h2>
+<div id="stages" class="stages"></div>
+<p class="legend" data-copy="scope"></p></section>
+<section class="block"><div class="eyebrow" data-copy="try"></div><h2 data-copy="choose"></h2><p data-copy="hint"></p>
+<div class="explore"><div class="controls"><span class="tag" data-copy="history"></span><div class="list" id="motion"></div>
+<span class="tag" data-copy="ask"></span><div class="list" id="rules"></div></div>
+<div id="slots" aria-live="polite"><div class="tag" data-copy="allowed"></div><div id="objects" class="slots"></div>
+<div id="judgment"></div><p id="why"></p></div></div><p class="legend" data-copy="interactive"></p></section>
+<section class="block"><div class="eyebrow" data-copy="data"></div><h2 data-copy="gains"></h2><p data-copy="protocol"></p>
+<div class="bars" id="results"></div><p data-copy="control"></p><p class="legend" data-copy="limits"></p></section>
+</main>
+<footer><div><a href="../media/temporal/object-identity.mp4" data-copy="open"></a><a href="../embodive/temporal/association.py" data-copy="binding"></a><a href="../embodive/temporal/session.py" data-copy="guard"></a><a href="../tests/test_temporal.py" data-copy="tests"></a></div></footer>
+<script>
+"use strict";
+const $=x=>document.getElementById(x);
+const copy={
+title:["Keep tracking while the model thinks.","模型还在读指令，机器人已经在追踪。"],
+intro:["After a missed grasp, should the gripper follow the original box or pick the one now on the left? Embodive lets an interpreter specify the rule. Local camera history tells the controller which actions still fit.","抓空后，是继续找原来那件，还是重选现在最左的一件？Embodive 让模型解释这条规则，再用本地观测判断哪些抓位仍符合要求。"],
+chapters:["Four simulation clips · 40.8 s","四段物理仿真 · 40.8 秒"],
+camera:["Left shows the overhead camera with labels added for viewing. The right camera is reserved for review. Each clip reruns a scored trajectory with the same contact and motion records. The last frame is held for one second.","左侧是俯视相机，字母仅为演示标注。右侧全景只供复核。各段按原仿真重新运行，运动和接触记录逐步核对一致，最后一帧停留一秒。"],
+framework:["Architecture","运行架构"],who:["The model selects a rule. Local control decides when to close.","模型选择规则，本地决定何时闭爪。"],
+scope:["The runtime accepts a replaceable interpreter. These four clips isolate the motion policy with a prescribed intent. They contain no live Skydive calls.","解释器可以替换。上面四段视频用预设意图单独验证运动策略，未调用在线 Skydive。"],
+try:["Try the decision","交互演示"],choose:["One view, different instructions","同一画面，不同指令"],
+hint:["The first frame shows A, B and C from left to right. Only A and B can exchange places. Change the history and the rule to inspect the permitted slots at retry.","开场从左到右为 A、B、C，只有 A 和 B 会换位。切换观测和指令，查看重试时有哪些可选抓位。"],
+history:["01   What did the camera see?","01   相机看到了什么"],ask:["02   Which task is active?","02   当前指令"],allowed:["Possible identities at retry · green means permitted","重试时可能的身份 · 绿色表示可以选择"],
+interactive:["This interactive example computes the common choices for the illustrated cases. It does not run a new simulation or send a request.","交互区根据示例中的身份可能性计算共同允许的选择。不会重新运行仿真，也不会发出请求。"],
+data:["B1 · Development evidence","B1 · 开发集证据"],gains:["What changes the delivery rate?","哪项改动提高了送达率？"],
+protocol:["Eight layouts, five motion and visibility conditions and five requests gave 200 cases per method. In 168 cases a delivery was required. The other 32 required a stop because the original item could no longer be identified.","8 个布局、5 种运动和可见条件、5 条指令，每种方法 200 局。其中 168 局必须送达，另外 32 局因原件身份无法确定，必须停手。"],
+control:["All six methods stopped in the 32 mandatory cases. A cautious velocity tracker and local one-to-one elimination matched full enumeration on every delivery. The always-stop control delivered none.","六种方法在 32 个必须停手的场景中都停住了。保守速度跟踪、局部一一消元和完整枚举的送达结果逐例相同。始终停止的对照组送达 0 件。"],
+limits:["CPU MuJoCo with two AgiBot G1_120s collision pads on a Cartesian gripper. Physics 500 Hz, servo 100 Hz, camera 20 Hz during tracking. Results cover one physical delivery per request in a calibrated cell. They do not measure a full arm, real hardware, general language understanding or relative VLA performance.","CPU MuJoCo 使用智元 G1_120s 的两个指垫碰撞网格，驱动机构为笛卡尔夹具。物理 500 Hz，控制 100 Hz，跟踪时相机 20 Hz。每条指令只验收一次物理送达。这些结果不代表整臂、真机、开放语言理解或相对 VLA 的性能。"],
+open:["Open video","打开视频"],binding:["Identity tracking","身份跟踪"],guard:["Command lifecycle","指令与撤销"],tests:["Tests","测试"]};
+const sections=[
+[0,["Follow the original","跟住原件"],["A moves to the middle. Its identity is still known.","A 移到了中间，身份依然清楚。"]],
+[11.7,["Stop when identity is lost","看不清原件就停"],["Both left positions could contain A.","左边两个位置都可能是 A。"]],
+[16.65,["Avoid the original","避开原件"],["The right-hand item C remains eligible.","仍能确定右边的 C 符合要求。"]],
+[28.35,["Revoke a queued grasp","途中改令"],["A new instruction cancels the open-hand approach.","新指令使之前的接近动作失效。"]]];
+const stages=[
+[["Read intent","理解指令"],["Return the retry rule, direction and next color, or request a stop.","只返回重试规则、方向、下一件颜色，或请求停手。"]],
+[["Track locally","本地跟踪"],["Keep feasible identities at the initial and retry events while the reply is in flight.","等待回复期间，保留开场和重试两个时刻的可能身份。"]],
+[["Authorize once","单步许可"],["Every possible history must allow the chosen slot. A new instruction cancels the old permit.","所有可能历史都得允许这个抓位。收到改令立即撤销旧许可。"]],
+[["Check delivery","验证送达"],["Check gripper opening locally. A separate scorer verifies lift, release and stability.","本地检查指距，独立评分器验收抬升、释放和稳定落位。"]]];
+const C=(en,zh)=>language?zh:en;
+let language=location.hash==="#zh"?1:0,h=2,r=0;
+const seq=[["ABC"],["BAC"],["ABC","BAC"]];
+const labels=[["Visible return","看清返回"],["Visible exchange","看清换位"],["Hidden motion","遮挡过程"]];
+const requests=[["Keep A","仍取 A"],["Leftmost at retry","重试时最左"],["Any except A","任意非 A"],["Leftmost except A","排除 A 后最左"],["Any item","任选一件"]];
+function menu(id,items,n,change){$(id).replaceChildren(...items.map((s,i)=>{let b=document.createElement("button");b.textContent=s[language];b.className="options";b.setAttribute("aria-pressed",String(i===n));b.onclick=()=>{change(i);choose();$(id).children[i].focus({preventScroll:true})};return b}))}
+function choose(){
+ menu("motion",labels,h,n=>h=n);menu("rules",requests,r,n=>r=n);
+ const sets=seq[h].map(s=>{let other=[0,1,2].filter(i=>s[i]!=="A");return [[s.indexOf("A")],[0],other,[other[0]],[0,1,2]][r]});
+ const ok=[0,1,2].filter(i=>sets.every(s=>s.includes(i)));
+ const names=[C("Left","左"),C("Center","中"),C("Right","右")];
+ $("objects").innerHTML=names.map((s,i)=>'<div class="slot '+(ok.includes(i)?"yes":"")+'">'+s+'<strong>'+[...new Set(seq[h].map(v=>v[i]))].join(" / ")+'</strong></div>').join("");
+ $("judgment").textContent=ok.length?C("Allowed · ","可选位置 · ")+ok.map(i=>names[i]).join(" / "):C("Hold the gripper open","保持张开，暂停抓取");
+ $("judgment").style.color=ok.length?"var(--sea)":"var(--warm)";
+ let reason=h===2?
+ [C("A may be left or center. Neither choice is justified.","A 可能在左也可能在中间，任选一个都可能认错。"),C("The current position is visible even though the identity is ambiguous.","身份有歧义，当前最左的位置依然可见。"),C("Only C is guaranteed to be different from A.","只有右侧的 C 确定不是 A。"),C("If A is left, pick center. If A is center, pick left. C never qualifies.","如果 A 在左边，应取中间。如果 A 在中间，应取左边。两种情况都不该取 C。"),C("All three items satisfy this request.","三件都满足要求。")][r]:
+ C("The continuous view gives one assignment at retry, "+seq[h][0].split("").join(" · ")+".","连续观测下，重试时的身份顺序为 "+seq[h][0].split("").join(" · ")+"。");
+ $("why").textContent=reason;
+}
+function highlight(){let at=$("clip").currentTime;document.querySelectorAll(".chap").forEach((b,i)=>b.setAttribute("aria-current",String(at>=sections[i][0]&&(!sections[i+1]||at<sections[i+1][0]))))}
+function draw(){
+ document.documentElement.lang=language?"zh-CN":"en";$("lang").textContent=C("简体中文","English");
+ document.querySelectorAll("[data-copy]").forEach(el=>el.textContent=copy[el.dataset.copy][language]);
+ document.querySelectorAll(".chap").forEach(el=>el.remove());
+ sections.forEach(([t,name,body])=>{let b=document.createElement("button");b.className="chap";b.innerHTML='<span class="digit">00:'+String(Math.floor(t)).padStart(2,"0")+'</span><span><strong>'+name[language]+'</strong><small>'+body[language]+'</small></span>';b.onclick=()=>{$("clip").currentTime=t+.01;$("clip").play().catch(()=>{});highlight()};$("chapters").appendChild(b)});
+ $("stages").innerHTML=stages.map(([a,b],i)=>'<div class="stage"><div class="tag">0'+(i+1)+'</div><b>'+a[language]+'</b><p>'+b[language]+'</p></div>').join("");
+ $("results").innerHTML=[[C("First and last frames","只看首尾两帧"),80],[C("Wait for every identity","等所有身份都确定"),120],[C("Task-specific tracking","按任务判断可选抓位"),168]].map(([k,v])=>'<div class="series"><span>'+k+'</span><div class="rail"><div style="width:'+(v/168*100)+'%"></div></div><b>'+v+' / 168</b></div>').join("");
+ choose();highlight()
+}
+$("lang").onclick=()=>{language=1-language;draw()};
+$("clip").addEventListener("timeupdate",highlight);draw();
+</script></body></html>

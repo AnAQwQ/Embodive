@@ -13,6 +13,60 @@
   <a href="docs/PROTOCOL.md"><img src="brand/isaac.svg" alt="Isaac Sim 6.2 and 5.1"></a>
 </p>
 
+## 框架一览
+
+Embodive 位于视觉智能体和机器人之间。Skydive 是可替换的云端解释器，
+只提出受限意图。物体身份、时序关联、几何安全、截止时间、动作、撤销和
+最终验收都留在机器人侧。
+
+```text
+RGB / 深度 ──► 本地感知 + 身份历史
+                       │
+任务文本 ──► Skydive 或其他后端 ──► 受限候选意图
+                       │              （没有执行权）
+                       └──► 本地拒绝、几何守卫、时间票据
+                                    │
+                            串行控制器
+                                    │
+                       接触 / 放置 / 恢复审计
+```
+
+后端通过意图边界替换。答案缺失、过期、冲突或撤销都会变成 `WAIT`。
+时序核心维护有限的可能置换，不会把历史决策当成当前动作。只有所有剩余
+解释都同意下一步安全动作时才继续。请看[时序控制交互说明](docs/temporal.html)
+和[复现实验协议](docs/PROTOCOL.md)。
+
+R32 新增了后端无关的邮箱和审计。每个场景 epoch 最多保留一个在途请求和
+一个最新待发送请求。云端取消是尽力而为，旧答、重复答、过期答和跨 epoch
+答复只能进入单调时钟 trace，不能进入控制器。`ReplayBackend` 可以在不访问
+网络的情况下注入延迟、丢答、重复答和取消竞态。
+
+最新的 R32-I/R32-B 已在官方 G1 右腕相机上完成真实 RGB-D 归档。适配器会拒绝
+全黑图像、全无效深度、相机键不一致和形状不一致的帧。通过校验的帧进入匿名
+tracker、allowlist provider view、语义邮箱和本地重规划，旧观测或假设变化会
+进入 `HOLD`。这仍是带回放后端的传感器模型桥接审计，不是 Skydive 性能或真机
+成功率。
+R32-P 又增加了 stdlib-only 的隔离 Provider 边界。输入不含仿真路径或真值字段，
+注入 `sim_pose` 会在本地执行前被拒绝。R32-M 把 RGB-D 作为一个请求级媒体授权，
+绑定 request、audience 和 frame，并原子地拒绝过期与重放。两项审计都只验证权限
+和传输契约，`physical_robot_commands=0`，不代表 Skydive 性能或视觉任务成功率。
+R32-V 进一步让隔离的 stdlib Provider 真正消费同一份 RGB-D 字节并校验摘要，
+再把语义提案交给本地重规划。这仍是传感器模型契约结果，不是 Skydive 调用、任务
+成功率或真机结果。
+R32-K 在语义租约之后加入了本地 G1 IK 适配边界。它要求 calibration、当前七个
+关节状态和任务侧的接近姿态，再调用注入的 IK solver，并通过关节 envelope 限幅。
+测试确认目标扰动会改变动作块，缺少 calibration 会 `HOLD`。右腕相机还缺动态的
+camera-to-base 运动学，所以这仍是适配器契约结果，不是可执行 G1 策略。
+随后用官方 `UsdIKFKSolver` 做了只规划不执行的硬门。归档帧里的 11 像素启发式
+track 在十组 yaw/tilt 候选下全部 `HOLD/ik_infeasible`，没有接受关节动作块，也没有
+机器人命令。修好感知目标和右腕相机动态运动学前，不启动配对任务批次。
+
+模块边界见[框架结构说明](docs/ARCHITECTURE.zh-CN.md)，操作者契约见[操作者架构](docs/OPERATOR_ARCHITECTURE.zh-CN.md)。
+
+当前结果分开记录。本地 CPU 实验验证守卫和时序，Freefall 兼容的媒体路径
+保持离线。这里不暗示 OpenAI Skydive 有公开 API，也不允许云端回答直接写入
+机器人状态。
+
 <p align="center">
   <a href="README.md"><kbd> English </kbd></a> &nbsp; <strong>简体中文</strong>
 </p>
@@ -43,7 +97,13 @@
 
 以上 G1 视频按仿真位姿记录重建，原始决策使用[外部俯视图](media/g1_input.jpg)。另见[原生 RTX 头部相机实验](docs/EXPERIMENTS.zh-CN.md#原生头部相机)。[对比两条指令](media/cloud_g1.mp4) · [观看抓空恢复](evidence/recovery_eval1/retry1.mp4)
 
+R32 的官方腕部相机采集已经能得到有效 RGB-D，但在执行脚本化 approach 阶段后，画面仍主要包含机器人本体和夹爪，没有可用的任务目标。当前红色启发式检测器选中了 14 个像素的夹爪区域。这是一次有效传感器渲染和负向感知证据，不计入任务成功率，也不会被当作 IK 成功。
+
+本地 G1 IK 适配器也已加入状态绑定的标定解析接口。只有拿到完整的当前七关节状态，本地运行时才会重新得到腕部相机到基座的变换，然后进入 IK 和动作块限制。云端提供方仍然不能返回关节指令。
+
 ## 框架如何工作
+
+控制面现在有两道本地门。`ObservationAuthority` 在请求云端前拦截弱候选和旧帧，`LeaseAuthority` 在响应后再次检查，只有通过后才建立短时语义租约。IK 和动作限制仍是独立的第三道边界。
 
 给 Skydive 一张没有编号的桌面图，再告诉它「青色和黄色放一起，紫色放左边，橙色放右边」。这次它的完整回复只有 `13|2|4`。
 
@@ -57,6 +117,12 @@
 [智能体接口](embodive/agent_api.py) · [运动规划](experiments/g1/g1_bins.py) · [抓空恢复](experiments/g1/g1_recover.py) · [物理评分](experiments/g1/g1_bins_sim.py)
 
 归档实验通过非官方客户端 [Freefall](https://github.com/colonelpanic8/freefall) 连接 Skydive，关节指令全部由本地生成。[相机说明](docs/PROTOCOL.md#camera-path)
+
+我们又核验了一次官方头部相机。RGB 有内容，但深度缓冲区全部无效（`depth_finite_fraction=0.0`），因此在传感器边界就拒绝了这次输入。记录保存在 `results/isaac/embodive_r32_head_capture_20261220_0815/`，没有调用提供方，也没有发送机器人指令。
+
+同一个目标质量门也接入了隔离像素提供方审计。approach 数据包仍被完整消费和验签，但置信度只有 `0.62`，本地在重新规划前就以 `target_component_too_small` 进入 `HOLD`，媒体重放和仿真真值注入仍会被拒绝。
+
+新的目标质量门会在 IK 前拒绝弱候选。approach 采集中的候选置信度只有 `0.62`，十个官方求解器姿态假设全部保持 `HOLD`，没有产生关节块，也没有机器人指令。
 
 ## 任务耗时
 
