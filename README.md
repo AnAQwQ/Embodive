@@ -134,7 +134,7 @@ A separate [development retest](evidence/revision_a/results.json) passed 1/2. Th
 
 The visual model proposes intent. Embodive keeps the remote-control authority local. `ObservationAuthority` checks freshness, target quality and view validity before a provider request. `LeaseAuthority` repeats the checks after a response, then issues only a short semantic lease. The G1 adapter resolves state-bound camera kinematics, solves local IK and bounds an interruptible joint chunk. A provider never returns joints, torques or simulator truth.
 
-The current R32 record contains **96 server tests**. It includes request-bound RGB-D media, an isolated stdlib pixel provider, replay and truth-injection rejection, dynamic calibration seams, a history-free current-frame backend, and a target-quality gate. An official wrist capture after a scripted approach still failed to show a task target, and the official head camera produced invalid depth. Those are retained as negative sensor evidence. The ten-hypothesis G1 plan gate therefore held before producing any joint chunk.
+The current R32 record contains **96 test cases in the archived server mirror**. It includes request-bound RGB-D media, an isolated stdlib pixel provider, replay and truth-injection rejection, dynamic calibration seams, a history-free current-frame backend, and a target-quality gate. The current checkout passes **238/238 local tests**. A fresh full discovery on xy is currently environment-blocked by a missing SciPy import in the older mirror, so that run is not reported as a server pass rate. An official wrist capture after a scripted approach still failed to show a task target, and the official head camera produced invalid depth. Those are retained as negative sensor evidence. The ten-hypothesis G1 plan gate therefore held before producing any joint chunk.
 
 The latest Isaac check made the head-camera boundary reproducible. Two independent clean cold starts reached the official G1 render product, but their RGB buffers were near-uniform and both returned an all-invalid depth stream. Embodive stopped at the local sensor gate with **0 provider calls** and **0 robot commands**. See the [R32-I3 machine-readable pair](results/r32_head_camera_repro.json). This is a renderer and safety-boundary result, not a task-success or Skydive performance claim.
 
@@ -173,9 +173,19 @@ keeps task geometry on HOLD because continuous-pixel and legacy lens metadata
 residuals are unresolved. Neither receipt is a Skydive quality result.
 
 The corrected same-scene [unit-bound manifest](evidence/r32_unitfix_manifest.json)
-binds the official Top_Camera render, float32 depth units, source hashes and
-zero provider or robot commands. Its diagnostic ray probe remains on HOLD with
+binds the official Top_Camera render, raw float32 depth, the recorded
+`meters_per_scene_unit=1.0`, source hashes and zero provider or robot commands.
+That receipt is specific to this same-render unit record and does not establish a
+general Isaac AOV conversion rule. Its diagnostic ray probe remains on HOLD with
 a 52.2 mm scorer-only base-point discrepancy.
+
+A fixed four-marker [same-frame pilot](evidence/r32_quad_calibration_v2/manifest.json)
+now screens the residual shape at 640 x 480. Four anonymous red components were
+matched offline to scorer-only marker positions, with 5.36 px RMS pixel residual
+and 28.9 mm RMS base residual. One extra red component was rejected by a frozen
+12 px assignment gate. This is a same-render diagnostic using the installed
+NVIDIA helper, not independent calibration, task geometry verification or a
+Skydive result. Geometry remains `HOLD`.
 
 See the [operator architecture](docs/OPERATOR_ARCHITECTURE.md), [framework architecture](docs/ARCHITECTURE.md), [R32 research note](research/R32.md) and [experiment registry](experiments/README.md).
 

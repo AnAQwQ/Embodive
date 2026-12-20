@@ -1,0 +1,207 @@
+{
+  "audit": "r32_quad_calibration_probe",
+  "claim_boundary": "same_frame_four_marker_diagnostic / task_geometry_hold",
+  "run_tag": "r32_quad_calibration_v2",
+  "calibration_snapshot_id": "17e4bc9fa3874382b5930def2e2d7cff",
+  "lut_verification_digest": "fc0f3d7f7ded421b3b78b95ef6323a23a2c2dcb23cc1cd834e275b1216e37309",
+  "resolution": [
+    640,
+    480
+  ],
+  "official_helper_sha256": "58117963ed72d02f4114419b5aeb23f9025d25fb3d44fe79bf0ad7c04ce73ec7",
+  "assignment": "offline_scorer_only_nearest_projected_pixel",
+  "marker_count_expected": 4,
+  "marker_count_observed": 4,
+  "detected_component_count": 5,
+  "assignment_max_px": 12.0,
+  "frame_digest": "7fa13b4872147481b8c49dbc9a725e125d1b4d437d8616c5fb7c7170df0562f7",
+  "rgb_sha256": "3e8ba73c4f931abdeeb0b5e59ad2a60c30ae3a720ac78b3ca5e14e47229c601d",
+  "depth_sha256": "d3c96017a0bd2d428fc068402e26465a8c3e2dff00e40c7e6175b3b6322330d1",
+  "calibration_sha256": "e3df4adb4d6ee5e8a8b4cb2606eea69135bd97b716342fc0faa39287c9d03262",
+  "markers": [
+    {
+      "fixture_path": "/EmbodiveTask/VisibleTarget00",
+      "observed": {
+        "area_px": 8,
+        "bbox_xywh": [
+          279,
+          266,
+          3,
+          3
+        ],
+        "centroid_px": [
+          279.875,
+          266.875
+        ]
+      },
+      "raw_depth_annotator_units": 0.6958785355091095,
+      "depth_valid_fraction": 1.0,
+      "predicted_pixel_offline": [
+        280.0,
+        272.0
+      ],
+      "observed_centroid_pixel": [
+        279.875,
+        266.875
+      ],
+      "pixel_residual_px": 5.126524163602469,
+      "optical_point_m": [
+        -0.2189852746676469,
+        0.13432360285289016,
+        0.6958785355091095
+      ],
+      "base_point_m": [
+        0.8608004949201237,
+        0.21898014830702142,
+        0.8292548386237653
+      ],
+      "scorer_only_center_m": [
+        0.8545617629431457,
+        0.219994868537169,
+        0.8040092285740791
+      ],
+      "base_residual_m": 0.026024839300307967
+    },
+    {
+      "fixture_path": "/EmbodiveTask/VisibleTarget01",
+      "observed": {
+        "area_px": 8,
+        "bbox_xywh": [
+          360,
+          266,
+          3,
+          3
+        ],
+        "centroid_px": [
+          361.125,
+          266.875
+        ]
+      },
+      "raw_depth_annotator_units": 0.695873349905014,
+      "depth_valid_fraction": 1.0,
+      "predicted_pixel_offline": [
+        362.0,
+        272.0
+      ],
+      "observed_centroid_pixel": [
+        361.125,
+        266.875
+      ],
+      "pixel_residual_px": 5.199158585771356,
+      "optical_point_m": [
+        0.21369060215333485,
+        0.1341718218781647,
+        0.695873349905014
+      ],
+      "base_point_m": [
+        0.8608550730529847,
+        -0.21369572848911902,
+        0.8293966380549379
+      ],
+      "scorer_only_center_m": [
+        0.8545618096668803,
+        -0.22000513146282472,
+        0.8040092876919681
+      ],
+      "base_residual_m": 0.02690597124029665
+    },
+    {
+      "fixture_path": "/EmbodiveTask/VisibleTarget02",
+      "observed": {
+        "area_px": 6,
+        "bbox_xywh": [
+          279,
+          207,
+          3,
+          2
+        ],
+        "centroid_px": [
+          280.0,
+          207.5
+        ]
+      },
+      "raw_depth_annotator_units": 0.6954883933067322,
+      "depth_valid_fraction": 1.0,
+      "predicted_pixel_offline": [
+        280.0,
+        202.0
+      ],
+      "observed_centroid_pixel": [
+        280.0,
+        207.5
+      ],
+      "pixel_residual_px": 5.5,
+      "optical_point_m": [
+        -0.21872703840997007,
+        -0.12960562739524437,
+        0.6954883933067322
+      ],
+      "base_point_m": [
+        0.963566748701878,
+        0.21872195562483507,
+        1.072355410191334
+      ],
+      "scorer_only_center_m": [
+        0.9795957429244493,
+        0.2199949213915128,
+        1.0985707736712493
+      ],
+      "base_residual_m": 0.030753770175613246
+    },
+    {
+      "fixture_path": "/EmbodiveTask/VisibleTarget03",
+      "observed": {
+        "area_px": 6,
+        "bbox_xywh": [
+          360,
+          207,
+          3,
+          2
+        ],
+        "centroid_px": [
+          361.0,
+          207.5
+        ]
+      },
+      "raw_depth_annotator_units": 0.695484459400177,
+      "depth_valid_fraction": 1.0,
+      "predicted_pixel_offline": [
+        362.0,
+        202.0
+      ],
+      "observed_centroid_pixel": [
+        361.0,
+        207.5
+      ],
+      "pixel_residual_px": 5.5901699437494745,
+      "optical_point_m": [
+        0.21343915172217112,
+        -0.1294595063949386,
+        0.695484459400177
+      ],
+      "base_point_m": [
+        0.9635060793817997,
+        -0.21344423453161263,
+        1.072222500270345
+      ],
+      "scorer_only_center_m": [
+        0.979595789648184,
+        -0.22000507860848093,
+        1.0985708327891384
+      ],
+      "base_residual_m": 0.03156197202295948
+    }
+  ],
+  "pixel_residual_max_px": 5.5901699437494745,
+  "pixel_residual_rms_px": 5.35752974793421,
+  "base_residual_max_m": 0.03156197202295948,
+  "base_residual_rms_m": 0.02891010207082915,
+  "task_geometry_verified": false,
+  "provider_truth_inputs": false,
+  "provider_calls": 0,
+  "lease_issued": 0,
+  "ik_calls": 0,
+  "physical_robot_commands": 0,
+  "skydive_called": false,
+  "warning": "Diagnostic only. Four same-frame markers screen residual shape but do not identify pose, lens, RGB-D registration, or depth-unit root cause. No fitting or task promotion was performed."
+}

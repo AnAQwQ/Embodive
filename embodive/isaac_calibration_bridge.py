@@ -94,6 +94,18 @@ def build_local_render_calibration(*, camera_path: str, base_path: str,
     meters = float(np.asarray(params.get("metersPerSceneUnit", 1.0)).reshape(-1)[0])
     if not math.isfinite(meters) or meters <= 0:
         raise IsaacCalibrationError("invalid scene unit scale")
+    # Replicator distance annotators are float32 metres.  Keep the scene scale
+    # as a separate receipt, but do not multiply an already-metric AOV by
+    # metersPerSceneUnit.  Hardware RGB-D millimetre conventions must not leak
+    # into Isaac renders either.
+    _metric_annotators = {"distance_to_image_plane", "distance_to_camera"}
+    _is_metric_aov = str(depth_annotator) in _metric_annotators
+    depth_scale_m = 1.0 if _is_metric_aov else meters
+    depth_encoding = "float32_meters" if _is_metric_aov else "float32_scene_units_unclassified"
+    depth_unit_source = (
+        "isaac_replicator_distance_annotator_meters"
+        if _is_metric_aov else "same_render_scene_scale_unclassified"
+    )
     result: dict[str, Any] = {
         "available": True,
         "snapshot_id": snapshot_id,
@@ -108,14 +120,10 @@ def build_local_render_calibration(*, camera_path: str, base_path: str,
         "units": "m",
         "optical_to_frame": [list(row) for row in transform],
         "depth_kind": "distance_to_image_plane",
-        # Replicator camera AOVs are float32 values in stage scene units.  Bind
-        # their conversion to the same-render metersPerSceneUnit metadata. The
-        # millimetre scale used by some hardware RGB-D drivers must not leak
-        # into Isaac renders.
-        "depth_scale_m": meters,
+        "depth_scale_m": depth_scale_m,
         "meters_per_scene_unit": meters,
-        "depth_encoding": "float32_scene_units",
-        "depth_unit_source": "isaac_annotator_scene_units",
+        "depth_encoding": depth_encoding,
+        "depth_unit_source": depth_unit_source,
         "depth_annotator": str(depth_annotator),
         "depth_dtype": str(depth_array.dtype),
         "rgb_depth_aligned": True,

@@ -37,16 +37,17 @@ class IsaacCalibrationBridgeTests(unittest.TestCase):
             camera_path="/G1/head_link2/Top_Camera", base_path="/G1/base_link",
             camera_prim_metadata=self.meta, params=self.params,
             camera_world=np.eye(4), base_world=np.eye(4), rgb=self.rgb,
-            depth=self.depth, snapshot_id="snap:1")
+            depth=self.depth, snapshot_id="snap:1",
+            depth_annotator="distance_to_image_plane")
         self.assertTrue(record["available"])
         self.assertEqual(record["model"], "fisheye_polynomial")
         self.assertEqual(record["projection_model"], "fisheyePolynomial")
         self.assertEqual(record["depth_finite_fraction"], 1.0)
         self.assertEqual(record["depth_scale_m"], 1.0)
         self.assertEqual(record["meters_per_scene_unit"], 1.0)
-        self.assertEqual(record["depth_encoding"], "float32_scene_units")
-        self.assertEqual(record["depth_unit_source"], "isaac_annotator_scene_units")
-        self.assertEqual(record["depth_annotator"], "unknown")
+        self.assertEqual(record["depth_encoding"], "float32_meters")
+        self.assertEqual(record["depth_unit_source"], "isaac_replicator_distance_annotator_meters")
+        self.assertEqual(record["depth_annotator"], "distance_to_image_plane")
         self.assertEqual(record["depth_dtype"], "float32")
 
     def test_unknown_pairing_holds(self):

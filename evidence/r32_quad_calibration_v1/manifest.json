@@ -1,0 +1,47 @@
+{
+  "run_tag": "r32_quad_calibration_v1",
+  "claim_boundary": "same_frame_four_marker_diagnostic / task_geometry_hold",
+  "server": {
+    "host": "a-MS73-HB1-000",
+    "user": "xy",
+    "source_root": "/home/xy/Skydive/G1-GenieSim",
+    "mirror_root": "/home/xy/Skydive/Embodive-Lab/g1_v24/next",
+    "camera": "/G1/head_link2/Top_Camera",
+    "resolution": [
+      640,
+      480
+    ],
+    "isaac": "6.2.0",
+    "provider_calls": 0,
+    "lease_issued": 0,
+    "ik_calls": 0,
+    "physical_robot_commands": 0
+  },
+  "results": {
+    "calibration_snapshot_id": "0fadd779a2fa44d59b64cf6386253265",
+    "frame_digest": "7e824e17057237b1833e03d4bde884ed3e971f51dd9ad5da90c7382a5a7918ed",
+    "lut_verification_digest": "040d97f647d7eeb1f70f9a85ca79c46e5ff24a2b20ca524815640f53d158d9b6",
+    "marker_count_expected": 4,
+    "marker_count_observed": 4,
+    "detected_component_count": 5,
+    "pixel_residual_rms_px": 5.35752974793421,
+    "pixel_residual_max_px": 5.5901699437494745,
+    "base_residual_rms_m": 0.02891010207082915,
+    "base_residual_max_m": 0.03156197202295948,
+    "task_geometry_verified": false,
+    "skydive_called": false
+  },
+  "files": {
+    "experiments/r32_isaac_camera_smoke.py": "49abc26182bdd335d2d56e30e2a3f631c3a8b7570336bc52464f50d146bf36f8",
+    "experiments/r32_quad_calibration_probe.py": "a639f840484ba12a05d367135502c7da5d0b80c545df2f21106e2d0d4c070964",
+    "evidence/r32_quad_calibration_v1/summary.json": "95107dae0074ad3a0061bc5044010f70ad71398516829013394dad2352ab8af5",
+    "evidence/r32_quad_calibration_v1/calibration.json": "90f6544c2483d2991ab192f61f5c3b0af0a3bfcd708cc7b3f3a926450a8316d7",
+    "evidence/r32_quad_calibration_v1/quad_calibration_probe.json": "d99226b825f09fdbe6f4dba951b995983e6e2fb2fd2a9841d3cd8353753a801a"
+  },
+  "notes": [
+    "Four 12 mm red cubes are scorer-only markers, not a calibrated AprilTag/checkerboard target.",
+    "The installed NVIDIA forward helper is used for offline assignment and projection cross-check, so this is same-render diagnostic evidence, not independent lens validation.",
+    "One extra red component was detected and rejected by the frozen 12 px assignment gate. Positive finite depth (>1e-8) was required.",
+    "No fitting, provider request, lease, IK call, or robot command was performed."
+  ]
+}

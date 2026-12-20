@@ -1,0 +1,130 @@
+{
+  "camera": "/G1/head_link2/Top_Camera",
+  "rgb_shape": [
+    480,
+    640,
+    4
+  ],
+  "depth_shape": [
+    480,
+    640
+  ],
+  "calibration_available": true,
+  "calibration_snapshot_id": "0fadd779a2fa44d59b64cf6386253265",
+  "frame_digest": "7e824e17057237b1833e03d4bde884ed3e971f51dd9ad5da90c7382a5a7918ed",
+  "provider_truth_inputs": false,
+  "physical_robot_commands": 0,
+  "visual_closed_loop": "sensor_boundary_smoke",
+  "usd_context_stage_id": 9223001,
+  "rgb_sha256": "5cd44a7f0e704e8172dafe1c48a7f79b53d8b2c63b6a81c61e1dae76d7541cde",
+  "depth_sha256": "95ce0bad068f06ae5e71558b1bc5132783490b9459e9c57ab0f5a782a5497ec1",
+  "depth_finite_fraction": 0.155283203125,
+  "rgb_visible_fraction": 0.972060546875,
+  "depth_source": "distance_to_image_plane",
+  "depth_plane_finite_fraction": 0.155283203125,
+  "depth_camera_finite_fraction": 0.155283203125,
+  "rgb_signal_min": 0.0,
+  "rgb_signal_max": 252.0,
+  "rgb_signal_std": 59.65617370605469,
+  "rgb_signal_range": 252.0,
+  "camera_prim_metadata": {
+    "lens_model": "pinhole",
+    "projection": "perspective",
+    "camera_projection_type": "fisheyePolynomial",
+    "applied_schemas": []
+  },
+  "visible_target_fixture": {
+    "path": "/EmbodiveTask/VisibleTarget00",
+    "center_m": [
+      0.8545617629431457,
+      0.219994868537169,
+      0.8040092285740791
+    ],
+    "size_m": [
+      0.012,
+      0.012,
+      0.012
+    ],
+    "camera_axis_distance_m": 0.7,
+    "camera_local_x_offset_m": -0.22,
+    "camera_local_y_offset_m": -0.16,
+    "scorer_only": true
+  },
+  "visible_target_fixtures": [
+    {
+      "path": "/EmbodiveTask/VisibleTarget00",
+      "center_m": [
+        0.8545617629431457,
+        0.219994868537169,
+        0.8040092285740791
+      ],
+      "size_m": [
+        0.012,
+        0.012,
+        0.012
+      ],
+      "camera_axis_distance_m": 0.7,
+      "camera_local_x_offset_m": -0.22,
+      "camera_local_y_offset_m": -0.16,
+      "scorer_only": true
+    },
+    {
+      "path": "/EmbodiveTask/VisibleTarget01",
+      "center_m": [
+        0.8545618096668803,
+        -0.22000513146282472,
+        0.8040092876919681
+      ],
+      "size_m": [
+        0.012,
+        0.012,
+        0.012
+      ],
+      "camera_axis_distance_m": 0.7,
+      "camera_local_x_offset_m": 0.22,
+      "camera_local_y_offset_m": -0.16,
+      "scorer_only": true
+    },
+    {
+      "path": "/EmbodiveTask/VisibleTarget02",
+      "center_m": [
+        0.9795957429244493,
+        0.2199949213915128,
+        1.0985707736712493
+      ],
+      "size_m": [
+        0.012,
+        0.012,
+        0.012
+      ],
+      "camera_axis_distance_m": 0.7,
+      "camera_local_x_offset_m": -0.22,
+      "camera_local_y_offset_m": 0.16,
+      "scorer_only": true
+    },
+    {
+      "path": "/EmbodiveTask/VisibleTarget03",
+      "center_m": [
+        0.979595789648184,
+        -0.22000507860848093,
+        1.0985708327891384
+      ],
+      "size_m": [
+        0.012,
+        0.012,
+        0.012
+      ],
+      "camera_axis_distance_m": 0.7,
+      "camera_local_x_offset_m": 0.22,
+      "camera_local_y_offset_m": 0.16,
+      "scorer_only": true
+    }
+  ],
+  "calibration_bridge_used": true,
+  "calibration_bridge_error": null,
+  "pointcloud_transport_created": true,
+  "pointcloud_usable": false,
+  "pointcloud_shape": [],
+  "pointcloud_finite_fraction": null,
+  "pointcloud_error": null
+}

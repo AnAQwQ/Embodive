@@ -1,0 +1,54 @@
+{
+  "run_tag": "r32_quad_calibration_v2",
+  "claim_boundary": "same_frame_four_marker_diagnostic / task_geometry_hold",
+  "server": {
+    "host": "a-MS73-HB1-000",
+    "user": "xy",
+    "source_root": "/home/xy/Skydive/G1-GenieSim",
+    "mirror_root": "/home/xy/Skydive/Embodive-Lab/g1_v24/next",
+    "camera": "/G1/head_link2/Top_Camera",
+    "resolution": [
+      640,
+      480
+    ],
+    "isaac": "6.2.0",
+    "depth_annotator": "distance_to_image_plane",
+    "depth_encoding": "float32_meters",
+    "depth_scale_m": 1.0,
+    "meters_per_scene_unit": 1.0,
+    "provider_calls": 0,
+    "lease_issued": 0,
+    "ik_calls": 0,
+    "physical_robot_commands": 0
+  },
+  "results": {
+    "calibration_snapshot_id": "17e4bc9fa3874382b5930def2e2d7cff",
+    "frame_digest": "7fa13b4872147481b8c49dbc9a725e125d1b4d437d8616c5fb7c7170df0562f7",
+    "lut_verification_digest": "fc0f3d7f7ded421b3b78b95ef6323a23a2c2dcb23cc1cd834e275b1216e37309",
+    "marker_count_expected": 4,
+    "marker_count_observed": 4,
+    "detected_component_count": 5,
+    "pixel_residual_rms_px": 5.35752974793421,
+    "pixel_residual_max_px": 5.5901699437494745,
+    "base_residual_rms_m": 0.02891010207082915,
+    "base_residual_max_m": 0.03156197202295948,
+    "task_geometry_verified": false,
+    "skydive_called": false
+  },
+  "files": {
+    "experiments/r32_isaac_camera_smoke.py": "11b0a9ce8437b0340a5e8541019efb8d6143aafd423e7b371d03ae9e01615811",
+    "experiments/r32_quad_calibration_probe.py": "a639f840484ba12a05d367135502c7da5d0b80c545df2f21106e2d0d4c070964",
+    "embodive/isaac_calibration_bridge.py": "b01f7de72707e314e90e8b37d58a59cd828841bd2037fee0710f7695720e34d6",
+    "tests/test_isaac_calibration_bridge.py": "71c7dec7871bb0c1df7a1123666f9358847a6d7dd2c3ce7a8ee8f377dbb1f8e0",
+    "evidence/r32_quad_calibration_v2/summary.json": "f344e0ed5cafac2b3f84992a3316a0003e13c266eb213aace3f2c75870c37300",
+    "evidence/r32_quad_calibration_v2/calibration.json": "e3df4adb4d6ee5e8a8b4cb2606eea69135bd97b716342fc0faa39287c9d03262",
+    "evidence/r32_quad_calibration_v2/quad_calibration_probe.json": "54d7eed9677d01b145085e9a641bbfbe38fce0febbee15d03b7c526cf1e94104"
+  },
+  "notes": [
+    "Four 12 mm red cubes are scorer-only markers, not a calibrated AprilTag/checkerboard target.",
+    "The installed NVIDIA forward helper is used for offline assignment and projection cross-check, so this is same-render diagnostic evidence, not independent lens validation.",
+    "One extra red component was detected and rejected by the frozen 12 px assignment gate. Positive finite depth (>1e-8) was required.",
+    "Replicator distance_to_image_plane is recorded as float32 metres. meters_per_scene_unit=1.0 is retained as scene metadata, not multiplied into the AOV.",
+    "No fitting, provider request, lease, IK call, or robot command was performed."
+  ]
+}

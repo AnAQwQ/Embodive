@@ -148,6 +148,7 @@ def main():
         'applied_schemas': [str(x) for x in camera_prim.GetAppliedSchemas()],
     }
     visible_target_fixture = None
+    visible_target_fixtures = []
     if os.environ.get('EMBODIVE_VISIBLE_TARGET', '0') == '1':
         # Experiment input only. The scorer knows this placement, while the
         # RGB-D tracker and provider boundary see only the rendered pixels.
@@ -158,22 +159,38 @@ def main():
         # USD cameras look down their local -Z axis and local +Y is up.  A
         # negative Y offset keeps the fixture in the lower image band used by
         # the prototype detector while remaining scorer-only.
-        _center = (_camera_world[:3, 3] - _camera_world[:3, 2] * _distance
-                   + _camera_world[:3, 1] * _screen_y_offset)
-        _target_path = '/EmbodiveTask/VisibleTarget'
-        _target = UsdGeom.Cube.Define(sim.stage, _target_path)
-        _target.CreateSizeAttr(1.0)
-        _target.AddTranslateOp().Set(Gf.Vec3d(*_center))
-        _target.AddScaleOp().Set(Gf.Vec3f(0.055, 0.055, 0.055))
-        _target.CreateDisplayColorAttr([Gf.Vec3f(0.95, 0.12, 0.02)])
-        visible_target_fixture = {
-            'path': _target_path,
-            'center_m': [float(x) for x in _center],
-            'size_m': [0.055, 0.055, 0.055],
-            'camera_axis_distance_m': _distance,
-            'camera_local_y_offset_m': _screen_y_offset,
-            'scorer_only': True,
-        }
+        _layout = os.environ.get('EMBODIVE_VISIBLE_TARGET_LAYOUT', 'single')
+        if _layout == 'quad':
+            # A fixed same-frame diagnostic target. The offsets are deliberately
+            # known before rendering and span the centre plus mid-field in both
+            # axes. They are scorer-only and never enter the provider boundary.
+            _offsets = [(-0.22, -0.16), (0.22, -0.16),
+                        (-0.22, 0.16), (0.22, 0.16)]
+        elif _layout == 'single':
+            _offsets = [(0.0, _screen_y_offset)]
+        else:
+            raise RuntimeError(f'unsupported visible target layout: {_layout}')
+        for _index, (_screen_x, _screen_y) in enumerate(_offsets):
+            _center = (_camera_world[:3, 3] - _camera_world[:3, 2] * _distance
+                       + _camera_world[:3, 0] * _screen_x
+                       + _camera_world[:3, 1] * _screen_y)
+            _target_path = '/EmbodiveTask/VisibleTarget' if _layout == 'single' else f'/EmbodiveTask/VisibleTarget{_index:02d}'
+            _target = UsdGeom.Cube.Define(sim.stage, _target_path)
+            _target.CreateSizeAttr(1.0)
+            _target.AddTranslateOp().Set(Gf.Vec3d(*_center))
+            _marker_size = 0.055 if _layout == 'single' else 0.012
+            _target.AddScaleOp().Set(Gf.Vec3f(_marker_size, _marker_size, _marker_size))
+            _target.CreateDisplayColorAttr([Gf.Vec3f(0.95, 0.12, 0.02)])
+            visible_target_fixtures.append({
+                'path': _target_path,
+                'center_m': [float(x) for x in _center],
+                'size_m': [_marker_size, _marker_size, _marker_size],
+                'camera_axis_distance_m': _distance,
+                'camera_local_x_offset_m': _screen_x,
+                'camera_local_y_offset_m': _screen_y,
+                'scorer_only': True,
+            })
+        visible_target_fixture = visible_target_fixtures[0]
     p=Path('results')/_camera_tag
     p.mkdir(parents=True,exist_ok=True)
     render_size = (int(os.environ.get('EMBODIVE_RENDER_WIDTH', '320')),
@@ -240,6 +257,7 @@ def main():
              'rgb_signal_std':rgb_signal_std,'rgb_signal_range':rgb_signal_range,
              'camera_prim_metadata':camera_prim_metadata,
              'visible_target_fixture':visible_target_fixture,
+             'visible_target_fixtures':visible_target_fixtures,
              'pointcloud_transport_created':pointcloud is not None,
              'pointcloud_usable':pointcloud_usable,
              'pointcloud_shape':list(pointcloud_data.shape) if pointcloud_data is not None else None,
@@ -300,6 +318,7 @@ def main():
              'rgb_signal_std':rgb_signal_std,'rgb_signal_range':rgb_signal_range,
              'camera_prim_metadata':camera_prim_metadata,
              'visible_target_fixture':visible_target_fixture,
+             'visible_target_fixtures':visible_target_fixtures,
              'calibration_bridge_used':calibration_bridge_used,
              'calibration_bridge_error':calibration_bridge_error}
         np.save(p/'rgb.npy', image); np.save(p/'depth.npy', dep)
@@ -312,9 +331,10 @@ def main():
     calibration['cam']['depth_kind'] = depth_source
     # The bridge binds scene-unit conversion to metersPerSceneUnit. Do not
     # replace it with the millimetre scale used by physical RGB-D drivers.
-    calibration['cam'].setdefault('depth_unit_source', 'isaac_annotator_scene_units')
+    calibration['cam'].setdefault('depth_unit_source', 'isaac_replicator_distance_annotator_meters')
     calibration['cam'].setdefault('depth_annotator', depth_source)
     calibration['cam'].setdefault('depth_dtype', str(dep.dtype))
+    calibration['cam'].setdefault('depth_encoding', 'float32_meters')
     frame=sensor_frame_from_render_bundle(
         {'images':{'cam':image},'depth':{'cam':dep},'calibration':calibration},
         epoch='r32-camera-1',seq=0,capture_time_ns=0,arrival_time_ns=1,
@@ -339,6 +359,7 @@ def main():
          'rgb_signal_range': rgb_signal_range,
          'camera_prim_metadata': camera_prim_metadata,
          'visible_target_fixture': visible_target_fixture,
+         'visible_target_fixtures': visible_target_fixtures,
          'calibration_bridge_used': calibration_bridge_used,
          'calibration_bridge_error': calibration_bridge_error,
          'pointcloud_transport_created': pointcloud is not None,
