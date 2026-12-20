@@ -1,0 +1,28 @@
+{
+  "audit": "server_full_suite_verify",
+  "claim_boundary": "archived_server_mirror_unit_suite",
+  "server": {
+    "host": "a-MS73-HB1-000",
+    "user": "xy",
+    "path": "/home/xy/Skydive/Embodive",
+    "source_commit": "e094672adb2c1b46cd9b639474a5d06e50e3ce24",
+    "python": "3.12.3",
+    "environment": ".verifyenv"
+  },
+  "command": "PYTHONNOUSERSITE=1 PYTHONPATH=. .verifyenv/bin/python -B -m unittest discover -s . -p \"test*.py\" -q",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "opencv": "4.13.0",
+    "pillow": "13.0.0"
+  },
+  "tests_run": 118,
+  "tests_failed": 0,
+  "tests_errors": 0,
+  "result": "PASS",
+  "notes": [
+    "This is the archived server mirror, not the current Embodive checkout at 923e8a2.",
+    "The system Python run was import-blocked by missing scipy and cv2. The isolated environment installed the locked verification dependencies and reran the complete mirror suite.",
+    "No Isaac process, provider call, lease, IK call or physical robot command was used by this unit suite."
+  ]
+}
