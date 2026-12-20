@@ -31,17 +31,31 @@ import os
 # Isaac's Kit interpreter and the project engine share the same runtime.  The
 # latter contains Replicator's optional Python dependencies, so add it only as
 # a local fallback without changing the global environment.
-_engine_candidates = (
-    Path(__file__).resolve().parent / ".engine" / "lib" / "python3.12" / "site-packages",
-    Path(__file__).resolve().parents[1] / "G1-GenieSim" / ".engine" / "lib" / "python3.12" / "site-packages",
-)
+_script_path = Path(__file__).resolve()
+_engine_candidates = [
+    _script_path.parent / ".engine" / "lib" / "python3.12" / "site-packages",
+]
+# Embodive and G1-GenieSim are sibling trees on the lab server. Walk the
+# parents instead of assuming that the experiment lives directly beside the
+# simulator, so optional Kit dependencies such as botocore are discoverable in
+# both the repository checkout and the server mirror.
+for _parent in _script_path.parents:
+    _engine_candidates.extend((
+        _parent / "G1-GenieSim" / ".engine" / "lib" / "python3.12" / "site-packages",
+        _parent.parent / "G1-GenieSim" / ".engine" / "lib" / "python3.12" / "site-packages",
+    ))
 for _engine_site in _engine_candidates:
     if _engine_site.is_dir() and str(_engine_site) not in sys.path:
         sys.path.append(str(_engine_site))
         break
-# Ask the shared Genie Sim runner to enable its render/graph extensions before
-# Kit starts. Enabling them only after app-ready is too late for SDGPipeline.
-os.environ['EMBODIVE_ENABLE_RENDER'] = '1'
+# The normal path preloads render/graph extensions before Kit starts. A few
+# headless cold starts can expose an incomplete `omni.usd` module during that
+# preload. `EMBODIVE_PRELOAD_RENDER=0` keeps the same extensions but lets this
+# script enable them after app-ready in a deterministic order for a retry.
+if os.environ.get('EMBODIVE_PRELOAD_RENDER', '1') == '1':
+    os.environ['EMBODIVE_ENABLE_RENDER'] = '1'
+else:
+    os.environ.pop('EMBODIVE_ENABLE_RENDER', None)
 _camera_tag = os.environ.get('EMBODIVE_CAMERA_TAG', 'embodive_r32_camera_smoke')
 sys.argv=[sys.argv[0],'--tag',_camera_tag,'--modes','grasp','--index','0']
 import run_isaac as ri
@@ -102,12 +116,20 @@ def main():
             break
     if not attached or not attached[0][0] or omni.usd.get_context().get_stage() is None:
         raise RuntimeError({'stage_attach': attached, 'call_return': attached_call})
+    # SyntheticData builds its graph asynchronously after the in-memory stage
+    # is attached. Give Kit a fixed warm-up window before creating annotators,
+    # otherwise a clean headless launch can fail with an invalid Py_Graph even
+    # though the extensions themselves loaded successfully.
+    for _ in range(60):
+        ri.app.update()
     import omni.replicator.core as rep
     cams=[str(p.GetPath()) for p in sim.stage.Traverse() if p.IsA(UsdGeom.Camera)]
     if not cams: raise RuntimeError('no official camera prim in G1 stage')
     print('CAMERAS', cams, flush=True)
     requested_camera = os.environ.get('EMBODIVE_CAMERA_PATH')
     camera = requested_camera if requested_camera in cams else next((p for p in cams if p.endswith('/Head_Camera')), cams[0])
+    p=Path('results')/_camera_tag
+    p.mkdir(parents=True,exist_ok=True)
     product=rep.create.render_product(camera,(320,240))
     rgb=rep.AnnotatorRegistry.get_annotator('rgb')
     depth=rep.AnnotatorRegistry.get_annotator('distance_to_image_plane')
@@ -132,9 +154,20 @@ def main():
     depth_finite_fraction = float(np.isfinite(dep).mean())
     rgb_visible_fraction = float(np.any(image[..., :3] > 0, axis=-1).mean())
     if depth_finite_fraction < 0.01 or rgb_visible_fraction < 0.01:
-        raise RuntimeError({'camera': camera, 'depth_finite_fraction': depth_finite_fraction,
-                            'rgb_visible_fraction': rgb_visible_fraction,
-                            'reason': 'render product contains no usable RGB-D pixels'})
+        out={'camera':camera,'rgb_shape':list(image.shape),'depth_shape':list(dep.shape),
+             'calibration_available':False,'provider_truth_inputs':False,
+             'physical_robot_commands':0,'visual_closed_loop':'sensor_boundary_negative',
+             'reason':'render product contains no usable RGB-D pixels',
+             'depth_source':depth_source,
+             'depth_plane_finite_fraction':plane_fraction,
+             'depth_camera_finite_fraction':camera_fraction,
+             'depth_finite_fraction':depth_finite_fraction,
+             'rgb_visible_fraction':rgb_visible_fraction}
+        np.save(p/'rgb.npy', image); np.save(p/'depth.npy', dep)
+        (p/'summary.json').write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
+        print(json.dumps(out,indent=2), flush=True)
+        sim.close(p)
+        raise RuntimeError(out)
     _param_probe = params.get_data()
     if isinstance(_param_probe, dict):
         _param_summary = {}
@@ -149,7 +182,22 @@ def main():
     calibration=capture_calibrations(sim.stage,{'cam':image},{'cam':dep},
                                     {'cam':camera},{'cam':params},'/G1/base_link')
     if not calibration.get('cam',{}).get('available',False):
-        raise RuntimeError({'camera':camera,'calibration':calibration})
+        out={'camera':camera,'rgb_shape':list(image.shape),'depth_shape':list(dep.shape),
+             'calibration_available':False,'calibration':calibration,
+             'provider_truth_inputs':False,'physical_robot_commands':0,
+             'visual_closed_loop':'sensor_boundary_negative',
+             'reason':'official camera calibration unavailable',
+             'depth_source':depth_source,
+             'depth_plane_finite_fraction':plane_fraction,
+             'depth_camera_finite_fraction':camera_fraction,
+             'depth_finite_fraction':depth_finite_fraction,
+             'rgb_visible_fraction':rgb_visible_fraction}
+        np.save(p/'rgb.npy', image); np.save(p/'depth.npy', dep)
+        (p/'calibration.json').write_text(json.dumps(calibration,indent=2),encoding='utf-8')
+        (p/'summary.json').write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
+        print(json.dumps(out,indent=2), flush=True)
+        sim.close(p)
+        raise RuntimeError(out)
     calibration['cam']['depth_kind'] = depth_source
     if depth_source == 'distance_to_camera':
         calibration['cam']['depth_scale_m'] = 1.0
@@ -171,7 +219,6 @@ def main():
          'depth_source': depth_source,
          'depth_plane_finite_fraction': plane_fraction,
          'depth_camera_finite_fraction': camera_fraction}
-    p=Path('results')/_camera_tag;p.mkdir(parents=True,exist_ok=True)
     np.save(p/'rgb.npy', image)
     np.save(p/'depth.npy', dep)
     (p/'calibration.json').write_text(json.dumps(calibration,indent=2), encoding='utf-8')

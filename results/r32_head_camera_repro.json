@@ -1,0 +1,58 @@
+{
+  "experiment": "R32-I3",
+  "purpose": "two independent clean cold-start receipts for official G1 Head_Camera RGB-D boundary",
+  "asset": "official G1-GenieSim stage",
+  "camera_path": "/G1/head_link2/Head_Camera",
+  "render_resolution": [
+    320,
+    240
+  ],
+  "runs": [
+    {
+      "tag": "embodive_r32_head_receipt_a_20261220_1611",
+      "camera": "/G1/head_link2/Head_Camera",
+      "resolution": {
+        "width": 320,
+        "height": 240
+      },
+      "depth_source": "distance_to_camera",
+      "depth_plane_finite_fraction": 0.0,
+      "depth_camera_finite_fraction": 0.0,
+      "depth_finite_fraction": 0.0,
+      "rgb_visible_fraction": 1.0,
+      "calibration_available": false,
+      "outcome": "sensor_boundary_negative",
+      "provider_calls": 0,
+      "physical_robot_commands": 0,
+      "summary_sha256": "b32fcff2d523ac4c37abf3abd61c310794f5fa83c63d27c79779c084545c23ab"
+    },
+    {
+      "tag": "embodive_r32_head_receipt_b_20261220_1613",
+      "camera": "/G1/head_link2/Head_Camera",
+      "resolution": {
+        "width": 320,
+        "height": 240
+      },
+      "depth_source": "distance_to_camera",
+      "depth_plane_finite_fraction": 0.0,
+      "depth_camera_finite_fraction": 0.0,
+      "depth_finite_fraction": 0.0,
+      "rgb_visible_fraction": 1.0,
+      "calibration_available": false,
+      "outcome": "sensor_boundary_negative",
+      "provider_calls": 0,
+      "physical_robot_commands": 0,
+      "summary_sha256": "b32fcff2d523ac4c37abf3abd61c310794f5fa83c63d27c79779c084545c23ab"
+    }
+  ],
+  "aggregate": {
+    "runs": 2,
+    "renderer_started_cleanly": true,
+    "all_rgb_visible_fraction_1": true,
+    "all_depth_finite_fraction_0": true,
+    "all_calibration_available_false": true,
+    "provider_calls": 0,
+    "physical_robot_commands": 0,
+    "claim_boundary": "sensor boundary only; no visual closed-loop, IK, Skydive, or task-success claim"
+  }
+}

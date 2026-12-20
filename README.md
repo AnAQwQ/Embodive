@@ -136,6 +136,8 @@ The visual model proposes intent. Embodive keeps the remote-control authority lo
 
 The current R32 record contains **87 server tests**. It includes request-bound RGB-D media, an isolated stdlib pixel provider, replay and truth-injection rejection, dynamic calibration seams and a target-quality gate. An official wrist capture after a scripted approach still failed to show a task target, and the official head camera produced invalid depth. Those are retained as negative sensor evidence. The ten-hypothesis G1 plan gate therefore held before producing any joint chunk.
 
+The latest Isaac check made the head-camera boundary reproducible. Two independent clean cold starts reached the official G1 render product and produced visible RGB, while both returned an all-invalid depth stream. Embodive stopped at the local sensor gate with **0 provider calls** and **0 robot commands**. See the [R32-I3 machine-readable pair](results/r32_head_camera_repro.json). This is a renderer and safety-boundary result, not a task-success or Skydive performance claim.
+
 ### Latest framework artifact
 
 [![R32 observation gate demo](media/figures/r32_gate_demo.jpg)](media/r32_gate_demo.mp4)
