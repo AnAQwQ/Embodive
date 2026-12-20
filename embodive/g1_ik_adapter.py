@@ -184,12 +184,28 @@ class G1IKAdapter:
                 arm=context.arm, target_xyz_base_m=target_base,
                 yaw_rad=context.approach_yaw_rad, tilt_rad=context.approach_tilt_rad,
                 gripper_width_m=context.gripper_width_m, current_q=context.current_q)
+            # Validate the raw solver result before any envelope operation.
+            # ``bounded_targets`` is a safety clamp for already-valid values,
+            # not a substitute for rejecting NaN/Inf or an out-of-range IK
+            # solution.  In particular, Python's min/max can turn NaN into a
+            # joint limit, which would silently convert a failed solve into an
+            # executable plan.
+            raw_target_q = tuple(float(value) for value in result.target_q)
+            raw_in_limits = all(
+                lo <= value <= hi
+                for value, lo, hi in zip(
+                    raw_target_q, self.envelope.q_min, self.envelope.q_max)
+            )
             if (tuple(result.joint_names) != tuple(self.envelope.names)
-                    or len(result.target_q) != 7 or not result.collision_free
+                    or len(raw_target_q) != 7
+                    or not all(math.isfinite(value) for value in raw_target_q)
+                    or not raw_in_limits
+                    or not result.collision_free
                     or not math.isfinite(result.residual_m)
+                    or result.residual_m < 0
                     or result.residual_m > self.max_residual_m):
                 return G1PlanDecision("HOLD", "ik_safety_check_failed")
-            target_q = self.envelope.bounded_targets(dict(zip(result.joint_names, result.target_q)))
+            target_q = self.envelope.bounded_targets(dict(zip(result.joint_names, raw_target_q)))
             chunk = self.envelope.interpolate(context.current_q, dict(zip(result.joint_names, target_q)), self.chunk_steps)
         except (KeyError, ValueError, TypeError, G1IKError, ArithmeticError):
             return G1PlanDecision("HOLD", "ik_infeasible")

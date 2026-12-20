@@ -1,0 +1,42 @@
+{
+  "detector_kind": "rgbd_color_prototype",
+  "input": "current_rgb_depth_only",
+  "candidate_count": 1,
+  "candidates": [
+    {
+      "area_px": 146,
+      "bbox_xywh": [
+        316,
+        268,
+        10,
+        15
+      ],
+      "centroid_px": [
+        320.5,
+        274.8082191780822
+      ],
+      "depth_valid_fraction": 1.0,
+      "depth_median_m": 0.6778872013092041
+    }
+  ],
+  "selected": {
+    "area_px": 146,
+    "bbox_xywh": [
+      316,
+      268,
+      10,
+      15
+    ],
+    "centroid_px": [
+      320.5,
+      274.8082191780822
+    ],
+    "depth_valid_fraction": 1.0,
+    "depth_median_m": 0.6778872013092041
+  },
+  "target_gate_status": "HOLD",
+  "hold_reason": "fisheye_geometry_unavailable",
+  "provider_truth_inputs": false,
+  "provider_calls": 0,
+  "physical_robot_commands": 0
+}\n

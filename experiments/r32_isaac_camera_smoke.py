@@ -48,6 +48,13 @@ for _engine_site in _engine_candidates:
     if _engine_site.is_dir() and str(_engine_site) not in sys.path:
         sys.path.append(str(_engine_site))
         break
+# The official G1 checkout keeps the benchmark package in its source tree,
+# alongside this script rather than installing it into the Kit interpreter.
+# Add that source root explicitly so a clean server launch uses the same
+# calibration helper as the validated environment.
+for _bench_root in _script_path.parent / 'genie_sim' / 'source' / 'geniesim_benchmark' / 'src', _script_path.parent / 'source' / 'geniesim_benchmark' / 'src':
+    if _bench_root.is_dir() and str(_bench_root) not in sys.path:
+        sys.path.insert(0, str(_bench_root))
 # The normal path preloads render/graph extensions before Kit starts. A few
 # headless cold starts can expose an incomplete `omni.usd` module during that
 # preload. `EMBODIVE_PRELOAD_RENDER=0` keeps the same extensions but lets this
@@ -140,6 +147,33 @@ def main():
         'camera_projection_type': _prim_attr('cameraProjectionType', 'pinhole'),
         'applied_schemas': [str(x) for x in camera_prim.GetAppliedSchemas()],
     }
+    visible_target_fixture = None
+    if os.environ.get('EMBODIVE_VISIBLE_TARGET', '0') == '1':
+        # Experiment input only. The scorer knows this placement, while the
+        # RGB-D tracker and provider boundary see only the rendered pixels.
+        _cache = UsdGeom.XformCache(0.0)
+        _camera_world = np.asarray(_cache.GetLocalToWorldTransform(camera_prim), dtype=float).T
+        _distance = float(os.environ.get('EMBODIVE_VISIBLE_TARGET_DISTANCE_M', '0.70'))
+        _screen_y_offset = float(os.environ.get('EMBODIVE_VISIBLE_TARGET_Y_M', '-0.20'))
+        # USD cameras look down their local -Z axis and local +Y is up.  A
+        # negative Y offset keeps the fixture in the lower image band used by
+        # the prototype detector while remaining scorer-only.
+        _center = (_camera_world[:3, 3] - _camera_world[:3, 2] * _distance
+                   + _camera_world[:3, 1] * _screen_y_offset)
+        _target_path = '/EmbodiveTask/VisibleTarget'
+        _target = UsdGeom.Cube.Define(sim.stage, _target_path)
+        _target.CreateSizeAttr(1.0)
+        _target.AddTranslateOp().Set(Gf.Vec3d(*_center))
+        _target.AddScaleOp().Set(Gf.Vec3f(0.055, 0.055, 0.055))
+        _target.CreateDisplayColorAttr([Gf.Vec3f(0.95, 0.12, 0.02)])
+        visible_target_fixture = {
+            'path': _target_path,
+            'center_m': [float(x) for x in _center],
+            'size_m': [0.055, 0.055, 0.055],
+            'camera_axis_distance_m': _distance,
+            'camera_local_y_offset_m': _screen_y_offset,
+            'scorer_only': True,
+        }
     p=Path('results')/_camera_tag
     p.mkdir(parents=True,exist_ok=True)
     render_size = (int(os.environ.get('EMBODIVE_RENDER_WIDTH', '320')),
@@ -151,6 +185,14 @@ def main():
     depth=rep.AnnotatorRegistry.get_annotator('distance_to_image_plane')
     depth_camera=rep.AnnotatorRegistry.get_annotator('distance_to_camera')
     params=rep.AnnotatorRegistry.get_annotator('camera_params')
+    pointcloud = None
+    pointcloud_error = None
+    try:
+        pointcloud = rep.AnnotatorRegistry.get_annotator('pointcloud')
+        pointcloud.attach([product])
+    except Exception as exc:
+        pointcloud = None
+        pointcloud_error = repr(exc)
     rgb.attach([product]); depth.attach([product]); depth_camera.attach([product]); params.attach([product])
     print('RENDER_PRODUCT', camera, flush=True)
     rep.orchestrator.step()
@@ -160,6 +202,12 @@ def main():
     image=np.asarray(rgb.get_data())
     dep_plane=np.asarray(depth.get_data()).squeeze()
     dep_camera=np.asarray(depth_camera.get_data()).squeeze()
+    pointcloud_data = None
+    if pointcloud is not None:
+        try:
+            pointcloud_data = np.asarray(pointcloud.get_data())
+        except Exception as exc:
+            pointcloud_error = repr(exc)
     plane_fraction = float(np.isfinite(dep_plane).mean())
     camera_fraction = float(np.isfinite(dep_camera).mean())
     if plane_fraction >= 0.01 or camera_fraction < plane_fraction:
@@ -186,8 +234,14 @@ def main():
              'rgb_visible_fraction':rgb_visible_fraction,
              'rgb_signal_min':rgb_signal_min,'rgb_signal_max':rgb_signal_max,
              'rgb_signal_std':rgb_signal_std,'rgb_signal_range':rgb_signal_range,
-             'camera_prim_metadata':camera_prim_metadata}
+             'camera_prim_metadata':camera_prim_metadata,
+             'visible_target_fixture':visible_target_fixture,
+             'pointcloud_available':pointcloud_data is not None,
+             'pointcloud_shape':list(pointcloud_data.shape) if pointcloud_data is not None else None,
+             'pointcloud_finite_fraction':float(np.isfinite(pointcloud_data).all(axis=-1).mean()) if pointcloud_data is not None and pointcloud_data.ndim >= 2 and pointcloud_data.shape[-1] >= 3 else None,
+             'pointcloud_error':pointcloud_error}
         np.save(p/'rgb.npy', image); np.save(p/'depth.npy', dep)
+        if pointcloud_data is not None: np.save(p/'pointcloud.npy', pointcloud_data)
         (p/'summary.json').write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(out,indent=2), flush=True)
         sim.close(p)
@@ -239,9 +293,11 @@ def main():
              'rgb_signal_min':rgb_signal_min,'rgb_signal_max':rgb_signal_max,
              'rgb_signal_std':rgb_signal_std,'rgb_signal_range':rgb_signal_range,
              'camera_prim_metadata':camera_prim_metadata,
+             'visible_target_fixture':visible_target_fixture,
              'calibration_bridge_used':calibration_bridge_used,
              'calibration_bridge_error':calibration_bridge_error}
         np.save(p/'rgb.npy', image); np.save(p/'depth.npy', dep)
+        if pointcloud_data is not None: np.save(p/'pointcloud.npy', pointcloud_data)
         (p/'calibration.json').write_text(json.dumps(calibration,indent=2),encoding='utf-8')
         (p/'summary.json').write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(out,indent=2), flush=True)
@@ -273,10 +329,16 @@ def main():
          'rgb_signal_std': rgb_signal_std,
          'rgb_signal_range': rgb_signal_range,
          'camera_prim_metadata': camera_prim_metadata,
+         'visible_target_fixture': visible_target_fixture,
          'calibration_bridge_used': calibration_bridge_used,
-         'calibration_bridge_error': calibration_bridge_error}
+         'calibration_bridge_error': calibration_bridge_error,
+         'pointcloud_available': pointcloud_data is not None,
+         'pointcloud_shape': list(pointcloud_data.shape) if pointcloud_data is not None else None,
+         'pointcloud_finite_fraction': float(np.isfinite(pointcloud_data).all(axis=-1).mean()) if pointcloud_data is not None and pointcloud_data.ndim >= 2 and pointcloud_data.shape[-1] >= 3 else None,
+         'pointcloud_error': pointcloud_error}
     np.save(p/'rgb.npy', image)
     np.save(p/'depth.npy', dep)
+    if pointcloud_data is not None: np.save(p/'pointcloud.npy', pointcloud_data)
     (p/'calibration.json').write_text(json.dumps(calibration,indent=2), encoding='utf-8')
     (p/'summary.json').write_text(json.dumps(out,indent=2)); print(json.dumps(out,indent=2))
     sim.close(p)

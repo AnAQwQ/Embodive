@@ -1,0 +1,29 @@
+{
+  "detector_kind": "rgbd_color_prototype",
+  "input": "current_rgb_depth_only",
+  "candidate_count": 1,
+  "candidates": [
+    {
+      "area_px": 34,
+      "bbox_xywh": [
+        158,
+        134,
+        5,
+        7
+      ],
+      "centroid_px": [
+        159.94117647058823,
+        137.08823529411765
+      ],
+      "depth_valid_fraction": 1.0,
+      "depth_median_m": 0.6759552359580994,
+      "masked_by_legacy_top_70pct": true,
+      "geometry_status": "HOLD:fisheye_ray_lut_required"
+    }
+  ],
+  "target_gate_status": "HOLD",
+  "hold_reason": "fisheye_geometry_unavailable",
+  "provider_truth_inputs": false,
+  "provider_calls": 0,
+  "physical_robot_commands": 0
+}

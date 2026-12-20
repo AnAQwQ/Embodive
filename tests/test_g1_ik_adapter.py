@@ -1,3 +1,4 @@
+import math
 import unittest
 
 from embodive.control_envelope import JointEnvelope
@@ -18,6 +19,15 @@ class Solver:
     def solve(self, *, arm, target_xyz_base_m, yaw_rad, tilt_rad, gripper_width_m, current_q):
         x, y, z = target_xyz_base_m
         return G1IKResult(NAMES, tuple(0.1 * (i + 1) + x + y + z for i in range(7)), 0.0002, True)
+
+
+class FixedResultSolver:
+    def __init__(self, target_q, residual=0.0002):
+        self.target_q = tuple(target_q)
+        self.residual = residual
+
+    def solve(self, **_kwargs):
+        return G1IKResult(NAMES, self.target_q, self.residual, True)
 
 
 def frame(x=0.1, digest="cal:1"):
@@ -81,6 +91,37 @@ class G1IKAdapterTests(unittest.TestCase):
                               target_gate=TargetQualityGate())
         d = adapter.plan(f, lease(f), self.context, 110)
         self.assertEqual((d.status, d.reason), ("HOLD", "target_component_too_small"))
+
+    def test_nonfinite_solver_target_is_rejected_before_clamping(self):
+        for value in (math.nan, math.inf, -math.inf):
+            adapter = G1IKAdapter(
+                self.registry, FixedResultSolver((value,) * 7), ENV)
+            decision = adapter.plan(frame(), lease(frame()), self.context, 110)
+            self.assertEqual(
+                (decision.status, decision.reason),
+                ("HOLD", "ik_safety_check_failed"),
+                msg=f"solver target {value!r} must not be clamped into a plan",
+            )
+
+    def test_out_of_range_solver_target_is_rejected_before_clamping(self):
+        for index, value in ((0, ENV.q_min[0] - 1e-6), (6, ENV.q_max[6] + 1e-6)):
+            raw = [0.0] * 7
+            raw[index] = value
+            adapter = G1IKAdapter(self.registry, FixedResultSolver(raw), ENV)
+            decision = adapter.plan(frame(), lease(frame()), self.context, 110)
+            self.assertEqual(
+                (decision.status, decision.reason),
+                ("HOLD", "ik_safety_check_failed"),
+            )
+
+    def test_negative_solver_residual_is_rejected(self):
+        adapter = G1IKAdapter(
+            self.registry, FixedResultSolver((0.1,) * 7, residual=-1e-9), ENV)
+        decision = adapter.plan(frame(), lease(frame()), self.context, 110)
+        self.assertEqual(
+            (decision.status, decision.reason),
+            ("HOLD", "ik_safety_check_failed"),
+        )
 
 
 if __name__ == "__main__":
