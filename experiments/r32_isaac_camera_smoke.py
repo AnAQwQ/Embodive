@@ -153,6 +153,11 @@ def main():
     print('RENDER_SHAPES', list(image.shape), list(dep.shape), flush=True)
     depth_finite_fraction = float(np.isfinite(dep).mean())
     rgb_visible_fraction = float(np.any(image[..., :3] > 0, axis=-1).mean())
+    rgb_signal = image[..., :3].astype(np.float32)
+    rgb_signal_min = float(rgb_signal.min())
+    rgb_signal_max = float(rgb_signal.max())
+    rgb_signal_std = float(rgb_signal.std())
+    rgb_signal_range = rgb_signal_max - rgb_signal_min
     if depth_finite_fraction < 0.01 or rgb_visible_fraction < 0.01:
         out={'camera':camera,'rgb_shape':list(image.shape),'depth_shape':list(dep.shape),
              'calibration_available':False,'provider_truth_inputs':False,
@@ -162,7 +167,9 @@ def main():
              'depth_plane_finite_fraction':plane_fraction,
              'depth_camera_finite_fraction':camera_fraction,
              'depth_finite_fraction':depth_finite_fraction,
-             'rgb_visible_fraction':rgb_visible_fraction}
+             'rgb_visible_fraction':rgb_visible_fraction,
+             'rgb_signal_min':rgb_signal_min,'rgb_signal_max':rgb_signal_max,
+             'rgb_signal_std':rgb_signal_std,'rgb_signal_range':rgb_signal_range}
         np.save(p/'rgb.npy', image); np.save(p/'depth.npy', dep)
         (p/'summary.json').write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(out,indent=2), flush=True)
@@ -191,7 +198,9 @@ def main():
              'depth_plane_finite_fraction':plane_fraction,
              'depth_camera_finite_fraction':camera_fraction,
              'depth_finite_fraction':depth_finite_fraction,
-             'rgb_visible_fraction':rgb_visible_fraction}
+             'rgb_visible_fraction':rgb_visible_fraction,
+             'rgb_signal_min':rgb_signal_min,'rgb_signal_max':rgb_signal_max,
+             'rgb_signal_std':rgb_signal_std,'rgb_signal_range':rgb_signal_range}
         np.save(p/'rgb.npy', image); np.save(p/'depth.npy', dep)
         (p/'calibration.json').write_text(json.dumps(calibration,indent=2),encoding='utf-8')
         (p/'summary.json').write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')
@@ -218,7 +227,11 @@ def main():
          'rgb_visible_fraction':rgb_visible_fraction,
          'depth_source': depth_source,
          'depth_plane_finite_fraction': plane_fraction,
-         'depth_camera_finite_fraction': camera_fraction}
+         'depth_camera_finite_fraction': camera_fraction,
+         'rgb_signal_min': rgb_signal_min,
+         'rgb_signal_max': rgb_signal_max,
+         'rgb_signal_std': rgb_signal_std,
+         'rgb_signal_range': rgb_signal_range}
     np.save(p/'rgb.npy', image)
     np.save(p/'depth.npy', dep)
     (p/'calibration.json').write_text(json.dumps(calibration,indent=2), encoding='utf-8')

@@ -24,7 +24,11 @@
       "outcome": "sensor_boundary_negative",
       "provider_calls": 0,
       "physical_robot_commands": 0,
-      "summary_sha256": "b32fcff2d523ac4c37abf3abd61c310794f5fa83c63d27c79779c084545c23ab"
+      "summary_sha256": "b32fcff2d523ac4c37abf3abd61c310794f5fa83c63d27c79779c084545c23ab",
+      "rgb_signal_min": 220.0,
+      "rgb_signal_max": 225.0,
+      "rgb_signal_std": 0.3084232807159424,
+      "rgb_signal_range": 5.0
     },
     {
       "tag": "embodive_r32_head_receipt_b_20261220_1613",
@@ -42,7 +46,11 @@
       "outcome": "sensor_boundary_negative",
       "provider_calls": 0,
       "physical_robot_commands": 0,
-      "summary_sha256": "b32fcff2d523ac4c37abf3abd61c310794f5fa83c63d27c79779c084545c23ab"
+      "summary_sha256": "b32fcff2d523ac4c37abf3abd61c310794f5fa83c63d27c79779c084545c23ab",
+      "rgb_signal_min": 194.0,
+      "rgb_signal_max": 225.0,
+      "rgb_signal_std": 1.0389668941497803,
+      "rgb_signal_range": 31.0
     }
   ],
   "aggregate": {
@@ -53,6 +61,7 @@
     "all_calibration_available_false": true,
     "provider_calls": 0,
     "physical_robot_commands": 0,
-    "claim_boundary": "sensor boundary only; no visual closed-loop, IK, Skydive, or task-success claim"
+    "claim_boundary": "sensor boundary only; no visual closed-loop, IK, Skydive, or task-success claim",
+    "rgb_signal_note": "rgb_visible_fraction is 1.0 in both receipts, but raw RGB signal is near-uniform. Treat it as an invalid/insufficient visual observation until scene content and depth are valid."
   }
 }
