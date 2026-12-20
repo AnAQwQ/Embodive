@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-20T10:03:00Z",
+  "generated_at_utc": "2026-12-20T10:23:12Z",
   "baseline": {
     "commit": "f4ed3263c22fff0c009539fbc292b58fc1dd4f31",
     "description": "initial simulation bridge, archived cloud decisions and G1 action scheduling"
@@ -46,4 +46,4 @@
     }
   },
   "claim_boundary": "framework and sensor-boundary evidence only; no Skydive performance, visual closed-loop task success, cloud latency guarantee or physical G1 result"
-}
+}\n
