@@ -1,0 +1,77 @@
+{
+  "cam": {
+    "available": true,
+    "snapshot_id": "57a9c03476dc46438fbd74330594c128",
+    "camera_path": "/G1/head_link2/Top_Camera",
+    "base_path": "/G1/base_link",
+    "source": "same-render camera params plus local pose check",
+    "model": "fisheye_polynomial",
+    "projection_model": "fisheyePolynomial",
+    "width": 640,
+    "height": 480,
+    "frame": "base_link",
+    "units": "m",
+    "optical_to_frame": [
+      [
+        1.0619030600883704e-07,
+        -0.39073118744157387,
+        0.9205048284286654,
+        0.27272538708237337
+      ],
+      [
+        -0.9999999999999855,
+        -1.6516982429946454e-07,
+        4.525050110896907e-08,
+        -5.135663268829109e-06
+      ],
+      [
+        1.3435883887082829e-07,
+        -0.9205048284286566,
+        -0.3907311874415855,
+        1.224801839538977
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "depth_kind": "distance_to_image_plane",
+    "depth_scale_m": 0.001,
+    "rgb_depth_aligned": true,
+    "pose_checked_against_render": true,
+    "depth_finite_fraction": 0.1556640625,
+    "camera_prim_metadata": {
+      "lens_model": "pinhole",
+      "projection": "perspective",
+      "camera_projection_type": "fisheyePolynomial",
+      "applied_schemas": []
+    },
+    "fisheye_nominal_width": 1936.0,
+    "fisheye_nominal_height": 1216.0,
+    "fisheye_optical_centre": [
+      970.9424438476562,
+      600.3748168945312
+    ],
+    "fisheye_max_fov": 200.0,
+    "fisheye_polynomial": [
+      0.0,
+      0.0024541709572076797,
+      3.727479125359423e-08,
+      -1.4352051769250807e-09,
+      9.760617878176725e-13,
+      0.0
+    ],
+    "fisheye_lens_p": [
+      -0.0003672190650831908,
+      -0.0007413905113935471
+    ],
+    "fisheye_lens_s": [
+      -0.0005839985096827149,
+      -0.00021934123651590198,
+      0.00019362685270607471,
+      -0.0002042473352048546
+    ]
+  }
+}

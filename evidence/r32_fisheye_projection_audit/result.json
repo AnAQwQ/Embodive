@@ -1,0 +1,49 @@
+{
+  "audit": "r32_fisheye_projection",
+  "claim_boundary": "projection_model_verified / task_geometry_hold",
+  "projection_model_verified": true,
+  "task_geometry_verified": false,
+  "geometry_status": "HOLD",
+  "calibration_snapshot_id": "57a9c03476dc46438fbd74330594c128",
+  "calibration_resolution": [
+    640,
+    480
+  ],
+  "valid_ray_count": 209665,
+  "valid_ray_fraction": 0.6825032552083333,
+  "sample_count": 128,
+  "max_roundtrip_pixel_error": 0.0,
+  "p95_roundtrip_pixel_error": 0.0,
+  "verification_digest": "c5513e5ccc6360618de624681af1f111fc506cabd56845fc94d2b32470a82da5",
+  "official_helper_sha256": "58117963ed72d02f4114419b5aeb23f9025d25fb3d44fe79bf0ad7c04ce73ec7",
+  "source_parameter_convention": "replicator_backward_observed_radius_to_angle",
+  "metadata_fov_deg": 200.0,
+  "effective_forward_fov_deg": 180.0,
+  "lut_sampling_mode": "nearest_integer_pixel",
+  "lens_p_nonzero": true,
+  "lens_s_nonzero": true,
+  "unmodeled_lens_distortion": true,
+  "scorer_only_crosscheck": {
+    "available": true,
+    "used_for_provider": false,
+    "projected_pixel": [
+      321,
+      282
+    ],
+    "observed_centroid_pixel": [
+      320.5,
+      274.8082191780822
+    ],
+    "pixel_error": 7.209140821936044,
+    "fixture_optical_m": [
+      1.0477419079977572e-09,
+      0.19999997578614637,
+      0.6999999998393466
+    ]
+  },
+  "coordinate_convention": "Isaac render [x,y,-z] -> Embodive optical [x,-y,+z]",
+  "provider_truth_inputs": false,
+  "skydive_called": false,
+  "physical_robot_commands": 0,
+  "warning": "Projection-only audit. Legacy lens P/S metadata is not consumed by the installed fisheyePolynomial helper, and continuous-pixel residuals remain unresolved; no target ray, IK, provider, or task success claim."
+}
