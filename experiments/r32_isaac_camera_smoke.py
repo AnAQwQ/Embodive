@@ -142,7 +142,11 @@ def main():
     }
     p=Path('results')/_camera_tag
     p.mkdir(parents=True,exist_ok=True)
-    product=rep.create.render_product(camera,(320,240))
+    render_size = (int(os.environ.get('EMBODIVE_RENDER_WIDTH', '320')),
+                   int(os.environ.get('EMBODIVE_RENDER_HEIGHT', '240')))
+    if min(render_size) < 64 or max(render_size) > 2048:
+        raise RuntimeError(f'invalid render size: {render_size}')
+    product=rep.create.render_product(camera,render_size)
     rgb=rep.AnnotatorRegistry.get_annotator('rgb')
     depth=rep.AnnotatorRegistry.get_annotator('distance_to_image_plane')
     depth_camera=rep.AnnotatorRegistry.get_annotator('distance_to_camera')

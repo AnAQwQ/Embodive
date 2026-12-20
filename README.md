@@ -142,6 +142,8 @@ We then kept the investigation vertical on the official `Top_Camera`. It produce
 
 That gate is now closed at the sensor layer. An explicit local bridge preserved the fisheye model, checked the same-render pose, and created a valid `SensorFrame` from the official Top_Camera. The [R32-I5 receipt](results/r32_top_camera_bridge.json) records **0 provider calls** and **0 robot commands**. The frame still lacks a verified task target, so IK remains blocked.
 
+The same path was then checked at `1280×800`. The [R32-I6 receipt](results/r32_top_camera_native_resolution.json) shows that higher resolution does not reveal a verified target. This keeps the next change focused on task-scene/observation alignment rather than adding more camera cases.
+
 ### Latest framework artifact
 
 [![R32 observation gate demo](media/figures/r32_gate_demo.jpg)](media/r32_gate_demo.mp4)

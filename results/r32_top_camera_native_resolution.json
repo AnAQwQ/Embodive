@@ -1,0 +1,26 @@
+{
+  "experiment": "R32-I6",
+  "purpose": "same Top_Camera path at native-like resolution to test whether low resolution hid the task target",
+  "asset": "official G1-GenieSim stage",
+  "camera_path": "/G1/head_link2/Top_Camera",
+  "resolution": {
+    "width": 1280,
+    "height": 800
+  },
+  "depth_source": "distance_to_image_plane",
+  "depth_finite_fraction": 0.132541015625,
+  "rgb_visible_fraction": 0.9910283203125,
+  "rgb_signal_std": 50.24522399902344,
+  "rgb_signal_range": 252.0,
+  "calibration_available": true,
+  "calibration_bridge_used": true,
+  "calibration_model": "fisheye_polynomial",
+  "frame_digest": "f0194a84e0ed97864205dec8e3be375fdad87b57689b5019537ed9f933ed19c7",
+  "rgb_sha256": "16ea97fb54abd23fb251ddc317ffb2b5abca00d357c7af78de533ff2b3a4ba49",
+  "depth_sha256": "ae510eee944f74b6ca57c36997bebd730b5c926c10aba84fd7d36f4297df280a",
+  "provider_calls": 0,
+  "physical_robot_commands": 0,
+  "outcome": "sensor_frame_created_but_no_verified_target",
+  "summary_sha256": "9bba4881265291b4f3a5bff42d52d3c218967bed2cb65b29d979d0b9ea13bad8",
+  "claim_boundary": "higher-resolution sensor-frame diagnostic only; no target, IK, Skydive, or task-success claim"
+}

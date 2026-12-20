@@ -142,6 +142,8 @@ G1 视频根据记录的仿真位姿重建。图 1 的分组决策使用外部�
 
 这道门现在已经在传感器层打通。新的本地桥保留 fisheye 模型，核对同一渲染产品的相机位姿，并成功创建 `SensorFrame`。[R32-I5 回执](results/r32_top_camera_bridge.json) 记录了 **0 次后端调用、0 条机器人指令**。当前画面仍没有经过验证的任务目标，因此 IK 继续保持阻断。
 
+随后在同一条路径上用 `1280×800` 做了复核。[R32-I6 回执](results/r32_top_camera_native_resolution.json) 表明提高分辨率仍没有出现经过验证的任务目标。下一步应聚焦任务场景与观测对齐，而不是继续增加相机案例。
+
 ### 最新框架成果
 
 [![R32 观测门演示](media/figures/r32_gate_demo.jpg)](media/r32_gate_demo.mp4)
